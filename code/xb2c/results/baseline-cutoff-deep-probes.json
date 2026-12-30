@@ -1,0 +1,44 @@
+[
+  {
+    "cutoff_GeV": 3.0,
+    "1pp_deep_MeV": 8955.768068030731,
+    "2pp_deep_MeV": 8963.561684918404,
+    "2pp_1P_MeV": 9892.709213426138,
+    "2pp_2P_MeV": 10255.959676365355,
+    "2pp_kappa_1_GeV_MeV": 10369.628841409824,
+    "inertia_between_1P_and_kappa_1_GeV": [
+      2,
+      2,
+      3,
+      3
+    ]
+  },
+  {
+    "cutoff_GeV": 4.0,
+    "1pp_deep_MeV": 9226.559104567606,
+    "2pp_deep_MeV": 9238.298176516955,
+    "2pp_1P_MeV": 9893.073063875041,
+    "2pp_2P_MeV": 10255.592388648856,
+    "2pp_kappa_1_GeV_MeV": 10369.628841409824,
+    "inertia_between_1P_and_kappa_1_GeV": [
+      3,
+      3,
+      4,
+      4
+    ]
+  },
+  {
+    "cutoff_GeV": 5.0,
+    "1pp_deep_MeV": 9396.735776768295,
+    "2pp_deep_MeV": 9409.70787850541,
+    "2pp_1P_MeV": 9893.238154434759,
+    "2pp_2P_MeV": 10255.431740240832,
+    "2pp_kappa_1_GeV_MeV": 10369.628841409824,
+    "inertia_between_1P_and_kappa_1_GeV": [
+      3,
+      3,
+      4,
+      4
+    ]
+  }
+]

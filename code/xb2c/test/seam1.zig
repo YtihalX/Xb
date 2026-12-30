@@ -554,6 +554,29 @@ test "certificate: use the real path when certified, bend for the kernel, and re
     try expect(f5.failed == 5 and f5.depth == 0 and f5.margin[4] * 1000 <= -34.7 and f5.margin[4] * 1000 >= -35.7);
 }
 
+test "certificate: below BB* a steep first leg certifies where every gentle trial fails, with (C2) from S35(b)" {
+    const params = baseline(xb.XB_2PP);
+    const model = try Model.init(params);
+    defer model.deinit();
+    const plan = try Plan.init(model);
+    defer plan.deinit();
+    // (-,-,+) 4.8 MeV below the BB* threshold: |Im k_BB*| - m_pi exceeds Re k_BB*, so no path
+    // with slopes at most 1 reaches the pion window (C4) of the BB* node. Gentle trials come
+    // first, so a slope above 1 means that all of them failed.
+    const re = [2]f64{ -50.05, -49.95 };
+    const c = try certifyMeV(model, plan, re, .{ -2.55, -2.45 }, .{ true, true, false });
+    try expect(c.failed == 0 and c.node[0] == 1 and c.node[1] == 1 and c.node[2] == 0);
+    try expect(c.slope > 1 and 2 * c.depth < params.m_pi);
+    // S35(b) is smallest for the pion and the B Bbar pi ordering: t = -2 dm, h + a = 1/m_B.
+    const h = c.depth;
+    const dm = params.m_Bstar - params.m_B;
+    const bound = @sqrt(params.m_pi * params.m_pi - 4 * h * h) - 2 * dm - h * h / params.m_B - re[1] / 1000;
+    try expect(@abs(c.margin[1] - bound) < 1e-12);
+    std.debug.print("S40: steep leg below BB*, slope {d:.3}, depth {d:.2} MeV, (C2) {d:.2} MeV\n", .{
+        c.slope, h * 1000, c.margin[1] * 1000,
+    });
+}
+
 /// A coverage check, not a census of the reference polygon's subdivisions.
 const Tiling = struct { flat: usize = 0, bent: usize = 0, excluded: usize = 0 };
 

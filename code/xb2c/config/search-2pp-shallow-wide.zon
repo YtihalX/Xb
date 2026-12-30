@@ -1,0 +1,30 @@
+// Same domain, quadrature and subdivision floor as search-2pp-wide.zon (Gamma <= 80 MeV on the two
+// adjacent sheets). Replace only C and V0 with the projected 1++ shallow-X_b fit
+// (HadronDynamics.jl/data/bochiEFT/shallow.toml). This transfers the fitted parameters; no
+// spurious-pole projector is applied in 2++.
+.{
+    .sector = .@"2++",
+    .parameters = .{
+        .m_b = 4.534047672900046,
+        .sigma = 0.19840639309997352,
+        .gamma = -0.434,
+        .v0 = 0.36160467856259715,
+        .contact = 2.664633069849494,
+        .g = 0.05715476066494084,
+        .g_b = 0.56,
+        .f_pi = 0.0922,
+        .n_bare = 4,
+        .cutoff = 4.0,
+        .m_B = 5.27952,
+        .m_Bstar = 5.32475,
+        .m_pi = 0.138039407,
+        .m_eta = 0.548,
+    },
+    .quadrature = .{ .panel_nodes = 16, .panel_length = 0.25, .pole_margin = 0.05 },
+    .domain = .{
+        .{ .sheet = .{ -1, 1, 1 }, .re = .{ -0.09046, -0.04523 }, .im = .{ -0.04, 0 } },
+        .{ .sheet = .{ -1, -1, 1 }, .re = .{ -0.04523, 0 }, .im = .{ -0.04, 0 } },
+    },
+    .search = .{ .min_size = 1e-4 },
+    .output = "out/search-2pp-shallow-wide.jsonl",
+}

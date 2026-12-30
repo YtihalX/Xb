@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cut and pole continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The three-body cut is present in both TOPT OPE and the constituent self-energy}
+Where: \cite{Du:2021zzh} v2 (arXiv:2110.13765v2), Secs.~II A--B, Eqs.~(16)--(17), (21), (24)--(27)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The coupled $S$--$D$ wave, charged/neutral $DD^*$ LSE is $T=V-VGT$ with
+$G^{-1}=m_D+m_{D^*}+p^2/(2\mu)-M-i\Gamma(M,p)/2$.
+This is the project's LSE sign convention, rather than the $T=V+VGT$ convention with the opposite propagator.
+The potential is a contact interaction plus the sum of the two TOPT orderings.
+For the forward ordering the quoted denominator is
+\[
+ (D_1^\pi)^{-1}=m_i+m_j+m_\pi+
+ \frac{p^2}{2m_i}+\frac{p'^2}{2m_j}
+ +\frac{p^2+p'^2-2pp'z}{2m_\pi}-M-i0.
+\]
+The backward ordering has $m_i,m_j\to m_i^*,m_j^*$.
+All particles, including the pion, are nonrelativistic in this near-threshold treatment.
+The authors stress: ``all recoil terms need to be kept.''
+Equation~(17) gives $\mu_\pi\simeq i\,41$ MeV in the $D^0D^{*+}$ channel, using its approximately $-6$ MeV $D^0D^0\pi^+$ threshold offset; this is not an isospin-averaged threshold number.
+Thus static OPE is not an ordinary real-mass Yukawa potential.
+\emph{Inference:} if recoil is suppressed and the transfer denominator is $({\bf p}-{\bf q})^2+\mu_\pi^2$, its projected endpoints are $q=\pm p\pm\sqrt{-\mu_\pi^2}$ for $\mu_\pi^2<0$, not $\pm p\pm i|\mu_\pi|$.
+For the actual TOPT kernel the endpoints instead solve $(D_1^\pi)^{-1}(z=\pm1)=0$ and depend on $M$ and recoil.
+
+The widths include radiative constants and $D\pi$ loops proportional to
+\[
+ \Sigma_{ijk}(M,p,\mu)=
+ \left[2\mu_{ij}\left(M-m_i-m_j-m_k-\frac{p^2}{2\mu}\right)\right]^{3/2}.
+\]
+The closed $D^{*0}\to D^+\pi^-$ loop is subtracted at the physical on-shell point to retain the input $D^{*0}$ mass. This cancellation is a mass renormalization, not cancellation of the whole OPE cut.
+The paper states that the LSE satisfies three-body unitarity only when both the OPE and the dynamical width are included consistently (Scheme III).
+It does not present an OPE--self-energy cut cancellation removing the physical $DD\pi$ discontinuity.
+The formalism is explicitly ``not Lorentz covariant''; missing diagrams are assigned to higher order.
+The sharp cutoff is $0.5$ GeV, varied over $0.3$--$1.2$ GeV (text below Eq.~(27)).
+
+\section{The pole's second sheet is a three-body sheet, not a two-body sign label}
+Where: \cite{Du:2021zzh} v2, Sec.~III B, Eq.~(34), Table~II\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+For $\operatorname{Im}M<0$, Eq.~(34) continues the self-energy by
+\[
+ \Sigma\longmapsto
+ \begin{cases}
+ -\Sigma,&\operatorname{Re}\left(M-m_i-m_j-m_k-p^2/(2\mu)\right)>0,\\
+ \Sigma,&\operatorname{Re}\left(M-m_i-m_j-m_k-p^2/(2\mu)\right)<0 .
+ \end{cases}
+\]
+The footnote explicitly says RS-II is ``not the second Riemann sheet in the usual sense in two-body scattering'' but the sheet specified by this prescription with respect to the three-body thresholds.
+Near the pole, $D^0D^0\pi^+$ and $D^+D^0\pi^0$ are unphysical, whereas $D^+D^+\pi^-$ is physical.
+With constant constituent widths (Scheme I), the pole instead lies on the first two-body sheet, with complex-displaced two-body cuts and positive imaginary parts of the channel momenta.
+The paper searches complex energies after fitting real-energy line shapes, but does not specify a loop-momentum contour or a separate logarithm continuation algorithm for OPE.
+Consequently this paper alone is not a complete implementable contour prescription for the kernel behind the three-body cut.
+It does not license an unmodified principal logarithm there.
+
+Table~II gives, relative to $D^0D^{*+}$, the central poles in keV:
+\[
+ E_{\rm I}=-368-37i,\qquad
+ E_{\rm II}=-333-18i,\qquad
+ E_{\rm III}=-356-28i.
+\]
+The corresponding total widths are $74$, $36$, and $56$ keV.
+The dynamical width reduces the result, and the OPE cut partly restores it: ``This shift is partially overcome once also the three-body cut is included in the scattering potential.''
+Static OPE plus a constant $D^*$ width gives a half-width near $70$ keV, about $2.5$ times the full Scheme-III half-width.
+These comparisons involve separately fitted schemes, not a fixed-contact perturbative mass shift.
+
+\paragraph{Comparison with the deformed SP method (inference).}
+The project's simple two-body propagator subtraction cannot choose the branch of $\Sigma^{3/2}$ or the angular-integrated OPE.
+Du's three-body RS-II therefore requires additional continuation data, beyond our two-body $(\pm,\ldots)$ signs.
+The source supplies the self-energy part explicitly but leaves the OPE-contour part unspecified.
+
+
+\bibliography{../../refs}
+\end{document}

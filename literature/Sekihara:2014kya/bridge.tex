@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\begin{document}
+
+\section*{Bridge: \cite{Sekihara:2014kya}}
+
+Paper: T.~Sekihara, T.~Hyodo, D.~Jido, \emph{Comprehensive analysis of the wave function of a hadronic resonance and its compositeness}, arXiv:1411.2308v4\\
+Read from: \path{literature/Sekihara:2014kya/src/}, \path{RWF_arXiv_v4.tex}; equation numbers from the v4 PDF\\
+Canonical side: \path{CONVENTIONS.md} and \path{GLOSSARY.md}\\
+Check: \path{checks/shallow_2pp_resonance_weights.py}, the pole slopes under a shift of each term
+
+\subsection*{Conventions}
+\begin{xltabular}{\linewidth}{@{}LLLLL@{}}
+\toprule
+Convention & Paper (where) & Canonical & Relation & Checked by \\
+\midrule\endhead
+Momentum states & $\langle\boldsymbol q'_j|\boldsymbol q_k\rangle=(2\pi)^3\delta_{jk}\delta^3(\boldsymbol q'-\boldsymbol q)$, completeness with $\int d^3q/(2\pi)^3$; Sec.~2.2, Eqs.~(39), (40) & ``Partial-wave states'' and ``Loop measure and regulator'': $\int_0^\Lambda q^2dq/(2\pi^2)$ per channel $\alpha$ & angular projection maps $\int d^3q/(2\pi)^3$ onto $\int q^2dq/(2\pi^2)$ summed over $\alpha$; factor $+1$ & channel-threshold pole slopes equal the channel weights \\
+Gamow bra & $(\psi|\equiv\langle\psi^*|$, $(\psi|\psi)=1$; Sec.~2.4, Eqs.~(79), (81) & no entry; ``Resonance couplings'' fixes only $g_{\alpha'}g_\alpha$ & every inner product of the continued wave function is bilinear (transpose, no complex conjugate), on the node-free path $\mathcal C$ of ``Continuation to other sheets''; factor $+1$ & pole slopes \\
+Riemann sheet & first sheet for closed and second for open channels; Sec.~2.4, after Eq.~(90) & ``Pole position and Riemann sheets'': $(-,-,+)$ for $B\bar B^*<M<B^*\bar B^*$ & identical & not checked yet \\
+\bottomrule
+\end{xltabular}
+
+\subsection*{Symbols and equations}
+\begin{xltabular}{\linewidth}{@{}LLLL@{}}
+\toprule
+Paper & Canonical & Relation & Checked by \\
+\midrule\endhead
+$Z_a=(\psi|\psi_a\rangle\langle\psi_a|\psi)$ for a bare state $a$, Eq.~(83); $Z=\sum_aZ_a$ & $\mathcal P_n$ of bare $\chi_{b2}(nP)$; $\mathcal P_{\bar bb}=\sum_n\mathcal P_n$, ``Compact probability'' (bound states) & $\mathcal P_n=c_n^2$ with $c_n=\langle\psi_n|\psi)$; factor $+1$; for a bound state $c_n$ is real and $\mathcal P_n=|\lambda_n|^2$ & bare-mass pole slopes \\
+$X_j=\int\frac{d^3q}{(2\pi)^3}[\tilde\psi_j(q)]^2$, Eqs.~(83), (85) & two-meson channel weight $\mathcal P_\alpha$, channels in the order of ``2++ channel basis and projectors'' & $\mathcal P_\alpha=\int_{\mathcal C}\frac{q^2dq}{2\pi^2}\psi_\alpha(q)^2$; factor $+1$ & channel-threshold pole slopes \\
+Energy dependence of an effective interaction counted as elementariness, Eqs.~(60)--(63) & $\mathcal P_{\rm der}$, ``OME derivative'' (Note~08); not a probability & $\mathcal P_{\rm der}=-(\psi|\partial_EV^{\rm(OME)}|\psi)$, reported apart from $\mathcal P_{\bar bb}$; the paper's reading as an implicit channel would need the full spectral identity of \texttt{Xb.tex}, App.~F, which the exchange-only kernel lacks & OME-energy pole slope \\
+$1=\sum_aZ_a+\sum_jX_j$, Eqs.~(82), (96) & $1=\mathcal P_{\bar bb}+\sum_\alpha\mathcal P_\alpha+\mathcal P_{\rm der}$ & the OME derivative is the extra term; factor $+1$ & the eleven pole slopes sum to 1 \\
+Complex $X_j$, $Z$ interpretable only when one real part is close to 1 and the others are small in modulus; Sec.~2.4, last paragraph; Sec.~3.1, last paragraph & no entry & used as stated & not applicable \\
+\bottomrule
+\end{xltabular}
+
+\bibliography{../../refs}
+\end{document}

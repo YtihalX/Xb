@@ -21,11 +21,33 @@ pub const Job = struct {
     /// Roots located on an enclosing rectangle. A count of one is refined from each one inside
     /// this rectangle before its centre.
     seeds: []const xb.xb_cplx = &.{},
+    sampler: ?Sampler = null,
 };
 
 pub const Sample = struct {
     energy: xb.xb_cplx,
     log_det: xb.xb_cplx,
+};
+
+/// The new points of one boundary mesh. With stride two, the intervening samples are already known.
+pub const Batch = struct {
+    samples: []Sample,
+    stride: usize = 1,
+
+    pub fn len(self: Batch) usize {
+        return (self.samples.len + self.stride - 1) / self.stride;
+    }
+
+    pub fn point(self: Batch, index: usize) *Sample {
+        return &self.samples[index * self.stride];
+    }
+};
+
+/// Evaluates one mesh round, returning only after all its evaluations have stopped. If several
+/// points fail, return the error at the first failing point in contour order.
+pub const Sampler = struct {
+    context: *const anyopaque,
+    evaluate: *const fn (*const anyopaque, *const xb.xb_plan, Batch) anyerror!void,
 };
 
 pub const Boundary = struct {
@@ -63,7 +85,7 @@ pub fn run(model: *const xb.xb_model, ws: *xb.xb_ws, plan: *xb.xb_plan, job: Job
     try check(xb.xb_certify(model, r, job.sheet, job.path, plan, &report.certificate));
     if (report.certificate.failed != 0) return report;
 
-    const solve: Solver = .{ .model = model, .ws = ws, .plan = plan };
+    const solve: Solver = .{ .model = model, .ws = ws, .plan = plan, .sampler = job.sampler };
     scan(solve, r, opts, job.seeds, allocator, samples, &report) catch |err| switch (err) {
         error.EvaluationUnavailable => samples.clearRetainingCapacity(),
         else => return err,
@@ -83,16 +105,23 @@ pub fn check(status: xb.xb_status) !void {
     }
 }
 
+/// Writes the determinant at a prepared boundary point. The workspace belongs to the caller.
+pub fn evaluatePoint(model: *const xb.xb_model, ws: *xb.xb_ws, plan: *const xb.xb_plan, point: *Sample) !void {
+    var ld: xb.xb_cplx = undefined;
+    try check(xb.xb_det(model, ws, plan, point.energy, &ld, 0, null));
+    if ((!std.math.isFinite(ld.re) and ld.re != -std.math.inf(f64)) or !std.math.isFinite(ld.im)) return error.EvaluationUnavailable;
+    point.log_det = ld;
+}
+
 const Solver = struct {
     model: *const xb.xb_model,
     ws: *xb.xb_ws,
     plan: *const xb.xb_plan,
+    sampler: ?Sampler,
 
-    fn sample(self: Solver, energy: xb.xb_cplx) !Sample {
-        var ld: xb.xb_cplx = undefined;
-        try check(xb.xb_det(self.model, self.ws, self.plan, energy, &ld, 0, null));
-        if ((!std.math.isFinite(ld.re) and ld.re != -std.math.inf(f64)) or !std.math.isFinite(ld.im)) return error.EvaluationUnavailable;
-        return .{ .energy = energy, .log_det = ld };
+    fn evaluate(self: Solver, batch: Batch) !void {
+        if (self.sampler) |s| return s.evaluate(s.context, self.plan, batch);
+        for (0..batch.len()) |i| try evaluatePoint(self.model, self.ws, self.plan, batch.point(i));
     }
 
     fn refine(self: Solver, seed: xb.xb_cplx, bound: f64) !?xb.xb_root {
@@ -126,19 +155,21 @@ fn refineMesh(solve: Solver, allocator: std.mem.Allocator, samples: *std.ArrayLi
         i -= 1;
         samples.items[2 * i] = samples.items[i];
     }
-    for (0..n) |k| {
-        const a = samples.items[2 * k].energy;
-        const b = samples.items[2 * ((k + 1) % n)].energy;
+    var count: usize = 0;
+    while (count < n) : (count += 1) {
+        const a = samples.items[2 * count].energy;
+        const b = samples.items[2 * ((count + 1) % n)].energy;
         const mid = midpoint(a, b);
-        if (distance(a, mid) == 0 or distance(b, mid) == 0) {
-            // Roundoff prevents a distinct finer mesh. Keep the last complete mesh.
-            for (0..n) |j| samples.items[j] = samples.items[2 * j];
-            samples.items.len = n;
-            return false;
-        }
-        samples.items[2 * k + 1] = try solve.sample(mid);
+        if (distance(a, mid) == 0 or distance(b, mid) == 0) break;
+        samples.items[2 * count + 1].energy = mid;
     }
-    return true;
+    if (count != 0) try solve.evaluate(.{ .samples = samples.items[1 .. 2 * count], .stride = 2 });
+    if (count == n) return true;
+
+    // Roundoff prevents a distinct finer mesh. Keep the last complete mesh.
+    for (0..n) |j| samples.items[j] = samples.items[2 * j];
+    samples.items.len = n;
+    return false;
 }
 
 // Delves–Lyness (1967), Eq. (5.17), with principal phases in (-pi, pi].
@@ -211,7 +242,8 @@ fn scan(solve: Solver, r: xb.xb_rect, opts: Options, seeds: []const xb.xb_cplx, 
         .{ .re = r.re_lo, .im = r.im_hi },
     };
     try samples.resize(allocator, corners.len);
-    for (corners, samples.items) |e, *s| s.* = try solve.sample(e);
+    for (corners, samples.items) |e, *s| s.energy = e;
+    try solve.evaluate(.{ .samples = samples.items });
 
     var prior: ?isize = null;
     var agreeing: usize = 0;

@@ -87,8 +87,10 @@ typedef struct xb_info {
 /* Certificate record of a plan: (C1)-(C5) of notes/07-continued-lse.tex, S40(d), each
  * bounded over the whole rectangle as code/Xb2Continuation/src/sp_contours.jl does. Margins
  * are in GeV, +inf where a condition is vacuous, NaN where an exclusion stopped short of it:
- *   margin[0] (C1) Lambda - |k| over the node momenta; the slope part of (C1) is `slope` <= 1;
- *   margin[1] (C2) the S35 margin, min over beta of E_{3,beta} - (h + a) H^2 - Re E;
+ *   margin[0] (C1) Lambda - |k| over the node momenta; the slope part of (C1) is `slope` <= 1,
+ *     or a finite slope on the steep trials that follow the gentle ones (S40(a));
+ *   margin[1] (C2) the S35 margin, min over beta of E_{3,beta} - (h + a) H^2 - Re E, or on a
+ *     path with a leg steeper than 1, S35(b), with m_phi replaced by sqrt(m_phi^2 - 4 H^2);
  *   margin[2] (C3) the distance from the path of the poles without a node;
  *   margin[3] (C4) m_pi - |Im k - h(Re k)| over the node momenta;
  *   margin[4] (C5) the lower bound of Re Z at the node rows, columns and node-node pairs.
@@ -147,7 +149,8 @@ xb_status xb_ws_timing(const xb_ws *ws, xb_timing timing[static 1]);
 
 xb_status xb_plan_size(const xb_model *model, size_t size[static 1]);
 
-/* Builds and certifies a path fixed over the rectangle. S40 tries the real path first.
+/* Builds and certifies a path fixed over the rectangle. S40 tries the real path first, then
+ * the reference polygon with slopes at most 1, then its steep variant (notes/07, S40(a)).
  * An excluded rectangle is a result (cert->failed != 0), not an error; its plan is not
  * certified. */
 xb_status xb_certify(const xb_model *model, xb_rect rect, xb_sheet sheet, enum xb_path path,

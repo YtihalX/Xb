@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Static OPE spin partners and scope}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{This spin-partner calculation does not yet include the three-body cut}
+Where: \cite{Baru:2016iwj} arXiv:1605.09649v2, Secs.~III B--C, Eqs.~(38)--(44), Fig.~3\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The model iterates contact plus \emph{static} OPE in coupled $D\bar D$, $D\bar D^*$, and $D^*\bar D^*$ partial waves, including all the relevant $D$ waves and the $D^*\bar D^*$ $G$ wave for $2^{++}$, Eq.~(38). Eq.~(39) is
+\[
+ a_{ik}(p,p')=V_{ik}(p,p')-\sum_j\int dk\,k^2
+             V_{ij}(p,k)G_j(k)a_{jk}(k,p').
+\]
+Physical heavy-meson masses enter $G_j$ beyond the strict HQSS limit. The static OPE expressions are taken from the cited earlier potential studies; no TOPT three-body denominator or running $D^*$ self-energy is introduced here. In Sec.~III C the authors explicitly say three-body effects related to $D\bar D\pi$ ``may also play a role and should be included,'' citing \cite{Baru:2011rs} and later papers. Therefore this paper is \emph{not} an example of retaining the $D\bar D\pi$ cut or finding poles behind it.
+
+\section{The reported spin-2 width comes from open two-heavy-meson channels}
+Where: \cite{Baru:2016iwj} v2, Sec.~III C, Eqs.~(42)--(44), Fig.~3 and caption, Sec.~IV\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The reference $X(3872)$ binding energy is deliberately chosen as 4.2 MeV to compare with an earlier study, not fitted to its present physical value. The important final-state momentum scales are
+$q_1=\sqrt{2\mu(2\delta)}\simeq700$ MeV in $D\bar D$ and
+$q_2=\sqrt{2\mu_*\delta}\simeq500$ MeV in $D\bar D^*$,
+Eqs.~(42)--(43). They remove a naive suppression of the $D$ waves.
+
+The numerical observable is a real-energy production rate,
+\[
+ \frac{d{\rm Br}}{dE}\propto |J(E)|^2k,\qquad
+ J(E)=\int dq\,q^2
+ \frac{a_{D^*\bar D^*\to D\bar D}(q,k,E)}{E-q^2/m_*+i0},
+ \quad k=\sqrt{m(2\delta+E)},
+\]
+Eq.~(44), with $E$ relative to $2m_{D^*}$. ``The function $J(E)$ has a clear Breit-Wigner shape''; binding energy and width are extracted from this shape. Figure~3 explicitly labels them as obtained with a Breit--Wigner parameterization of the production rate, not a direct complex-pole search. A sharp cutoff and $\exp(-p^6/\Lambda^6)$ are compared over $\Lambda=800$--1500 MeV.
+
+The resulting width is 40--60 MeV, summarized as $50\pm10$ MeV, predominantly associated with the open heavy-meson channels. It is \emph{not} an $X(3872)$ three-body width, nor a measured static-versus-dynamical-pion difference. The mass moves downward by several tens of MeV but its quantitative value has strong regulator dependence. No contour deformation, complex scaling, three-body sheet selection, or proof of validity of principal-branch logarithms on such a sheet is supplied.
+
+\section{Which cancellation and unitarity statements apply}
+Where: \cite{Baru:2016iwj} v2, Secs.~III A--B and IV\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The cancellation discussed in Sec.~III A concerns ultraviolet divergences and HQSS: full particle channels and partial waves are necessary for the leading divergent coefficients of the $1^{++}$ and $2^{++}$ iterations to match. It is not a cancellation between the three-body OPE cut and the $D^*$ self-energy. Their argument that the width is stable and ``related to unitarity'' concerns absorptive effects of the open two-heavy-meson channels of their calculation, not a demonstration of full $D\bar D\pi$ unitarity.
+
+Stated limitations include an additional HQSS-breaking counterterm needed beyond the strict symmetry limit, stronger cutoff dependence of the mass shift, large 500--700 MeV momenta, omitted three-body dynamics, and possible importance of other pseudoscalars, vector mesons and two-derivative contacts. The width is defended as more robust than the binding-energy prediction.
+
+
+\bibliography{../../refs}
+\end{document}

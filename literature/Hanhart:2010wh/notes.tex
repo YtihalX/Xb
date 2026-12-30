@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Unstable constituents and three-body sheets}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The constituent self-energy is embedded in a three-channel LSE}
+Where: \cite{Hanhart:2010wh} arXiv:1002.4097v2, Secs.~III--IV, Eqs.~(14)--(18), (26)--(32), (43)--(50)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+This predecessor is cited by both \cite{Filin:2010se} and \cite{Baru:2011rs} for finite-constituent-width line shapes. Its nonrelativistic channels are a compact seed $X_0$, a stable--unstable pair $ab$, and a stable three-body state $a[cd]$. The transitions are $X_0\leftrightarrow ab$ with form factor $f(p)$ and $ab\leftrightarrow a[cd]$ with vertex $g(q)$; $a$ is a spectator. It solves $t=V-V{\cal G}^{(0)}t$ analytically as a matrix equation, rather than iterating a general OPE potential numerically.
+
+With energy $E$ measured from $m_a+m_c+m_d$ and $T_{ab}=p^2/(2\mu_p)$, the nested self-energies are
+\begin{align*}
+ G_b^{(0)}(p,E)&=\int d^3q\,
+ \frac{g^2(q)}{T_{ab}(p)+T_{cd}(q)-E-i0},\\
+ G_X^{(0)}(E)&=\int d^3p\,
+ \frac{f^2(p)}{E_b^{(0)}+T_{ab}(p)-E-G_b^{(0)}(p,E)-i0}.
+\end{align*}
+These are Eqs.~(26)--(27). Eqs.~(31)--(32) subtract real self-energies at physical reference energies $E_R$ and $E_X$. The leading nonanalytic subchannel contribution for $cd$ orbital momentum $l$ is Eq.~(43):
+\[
+ G_b(p,E)=\frac{i}{2}g_{cd}[2\mu_q(E-T_{ab})]^{l+1/2}\Theta(E-T_{ab})
+ +\frac{(-1)^l}{2}g_{cd}[-2\mu_q(E-T_{ab})]^{l+1/2}\Theta(T_{ab}-E).
+\]
+$l=1$ is the $D^*\to D\pi$ application. $l\ne0$ requires further ultraviolet subtractions; the expression keeps the leading nonanalytic term only. In these conventions $G_b$ is a self-energy with the sign shown, not the project's free pair propagator $G_\alpha$.
+
+The dispersive and absorptive $X$ self-energy functions obey
+$\operatorname{Re}G_X=g_{ab}\kappa_{\rm eff}/2$ and
+$\operatorname{Im}G_X=g_{ab}k_{\rm eff}/2$.
+The real-energy absorptive part is explicitly the spectator integral
+\[
+ k_{\rm eff}(E)=\frac{g_l}{2\pi\mu_p}
+ \int_0^{\sqrt{2\mu_pE}}\!
+ \frac{p^2dp\,(E-T_{ab})^{(2l+1)/2}}
+ {(E_R-E+T_{ab})^2+(g_l^2/4)(E-T_{ab})^{2l+1}},
+\]
+Eq.~(47). It yields the correct three-body threshold law
+$k_{\rm eff}\propto E^{l+2}$, Eq.~(54). This is not reproduced by a generic constant-width replacement near that threshold.
+
+\section{A nominal two-body physical sheet need not be the genuine physical sheet}
+Where: \cite{Hanhart:2010wh} v2, Sec.~III after Eq.~(32), Sec.~V, Eqs.~(60)--(62)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The genuine physical sheet is defined where all three \emph{stable decay products} $a,c,d$ are physical; it joins an unphysical sheet at the three-particle threshold. The $X$ self-energy has two complex branch points on the unphysical sheet. As the constituent width vanishes these approach the real axis and coalesce into the ordinary $ab$ two-body branch point, while the original three-body physical sheet decouples.
+
+The source says explicitly: ``If one of the particles is unstable, the Riemann surface does not show a two-body but a three-body cut.'' A bound-state pole on the physical sheet in the stable-constituent limit is therefore on an unphysical sheet with respect to the three-body channel after the constituent decay is switched on. This explains why later two-sign nominal $D\bar D^*$ labels cannot alone specify the genuine three-body sheet.
+
+In the narrow-width approximation the poles are given algebraically, Eq.~(61),
+\begin{align*}
+ E_{1,2}={}&E_X+\frac12g_{ab}\kappa_X-\frac14g_{ab}^2\mu_p\\
+ &\quad\pm\sqrt{\frac1{16}g_{ab}^4\mu_p^2
+ -\frac12g_{ab}^2\mu_p(E_X-E_R+\tfrac12g_{ab}\kappa_X)
+ -\frac{i}{4}g_{ab}^2\mu_p\varGamma_R},
+\end{align*}
+where $\kappa_X=\kappa_{\rm eff}^{(0)}(E_X)$ as written in the paper. The upper-sign pole tends to the bound pole $E_X$ when $\varGamma_R\to0$. This is an analytic narrow-width formula, not a documented numerical contour continuation of a dynamical-OPE LSE. Neither a complex-rotation angle nor a general moving-kernel contour prescription or principal-log validity theorem is supplied.
+
+\section{Unitarity, interference, numerical size, and limitations}
+Where: \cite{Hanhart:2010wh} v2, Secs.~II, IV and VII, Eqs.~(5)--(9), (77)--(79), Figs.~2--5\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The baseline Hamiltonian includes the constituent decay self-energy but omits pion exchange between the two charge-conjugate configurations; Sec.~VII states this explicitly. Thus it is not the complete dynamical-OPE treatment subsequently derived in \cite{Baru:2011rs}. Decay-chain interference introduced only in the production numerator violates unitarity. The authors' approximate ``improved interference'' replaces $k_{\rm eff}$ by $k_{\rm eff}+k_{\rm int}$ in both numerator and absorptive denominator, Eq.~(79), while stressing that a fully coupled calculation is the proper treatment. There is no claimed exact cancellation of an OPE cut against self-energy.
+
+The controlling narrow-width parameter is
+$\lambda=\varGamma_R/(2E_R)$ with $\lambda\ll1$.
+For charm-like input $E_R=7$ MeV, $\varGamma_R=0.1$ MeV, and reference energy $E_X=E_R-0.5$ MeV, the full spectator-integral line shapes and the familiar constant-width square-root approximation agree well, Figs.~2--3. Differences become visible at constituent widths of order 1 MeV and sizeable at 3 MeV ($\lambda\simeq1/5$), especially near the three-body threshold. These examples do not supply an extracted physical $X$ pole width or the later 102-to-44-keV OPE comparison.
+
+For numerical line shapes the paper evaluates the real-energy integrals. It neglects the $\kappa_2$ part of the dispersive self-energy as suppressed by $\lambda$, and treats spurious high-momentum poles for $l>0$ by a principal-value prescription, Sec.~IV. That principal value concerns ultraviolet artifacts, not a three-body sheet-selection rule. Other limitations are nonrelativistic kinematics, isolated single-channel constituent decay, leading nonanalytic subchannel terms, and approximate rather than fully iterated OPE/interference.
+
+
+\bibliography{../../refs}
+\end{document}

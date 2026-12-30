@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and analytic continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+
+\section{Unstable constituents require two correlated momentum contours}
+Where: \cite{Suzuki:2008rp} arXiv:0806.2043v2, Sec.~V\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+For an unstable $\pi\Delta$ channel the paper uses
+\[
+ t(p',p,E)=
+ \frac{g_{N^*,\pi\Delta}(p')g_{N^*,\pi\Delta}(p)}
+ {E-M_0-\Sigma_{\pi\Delta}(E)},
+\]
+\[
+ \Sigma_{\pi\Delta}(E)=\int_{C_2}p^2dp\,
+ \frac{g_{N^*,\pi\Delta}^2(p)}
+ {E-E_\pi(p)-E_\Delta(p)-\Sigma_\Delta(p,E)},
+\]
+\[
+ \Sigma_\Delta(p,E)=\int_{C_3}q^2dq\,
+ \frac{g_{\Delta,\pi N}^2(q)}
+ {E-E_\pi(p)-\sqrt{[E_\pi(q)+E_N(q)]^2+p^2}} .
+\]
+These are source labels \texttt{eq:unst-t},
+\texttt{eq:unst-sigma-pid}, and \texttt{eq:unst-sigma-d}.
+They retain the moving unstable-particle self-energy, with spectator
+recoil, rather than a constant width. All signs and normalizations
+above are the paper's, with $E$ its total energy.
+
+The $\pi\pi N$ branch endpoints in the spectator plane solve
+\[
+ E=E_\pi(p_0)+\sqrt{(m_\pi+m_N)^2+p_0^2}.
+\]
+The dressed quasi-two-body pole $p_x$ solves
+$E-E_\pi(p_x)-E_\Delta(p_x)-\Sigma_\Delta(p_x,E)=0$.
+For the continuation described as the $uu$ sheet, $C_2$ must pass
+below \emph{both} the three-body cut and $p_x$.
+The inner self-energy pole $q_0$ depends on $p$:
+\[
+ E-E_\pi(p)=\sqrt{[E_\pi(q_0)+E_N(q_0)]^2+p^2}.
+\]
+As $p$ runs over $C_2$, this is a curve of poles; $C_3$ must lie
+below that whole curve. The statement is not just ``rotate both
+momenta by an arbitrary angle.''
+
+Short quotation: ``the integration contour of momentum $p$ must
+be chosen to be below the $\pi\pi N$ cut \ldots\ and the singularity
+$p_x$.''
+Source pins: \texttt{src/ssl.tex}, lines 1708--1806.
+
+\section{Complex-energy pole finding and the scope of the full-model claim}
+Where: \cite{Suzuki:2008rp} v2, Secs.~IV--VII\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+For stable channels the paper defines physical/unphysical sheets
+by the corresponding momentum half-planes and chooses contours
+below the relevant propagator poles. For the unstable-channel
+example it continues through the three-body cut using $C_2,C_3$
+as above, and finds the zero
+$E_R-M_0-\Sigma_{\pi\Delta}(E_R)=0$.
+For its specified nonrelativistic monopole toy parameters, the
+result is $E_R=1679.1-33.6i$ MeV.
+This is a demonstration, not a charm width or a controlled
+static-versus-dynamical comparison.
+
+Sec.~VI generalizes to the nonresonant coupled equation
+\[
+ \bar t_{ij}(p',p;E)=v_{ij}(p',p)
+ +\sum_k\int_{C_4}dq\,q^2\,
+ \frac{v_{ik}(p',q)\bar t_{kj}(q,p;E)}
+ {E-E_k(q)-\Sigma_k(q,E)+i\varepsilon}.
+\]
+It chooses $C_4=C_1$ for stable $\pi N,\eta N$ channels and
+$C_4=C_2$ for unstable $\pi\Delta,\rho N,\sigma N$ channels.
+Dressed vertices and the resonance matrix use the same
+channel contours. Resonances are extracted from zeros of the
+resonance matrix $D(E)=(E-M_\alpha)\delta_{\alpha\beta}
+-\Sigma_{\alpha\beta}(E)$.
+The authors verify agreement with the earlier physical-real-axis
+solution, stating that it used ``the standard method of subtraction''
+whereas here ``we solve the equations by choosing contours.''
+
+This source establishes the nested self-energy prescription.
+In Secs.~V--VI it does \emph{not} supply an explicit moving-cut
+construction for the angular-projected exchange potential
+$v(p',q)$, a proof of cancellation between exchange and constituent
+self-energy cuts, or a general enumeration of complex isobar
+branch points and the additional sheets they generate.
+These claims must not be imported from later papers.
+Its stated phenomenological limitation is that couplings to unstable
+channels need to be constrained with two-pion production data.
+
+Source pins: \texttt{src/ssl.tex}, lines 151--172,
+1215--1244, 1811--1874, 1890--1969, 2190--2197.
+
+\section{Meaning for a deformed SP method}
+Where: \cite{Suzuki:2008rp} v2, Secs.~V--VI\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+\textbf{Inference.}
+The transferable part is the joint tracking of singularities of
+the spectator integral and of every embedded self-energy.
+The lower contour is selected by continuous continuation from
+the causal physical amplitude, not by evaluating a principal
+self-energy at the final complex energy.
+An endpoint collision at $p_0=0$ identifies the real three-body
+threshold; no contour can remove that endpoint singularity.
+Checking only simple two-body poles does not check these conditions.
+
+The paper's acronym ``SP'' means \emph{speed plot}, not
+Sokhotski--Plemelj. Its comments on SP failure therefore do not
+criticize principal-value subtraction. Nor does its replacement
+of real-axis subtraction by nested contours demonstrate an
+extension of a single two-body $i\pi$ sign to three-body cuts.
+For a TOPT OME kernel, the exchange singularities still need the
+additional treatment supplied, for example, by the later
+spectator-contour work.
+
+Source pins: \texttt{src/ssl.tex}, lines 1742--1784,
+1958--1963, 2151--2178.
+
+\bibliography{../../refs}
+\end{document}

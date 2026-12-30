@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Relativistic DDpi equations and left-hand cuts}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{Embedding exchange in the three-particle amplitude avoids the two-body left-hand-cut obstruction}
+Where: \cite{Hansen:2024ffk} arXiv:2401.06609v4, Sec.~2, Eqs.~(2.1)--(2.4), Figs.~1--2\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+The formalism is for isosymmetric $DD\pi$, not $D\bar D\pi$.
+It treats $D^*$ as a pole of the $p$-wave, $I=1/2$ $D\pi$ amplitude,
+whether a resonance or a stable bound state. At heavier pion masses where
+$D^*$ is stable, the nearest OPE branch point in $DD^*$ scattering is
+\[
+ s_{\rm lhc}-s_{\rm th}=-M_\pi^2+(M_{D^*}-M_D)^2.
+\]
+The example $M_D\simeq1925$, $M_{D^*}\simeq2050$, $M_\pi\simeq280$ MeV gives
+\[
+ \{\sqrt{s_{\rm lhc}},E_{\rm th},E_{\rm inel}\}
+ =\{3966,3975,4130\}\ {\rm MeV}.
+\]
+These are illustrative lattice masses, not physical charm thresholds.
+Two-body L\"uscher and a naive effective-range
+continuation fail near/on this cut. As the pion mass decreases, the branch
+point approaches threshold and reaches it when $D^*$ becomes unstable.
+
+The replacement is a three-particle quantization condition and a
+three-particle scattering amplitude. In its ``switch-matrix'' $G$,
+pion exchange is an explicit three-body intermediate state, rather than
+a nonanalyticity hidden inside a presumed smooth two-body kernel.
+The five-particle time ordering of the same Feynman graph has no such
+nearby left-hand singularity and is absorbed in the infinite-volume
+short-distance quantities (Sec.~2.2, footnote).
+This is an analytic/kinematic treatment, not a static OPE approximation.
+
+\section{The infinite-volume equations restore exchange cuts and pair rescattering}
+Where: \cite{Hansen:2024ffk} v4, Secs.~3.2--3.3, Eqs.~(3.16), (3.28)--(3.33), Sec.~5\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+The ingredients are two-body $K$ matrices for $D\pi$ and $DD$ and the
+divergence-free three-body $K$ matrix $\mathcal K_{\rm df,3}$. The
+Lorentz-invariant exchange denominator is $b_{ij}^2-m_k^2$, where
+$b_{ij}=(E-\omega_p^{(i)}-\omega_r^{(j)},\boldsymbol P-\boldsymbol p-\boldsymbol r)$.
+The backward-propagating addition relative to the original RFT $G$
+is smooth in the allowed energy region.
+
+The physical amplitude is defined by the ordered limit
+\[
+ \widehat{\mathcal M}_3^{[I]}
+ =\lim_{\epsilon\to0^+}\lim_{L\to\infty}
+     \widehat{\mathcal M}_{3,L}^{[I]},
+\]
+with $\epsilon$ inserted in the $F,G$ denominators first.
+The unsymmetrized amplitude is the sum of the pairwise ladder
+\[
+ \widehat{\mathcal D}
+ =-\widehat{\mathcal M}_2\widehat G\widehat{\mathcal M}_2
+       (1+\widehat G\widehat{\mathcal M}_2)^{-1}
+\]
+and a short-distance part containing $\mathcal K_{\rm df,3}$ with initial
+and final rescattering. Spectator symmetrization completes the amplitude.
+Thus the $D^*$ dressing is in the $D\pi$ subamplitude, not an independent
+constant width added to static OPE.
+The conclusion stresses that solving these integral equations ``put[s]
+back in the full analytic structure of the three-particle amplitude''.
+No disappearance of the physical three-body cut through an
+OPE--self-energy cancellation is claimed.
+
+\section{The paper proposes the continuation route but does not calculate poles}
+Where: \cite{Hansen:2024ffk} v4, Secs.~2.2, 3.3, 4--5\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+For a stable $D^*$, continue the $DD\pi$ amplitude below threshold, take
+the external $D\pi$ invariants to its bound-state pole, and use LSZ
+reduction to extract $DD^*$. The paper states that this permits searching
+for virtual/bound poles ``irrespective of their position relative to the
+left-hand cut.'' It recommends partial-wave projected infinite-volume
+integral equations and contour deformations as the efficient numerical
+implementation, citing earlier work; it does not implement them here.
+It gives no fitted pole position, physical $DD\pi$ width, explicit contour
+recipe for a three-body resonance sheet, or numerical static/dynamical
+comparison. Consequently it is not evidence that principal-branch
+exchange logarithms suffice at an arbitrary continued pole.
+
+Validity is limited above by $DD\pi\pi$ or $D^*D^*$, whichever occurs first.
+Below $DD^*$ it ultimately fails at the two-pion-exchange left-hand cuts,
+Eqs.~(2.3)--(2.4); the illustrative nearest two-pion branch point is
+$3937$ MeV, $29$ MeV below the OPE branch point.
+Applications also require lattice input for two- and three-particle
+$K$ matrices and partial-wave truncations.
+
+\emph{Inference for our calculation:} this is a principled replacement
+framework, not a cheap correction to the deformed SP method. Its useful
+cheap check is the stable-$D^*$ OPE branch-point formula and the warning
+that a two-body sheet flip cannot determine the full three-body branch.
+
+\bibliography{../../refs}
+\end{document}

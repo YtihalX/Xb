@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and pole extraction}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{Two distinct sources of three-body discontinuities are retained}
+Where: \cite{Ji:2025hjw} arXiv:2502.04458v4, Sec.~II, Eq.~(1), Supplementary Secs.~A--B, Eqs.~(7)--(14) and text after Eq.~(15)\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+The neutral and charged $1^{++}$ $D\bar D^*$ channels obey
+\[
+ T_{\alpha\beta}=V_{\alpha\beta}
+ +\sum_{\mu\nu}\int_0^\Lambda\frac{l^2dl}{2\pi^2}
+    V_{\alpha\mu}G_{\mu\nu}T_{\nu\beta},\qquad
+ G_{\alpha\beta}=
+ \frac{\delta_{\alpha\beta}}{E-\Delta_{\alpha0}-l^2/(2\mu_\alpha)
+                                      +i\Gamma_\alpha(E;l)/2}.
+\]
+Here $E$ is relative to the nominal neutral threshold. The sign is equivalent to the project's $T=V-VGT$ convention when the propagator is defined with the opposite denominator. There are isoscalar and isovector contacts, energy-dependent OPE, and an inelastic potential. Only $S$ waves are retained; Sec.~II explicitly excludes $S$--$D$ mixing at this order.
+
+Both $D\pi$ and $D\gamma$ self-energies are retained, including the dispersive part rather than only an on-shell imaginary width:
+\begin{align*}
+ \frac{1}{w^2-m_0^2-\sum_i g_i^2 k_i^2(w){\cal S}_i(w)}
+ &=\frac{1}{w^2-m_{D^*}^2+im_{D^*}\Gamma_{D^*}(w)},\\
+ {\cal S}_i(w)&=\frac{k_i(w)}{16\pi w}
+ \bigl[\log(w^2-\Delta_i+2wk_i)+\log(w^2+\Delta_i+2wk_i)\\
+ &\hspace{22mm}-\log(-w^2+\Delta_i+2wk_i)
+                   -\log(-w^2-\Delta_i+2wk_i)\bigr],\\
+ \Gamma_{D^*}(w)&=\frac{i}{m_{D^*}}
+ \left[m_0^2+\sum_i g_i^2 k_i^2(w){\cal S}_i(w)-m_{D^*}^2\right],\\
+ \Gamma_\alpha(E;l)&=\left.\Gamma_{D^{*\alpha}}(w)\right|_
+ {w=E-\Delta_{\alpha0}+m_{D^{*\alpha}}-l^2/(2\mu_\alpha)} .
+\end{align*}
+These are Eqs.~(9), (11), (13)--(14); $\Delta_i=m_D^2-m_i^2$ and $i=\pi,\gamma$. Eq.~(12) fixes the bare mass by the physical complex $D^*$ pole, evaluating the loop there as prescribed in that equation at $m_{D^*}$. The momentum-dependent invariant mass in Eq.~(14) keeps spectator recoil.
+
+OPE supplies an \emph{additional} three-body cut ``necessary for theoretical consistency of the formalism,'' Supplementary Sec.~B. However, this source does \emph{not} print its OPE numerator, the TOPT time-ordering denominators, an angular projection formula, or a contour implementation; it cites \cite{Baru:2011rs} and other applications for that contribution. Thus the displayed self-energy formula can be extracted exactly here, but an exact Ji-specific TOPT OPE formula cannot be reconstructed from this paper alone without reading those cited implementations. It is not justified to substitute a static complex-mass Yukawa potential and call it their formula.
+
+\section{What is specified for continuation, and what remains unspecified}
+Where: \cite{Ji:2025hjw} v4, Sec.~III, Eqs.~(3)--(4), Supplementary Sec.~A after Eq.~(11), Supplementary Sec.~F\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+The poles ``follow from solving LSE for complex energies.'' The labels RS$_{\pm\pm}$ are the signs of the imaginary parts of the momenta of the nominal neutral and charged $D\bar D^*$ channels, with RS$_{++}$ called physical in that convention. The central pole values are
+\begin{align*}
+ E_X&=-160-125i\ {\rm keV}
+ &&\text{relative to }3871.69\ {\rm MeV},\quad{\rm RS}_{++},\\
+ E_W&=3.09+1.26i\ {\rm MeV}
+ &&\text{relative to }3879.92\ {\rm MeV},\quad{\rm RS}_{+-}.
+\end{align*}
+The $X$ is called quasi-bound, the $W_{c1}^0$ virtual and ``not directly connected to the physical region.'' Its positive imaginary energy on RS$_{+-}$ is the reported result, not a sign to be converted into a negative resonance width. The $X$ total pole width inferred from $-2\operatorname{Im}E_X$ is 250 keV; this is an inference from the pole, not an isolated pion partial width. Combined uncertainties are
+$E_X=(-160^{+57}_{-74}-125^{+23}_{-38}i)$ keV and
+$E_W=(3.1\pm0.7+1.3^{+1.9}_{-0.6}i)$ MeV.
+
+For the self-energy, the source explicitly specifies: ``The branch cuts for the square root and logarithmic functions are taken along the negative imaginary axis to ensure the continuity between the upper edge of the first Riemann sheet of the complex $w$ plane and the lower edge of the second Riemann sheet.'' Thus an analytic branch choice beyond ordinary principal logs is part of the published continuation.
+
+No spectator-momentum contour, complex-rotation angle, moving OPE singularity analysis, or explicit three-body discontinuity-addition rule is described. The two signs alone do not label the genuine three-body sheet: interpreting RS$_{++}$ as the physical sheet of all stable $D\bar D\pi(\gamma)$ channels would go beyond the source and confuse an unstable-particle nominal threshold with a stable two-body threshold. The self-energy branch prescription supplies information about continuation through a subchannel cut, but the paper does not spell out a complete loop-contour homotopy for the full OPE LSE. In particular, it does not justify keeping the project kernel's principal logarithms at all pole energies.
+
+Supplementary Sec.~F uses a Flatt\'e form \emph{after} obtaining the LSE poles, adjusting it to match the $X$ pole and residues for line-shape decomposition. That is not their method of initially finding the poles. They cannot similarly reproduce the $W$ pole and residues without a background, and instead subtract the fitted $X$ contribution from the full amplitude.
+
+\section{Unitarity test, quantitative comparisons, and limitations}
+Where: \cite{Ji:2025hjw} v4, Sec.~III, Table~I, Supplementary Sec.~G and Table~IV\\
+Checked: 2026-12-03, from the LaTeX source of v4
+
+Supplementary Sec.~G states explicitly that retaining the $D^*$ self-energy but switching off OPE violates three-body unitarity. Quote: ``scheme B does not have the full $D\bar D\pi$ channel contribution (the $D^*$ self-energy is kept while the OPE is switched off), violating three-body unitarity.'' No exact cancellation of their discontinuities is asserted; they are complementary contributions required together.
+
+Table~IV gives contact-only Scheme B poles $E_X=-125-20i$ keV and $E_W=1.0+0.8i$ MeV, versus full Scheme C $E_X=-160-125i$ keV. This is \emph{not} a clean static-versus-dynamical comparison or a three-body-only pole shift: OPE \emph{and} the inelastic potential are switched off and the data are refitted. The same table prints $E_W=3.7+1.3i$ MeV for C, whereas the main-text Eq.~(4) gives $3.09+1.26i$ MeV. This discrepancy is present in the v4 source and should not be silently resolved; use Eq.~(4) for the main quoted pole and flag the table mismatch.
+
+Table~I gives branching fractions $41^{+3}_{-4}\%$ into $D^0\bar D^0\pi^0$ and $22\pm2\%$ into $D^0\bar D^0\gamma$, together about 63\%; other hidden-charm and radiative channels contribute to the pole width. Multiplying these branching fractions by the pole width is not a partial-width definition established by this paper and is not done here.
+
+The central cutoff is 1.0 GeV with variation 0.6--1.4 GeV; data and charm-mass uncertainties are also propagated. Scope is the near-threshold region through 3.9 GeV, $S$-wave open-charm dynamics, explicit $J/\psi\rho$ and $J/\psi\omega$, and collective constant absorptive parameters for other inelastic channels. OZI-suppressed inelastic rescattering and production through weak inelastic channels are neglected. The result is not a general full three-body Faddeev solution with arbitrary nonresonant $D\pi$ rescattering.
+
+
+\bibliography{../../refs}
+\end{document}

@@ -1,0 +1,64 @@
+# Plot colours of this deck, read by theme.typ and by figs/plot_colours.py. Each thing shown in data
+# (the speaker's result, another work, a dataset) keeps one colour on every slide.
+
+# The deck's things, most important first. Each takes the next scheme colour not named under
+# [colour]; a thing named there takes that scheme colour or "black". Past six, draw a background
+# thing in the light grey, or name the colour of a thing it never shares a slide with.
+things = ["baseline", "shallow", "experiment"]
+
+[colour]
+experiment = "black"
+
+# Paul Tol's "vibrant" scheme without its grey #BBBBBB, reordered blue first (published order:
+# orange, blue, cyan, magenta, red, teal). P. Tol, Colour Schemes, SRON/EPS/TN/09-002 issue 3.2
+# (2021), and tol_colors.py 2022.10, BSD-3-Clause: https://sronpersonalpages.nl/~pault/
+[scheme]
+order = ["blue", "orange", "teal", "red", "cyan", "magenta"]
+hex = { blue = "#0077BB", orange = "#EE7733", teal = "#009988", red = "#CC3311", cyan = "#33BBEE", magenta = "#EE3377" }
+
+# Context: dark for reference lines and thresholds, light for other works in the background.
+[greys]
+dark = "#646464"
+light = "#9E9E9E"
+
+# Shared by native plots and matplotlib: widths in pt; ink for text, axes and ticks; a band is its
+# thing's colour at this opacity, under the full-colour line.
+[style]
+line-width = 2.5
+axes-line-width = 1.0
+ink = "#222222"
+band-opacity = 0.25
+
+# Colour maps: sequential for densities (viridis; or cividis, batlow, mako), diverging for signed
+# quantities centred on zero (PRGn). A tool that lacks a map builds it from its stops below,
+# interpolated in sRGB.
+[maps]
+sequential = "viridis"
+diverging = "PRGn"
+
+[maps.stops]
+# ColorBrewer PRGn (Apache-2.0), sampled from matplotlib 3.11.2; not built into Typst.
+PRGn = [
+  "#40004B", "#510D5D", "#621A6E", "#732880", "#7F3C8D", "#8A529A", "#9568A6", "#A17AB2",
+  "#AE8BBD", "#BB9CC9", "#C7ABD2", "#D3BADA", "#DEC9E2", "#E8D7E9", "#EDE2EE", "#F2EDF3",
+  "#F6F7F6", "#EDF5EB", "#E4F2E0", "#DAF0D4", "#CBEAC5", "#BBE4B5", "#ABDDA5", "#96D192",
+  "#7EC37F", "#66B56B", "#50A65A", "#3C954D", "#298440", "#187334", "#10632B", "#075223",
+  "#00441B",
+]
+# batlow, F. Crameri's Scientific Colour Maps 9.0 (MIT), sampled from cmcrameri 2.0.2; built into
+# neither tool.
+batlow = [
+  "#011959", "#08255B", "#0D315D", "#0F3B5F", "#114360", "#134B61", "#175262", "#1B5962",
+  "#226061", "#2B655E", "#356A59", "#416F53", "#4D734D", "#5A7745", "#677B3E", "#747E38",
+  "#828231", "#91862D", "#A18A2B", "#B18D2F", "#C09036", "#CF9340", "#DD954D", "#E9995C",
+  "#F29D6D", "#F9A380", "#FCA993", "#FDAFA5", "#FDB4B6", "#FDBAC7", "#FCC0D8", "#FBC6EA",
+  "#FACCFA",
+]
+# mako, seaborn 0.13.2 (BSD-3-Clause); built into Typst, not into matplotlib.
+mako = [
+  "#0B0405", "#140910", "#1C101C", "#241628", "#2B1C35", "#312142", "#37284F", "#3B2E5D",
+  "#3E356B", "#403C79", "#414387", "#3F4C92", "#3B5698", "#385F9C", "#36699F", "#3572A1",
+  "#357BA3", "#3484A5", "#348DA7", "#3496A9", "#359FAB", "#37A8AC", "#3CB1AD", "#42B9AD",
+  "#4BC2AD", "#57CBAD", "#6AD2AD", "#82D8B0", "#99DDB6", "#AEE3C0", "#C0E9CC", "#D0EFD9",
+  "#DEF5E5",
+]

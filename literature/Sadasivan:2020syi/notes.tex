@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and analytic continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+
+\section{The requested arXiv identifier is the precursor, not the pole paper}
+Where: \cite{Sadasivan:2020syi} arXiv:2002.12431v3,
+Secs.~I--II and IV--V\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+The title is \emph{Dalitz plots and lineshape of $a_1(1260)$
+from a relativistic three-body unitary approach}.
+The pole paper is instead arXiv:2112.03355v2,
+\cite{Sadasivan:2021emk}; both sources are recorded separately.
+In particular the bare fitted mass 1.232 GeV in this precursor
+must not be quoted as its extracted resonance pole.
+Sec.~IV explicitly says continuation to the $a_1$ pole
+``is beyond the scope of this work because the moving three-body
+singularities appearing in our unitary formalism require special
+attention for complex energies.''
+
+Source pins: \texttt{src/main.tex}, title and lines 707--719,
+729--736.
+
+\section{Dynamical exchange and dressed isobars are both required}
+Where: \cite{Sadasivan:2020syi} v3, Sec.~II~A\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+The isobar-spectator equation is
+$T=(B+C)+(B+C)\tau T$, with the spectator measure
+$d^3l/[(2\pi)^3\,2E_l]$.
+The $\rho$ propagator is dressed by a dispersive, energy-dependent
+$\pi\pi$ self-energy:
+\[
+ \tau(\sigma)=[\sigma-m_\rho^2-\Sigma(\sigma)]^{-1},\qquad
+ \Sigma(\sigma)=\int_0^\infty
+ \frac{dk\,k^2}{(2\pi)^3E_k}
+ \frac{\widetilde v\,\widetilde v^*}
+ {\sigma-4E_k^2+i\epsilon}.
+\]
+The exchange $B$ has the covariant denominator
+\[
+ (\sqrt{s}-E_p-E_q)^2
+ -(m_\pi^2+p^2+q^2+2pqx)+i\epsilon.
+\]
+Here the source describes the sum of forward and backward time
+orderings. This differs from the later pole paper, which uses
+only forward exchange.
+The contact term $C$ is real in the physical region.
+The common on-shell decay vertex and covariant form-factor
+content in exchange, self-energy, and final decay are constrained
+by three-body unitarity. A stable $\rho$ propagator is explicitly
+said to violate this requirement.
+The source claims exact three-body unitarity for the retained
+$\rho\pi$ S- and D-wave model; this is not a claim that omitted
+$\sigma\pi$ and other channels vanish.
+There is no stated cancellation that permits dropping either
+the exchange or the self-energy discontinuity.
+
+Source pins: \texttt{src/main.tex}, lines 156--169, 230--255,
+279--296.\par
+Source equation labels:
+\begin{itemize}
+\item \texttt{eq:taumatrix};
+\item \texttt{eq:selfenergy};
+\item \texttt{eq:Bethe-Salpeter};
+\item \texttt{eq:BmatrixPlane}.
+\end{itemize}
+
+\section{A rotated ray solves physical energies, not yet the resonance problem}
+Where: \cite{Sadasivan:2020syi} v3, Sec.~III~B and Sec.~IV\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+Both spectator momenta of the discretized equation are placed on
+the same downward ray, for example
+$\operatorname{Im}k/\operatorname{Re}k=-\alpha$ with
+$\alpha=0.2$. The exchange singularities depend on the other
+complex momentum: deforming the contour moves both the contour
+and the forbidden set. They check that exchange, self-energy,
+and form-factor singularities do not cross it and that the
+physical $+i\epsilon$ prescription is respected.
+For simplicity the inner self-energy uses the same ray;
+the paper says this also selects the correct self-energy sheet.
+Equality to the physical integral requires the stated large-momentum
+falloff from the form factors.
+
+The outgoing physical spectator amplitude is reconstructed from
+complex momenta by a fitted Pad\'e approximant. The stated condition
+is that there be no additional nonanalyticities between the ray
+and the real outgoing-momentum axis.
+This is continuation in external momentum for real-energy
+observables, \emph{not} a completed second-three-body-sheet pole search.
+
+The rescattering effect in projected Dalitz plots is about 5\%.
+Sec.~IV warns that incomplete rescattering can distort extracted
+resonance parameters. The calculation excludes $\sigma\pi$ and
+higher two-body inelastic effects; it supplies no static/dynamical
+pole shift because no pole was extracted.
+
+\textbf{Inference for TOPT OME.}
+A constant complex rotation is an admissible numerical technique
+only after checking the moving exchange set for \emph{all}
+momentum pairs on that ray, regulator singularities, and the
+endpoint/asymptotic conditions. Merely rotating away from
+two-body poles is insufficient. Nothing here says a two-body
+SP sign selects a three-body logarithm branch or that the principal
+potential is valid at a final resonance energy.
+
+Source pins: \texttt{src/main.tex}, lines 581--602, 714--725.
+
+\bibliography{../../refs}
+\end{document}

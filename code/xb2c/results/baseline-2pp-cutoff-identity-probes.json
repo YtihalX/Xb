@@ -1,0 +1,30 @@
+{
+  "4_archived": {
+    "E_MeV": -101.68396322978515,
+    "M_MeV": 10547.816036770215,
+    "M_minus_BB_MeV": -11.223963229784944,
+    "mode_index": 3,
+    "S_fraction_in_2meson": 0.0016259176188281395,
+    "j3_fraction_in_2meson": 0.9854841365903928
+  },
+  "5": [
+    {
+      "E_MeV": -241.0076452007948,
+      "M_MeV": 10408.492354799206,
+      "M_minus_BB_MeV": -150.5476452007946,
+      "mode_index": 2,
+      "S_fraction_in_2meson": 7.383443352954312e-06,
+      "j3_fraction_in_2meson": 0.9979380398575548,
+      "doubled_node_shift_MeV": 3.1558089474970075e-11
+    },
+    {
+      "E_MeV": -130.2706529954767,
+      "M_MeV": 10519.229347004522,
+      "M_minus_BB_MeV": -39.81065299547648,
+      "mode_index": 3,
+      "S_fraction_in_2meson": 0.46369077809762627,
+      "j3_fraction_in_2meson": 0.0003584387901783348,
+      "doubled_node_shift_MeV": -4.668487818548783e-11
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+% Update for pole_analysis.tex (2026-12-18). Paste below the existing sections.
+% Upload update-121826/ under Figs.dir/ in Overleaf.
+% Assumed macros/packages: graphicx, booktabs, amsmath, amssymb.
+
+\section{Update, 18 December 2026}
+
+Let $x_{\rm hf}$ be a parameter tuning the hyperfine splitting continuously, we can see that the $X_b$ and $X_{b2}$ in both deep bound and shallow cases agree (Fig.~\ref{fig:121826-01}).
+One thing that's a bit tricky is that when following the reasonance pole on $(-,-,+)$ sheet, we inevitably run into the left-hand cut on complex k-plane and lose track of it, yet a shadow companion on $(-,+,+)$ sheet is found, which continues to heavy-quark limit smoothly, thus we conclude that the $X_{b2}$ and $X_b$ agree in heavy-quark limit in the shallow solution (Fig.~\ref{fig:121826-01}, bottom).
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{Figs.dir/update-121826/01a.pdf}\par
+  \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{Figs.dir/update-121826/01b.pdf}
+  \caption{$X_b$ ($1^{++}$) and $2^{++}$ poles as the hyperfine splitting is switched off,
+    $x_{\rm hf}=1\to0$. }
+  \label{fig:121826-01}
+\end{figure}
+
+We also checked that the previously found $\Lambda$ dependent pole can only be generated when $B^*\bar B^*(^5G_2)$ channel is present (Fig.~\ref{fig:121826-02}).
+In Fig.~\ref{fig:121826-02} the circles are poles with G-wave included, and crosses are solutions with G-wave removed.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Figs.dir/update-121826/02.pdf}
+  \caption{Bound levels with the $G$ wave (circles) and without it (crosses).
+    At each cutoff we use the same $C(\Lambda)$ and $V_0(\Lambda)$ from the
+    deeply bound $1^{++}$ fit in both calculations. Colour indicates the
+    compact fraction. The right panel enlarges the region near $B\bar B$.}
+  \label{fig:121826-02}
+\end{figure}
+
+now we identify several spurious poles in our calculation, the D/G-wave generated pole (Fig.~\ref{fig:121826-02}), and the same deep spurious pole that's also in $1^{++}$ fit, after projecting the two out, refitting $C$ basically does nothing (Table~\ref{tab:projected-contact}).
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Case & Fit & $V_0$ & $C$ & $\delta_1$ & $\delta_2$ & $\delta_3$ & $\Delta M$\\
+    \midrule
+    Baseline & input & 371.47 & $-16.26782$ & $-19.64$ & $-13.04$ & $-2.93$ & 13.71\\
+             & best  & 371.47 & $-15.03300$ & $-19.61$ & $-13.05$ & $+0.12$ & 13.60\\
+    \midrule
+    Shallow  & input & 361.60 & $+2.66463$  & $-28.77$ & $-22.82$ & $+15.26$ & 22.96\\
+             & best  & 361.60 & $-14.83641$ & $-29.45$ & $-22.78$ & $+0.17$  & 21.50\\
+    \bottomrule
+  \end{tabular}
+  \caption{Projected $2^{++}$ spectrum with $C$ from the $1^{++}$ fit
+    (input) or chosen to minimise $\Delta M=(\sum_{n=1}^3\delta_n^2/3)^{1/2}$
+    (best). For each $\chi_{b2}(nP)$, $\delta_n$ is the nearest bound
+    pole mass minus the PDG mass. All entries are in MeV except $C$
+    ($\mathrm{GeV}^{-2}$).}
+  \label{tab:projected-contact}
+\end{table}
+
+Also with the two  poles projected out this time we can connect again the deep cound case and shallow case by varying $C$ (Fig.~\ref{fig:121826-03}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{Figs.dir/update-121826/03.pdf}
+  \caption{Projected $2^{++}$ spectrum at fixed $V_0=371.47$~MeV.
+    The inset resolves the avoided crossing. Colour gives the compact
+    fraction of bound states only. The solid blue and dashed orange
+    curves show the real parts and widths of poles on the indicated
+    sheets.}
+  \label{fig:121826-03}
+\end{figure}
+
+

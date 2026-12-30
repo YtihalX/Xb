@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Perturbative pions and the neutral three-body cut}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The small pion scale permits perturbative exchange, not perturbative binding}
+Where: \cite{Fleming:2007rp} arXiv:hep-ph/0703168v2, Eqs.~(5)--(6), Sec.~II, Eq.~(10)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+This paper treats the neutral $C=+$ combination of $D^0\bar D^{*0}$ and
+$D^{*0}\bar D^0$, with a nonrelativistic $\pi^0$. Its phase convention has a
+plus sign in that combination; it is not the project's heavy-antimeson
+phase convention. Its $f_\pi=132$ MeV is also not the project's $F_\pi$.
+Writing the paper's reduced heavy-pair mass as $M_{DD^*}$,
+\[
+ \delta=\Delta-m_{\pi^0}\simeq7\ {\rm MeV},\qquad
+ \mu_{\rm F}^2=\Delta^2-m_{\pi^0}^2\simeq2m_{\pi^0}\delta,\qquad
+ \mu_{\rm F}\simeq45\ {\rm MeV},
+\]
+where $\mu_{\rm F}$ is the paper's $\mu$, not a reduced mass.
+The denominator of its exchange amplitude is $\boldsymbol q^2-\mu_{\rm F}^2$,
+not $\boldsymbol q^2+m_{\pi^0}^2$. The paper explicitly describes the
+coordinate-space force as ``oscillatory rather than Yukawa-like.''
+
+The estimate for an extra pion exchange is
+\[
+ \frac{g^2 M_{DD^*}\mu_{\rm F}}{4\pi f_\pi^2}
+ \simeq\frac1{20}\text{--}\frac1{10}\quad(g=0.5\text{--}0.7).
+\]
+Sec.~II counts $p_D,p_\pi,\gamma,\mu_{\rm F}$ as $Q$ and energies as $Q^2$,
+with $\gamma=\sqrt{2M_{DD^*}E_B}$. The contemporaneous binding-energy range
+gave $\gamma\lesssim48$ MeV. The nonderivative contact is enhanced to
+$C_0\sim Q^{-1}$ and summed to all orders; OPE is $Q^0$ and perturbative.
+Thus a shallow pole is already present before pion corrections.
+
+\emph{Inference for our calculation:} $E_B\ll\delta$ alone is not the
+criterion for perturbative OPE. One must compare the heavy-pair binding
+momentum with $\sqrt{2m_\pi\delta}$ and check the exchange expansion
+parameter. A very small $E_B$ permits a pionless starting point; keeping
+explicit perturbative pions retains calculable long-distance effects.
+The quoted neutral gap is not the isospin-averaged charm gap.
+
+\section{The three-body cut is evaluated by decay cuts with recoil}
+Where: \cite{Fleming:2007rp} v2, Sec.~III, Eqs.~(12)--(23), Figs.~2--6\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The irreducible two-point function $\Sigma$ gives the resonance-region
+width through Eq.~(15),
+\[
+ \Gamma_{D^0\bar D^0\pi^0}
+ =\frac{2\,{\rm Im}\Sigma(-E_B)}
+ {{\rm Re}\Sigma'(-E_B)}.
+\]
+The paper says that $2\,{\rm Im}\Sigma$ ``corresponds to the square of the
+decay diagrams.'' Both constituent decay amplitudes and their interference
+are included. At NLO there are additional pion-exchange graphs,
+wave-function corrections, and the derivative/contact transitions $C_2,B_1$.
+This is a perturbative implementation of the three-body absorptive part,
+not a fully iterated unitary three-body scattering equation.
+No cancellation removing the physical three-body cut is established here.
+
+For virtual pion graphs the authors drop recoil terms suppressed by
+$m_\pi/m_D\simeq0.07$, obtaining the potential denominator
+$(\boldsymbol q+\boldsymbol l)^2-\mu_{\rm F}^2-i0$ in Eq.~(18).
+They explicitly do \emph{not} do this for the cut: Eq.~(19) contains
+\[
+ \delta_{\rm Dirac}\!\left(\mu_{\rm F}^2-p_\pi^2
+ -\frac{m_\pi}{M_{DD^*}}\gamma^2
+ -\frac{m_\pi}{m_D}(p_D^2+p_{\bar D}^2)\right).
+\]
+Dropping these small recoil terms would leave the heavy final-state
+momentum integrations unconstrained. Their statement is:
+``the on-shell propagating pion in the final state cannot be treated in
+the potential approximation.'' The physical three-body phase space is
+therefore retained for the decay rate. The virtual-graph approximation is
+assigned an error of NLO times $m_\pi/m_D$, comparable to NNLO in their estimate.
+
+There is no spectator-contour pole search. Feynman $i0$ prescriptions,
+energy contour integration, dimensional regularization and PDS are used;
+the pole is expanded locally as $E=-E_B-i\Gamma/2$ in Eq.~(12).
+The paper does not supply a global sheet catalogue or a rule for following
+kernel logarithms behind a three-body cut. Its calculations are at the
+resonance peak, where a Breit--Wigner approximation is considered adequate.
+
+\section{The neutral three-body width is tens of keV; exchange corrections are small}
+Where: \cite{Fleming:2007rp} v2, Eq.~(22), Eq.~(23), Fig.~7, Secs.~III--IV\\
+Checked: 2026-12-03, from the LaTeX source of v2; Fig.~7 also inspected in the pinned PDF
+
+The LO rate, before spin averaging and phase-space integration, is
+\[
+ \frac{d\Gamma_{\rm LO}}{dp_D^2\,dp_{\bar D}^2}
+ =\frac{g^2\,2\pi\gamma}{32\pi^3f_\pi^2}
+   (\boldsymbol p_\pi\cdot\boldsymbol\epsilon_X)^2
+ \left(\frac1{p_D^2+\gamma^2}
+       +\frac1{p_{\bar D}^2+\gamma^2}\right)^2.
+\]
+For $g=0.6$, graphical readings of the LO curve in Fig.~7 are about
+$40$ keV at $E_B=0.2$ MeV and $26$ keV at $E_B=0.6$ MeV, relative to the
+neutral $D^0\bar D^{*0}$ threshold. These are approximate plot readings,
+not tabulated values. This is the \emph{whole} neutral three-body partial
+width, not the additional OPE correction to an otherwise stable state.
+The explicit nonanalytic NLO pion corrections are stated to contribute
+only ``$\sim1\%$'' to the rate. The plotted NLO uncertainty is dominated by
+short-distance terms varied over
+$0\le r_0\le(100\,{\rm MeV})^{-1}$ and $-1\le\eta\le1$.
+
+The binding energy is an input through the condition
+$1+C_0{\rm Re}\Sigma(-E_B)=0$, not a parameter-free prediction of a pion-induced
+mass shift. There is no numerical full-dynamical versus static pole
+comparison in this paper.
+Charged three-body channels require at least two pion exchanges in this
+neutral-field setup and are beyond the order considered; charged heavy-pair
+channels and other short-distance decay channels are integrated out.
+Sec.~IV estimates that even NNLO coefficients of order five would give
+corrections of order five percent, but explicitly leaves an NNLO calculation
+as an outstanding check.
+
+\emph{Inference for our calculation:} Eq.~(22) with physical three-body
+phase space is a cheap check of the very shallow neutral-$X(3872)$
+constituent-decay limit. It does not validate an isospin-averaged
+calculation, a distant charmonium pole, or a static approximation to the
+open-cut continuation.
+
+\bibliography{../../refs}
+\end{document}

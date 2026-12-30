@@ -1,11 +1,10 @@
 //! The subdivision driver of the pole search (code/xb2c/SPEC.md, "Zig driver"). N persistent
 //! workers, each with a workspace and a plan buffer created and destroyed on its own thread,
-//! take rectangles and real-axis energies from a shared queue. A rectangle that is excluded,
-//! counts two or more zeros, or stays unresolved is split off-centre, down to the minimum size,
-//! and its children go back on the queue. Every rectangle becomes one JSON line keyed by an id
-//! that encodes its subdivision path, so a record's content does not depend on scheduling or
-//! worker count. The output is JSON lines of four kinds: "run" (inputs, first), "rectangle",
-//! "scan", and "summary" (last).
+//! take rectangles, boundary points and real-axis energies from a shared scheduler. A rectangle
+//! that is excluded, counts two or more zeros, or stays unresolved is split off-centre, down to
+//! the minimum size, and its children go back on the queue. Rectangle records are keyed by
+//! subdivision path, so their content does not depend on scheduling or worker count. The output
+//! is JSON lines of four kinds: "run" (first), "rectangle", "scan", and "summary" (last).
 const std = @import("std");
 const xb = @import("xb");
 const rectangle = @import("rectangle");
@@ -136,7 +135,7 @@ pub const Found = struct { id: []const u8, sheet: []const u8, E: [2]f64, M: f64,
 /// Where the run's time went (SPEC.md, user story 21), in seconds.
 pub const Timing = struct {
     wall: f64 = 0,
-    /// Summed over workers.
+    /// Summed over workers, excluding time waiting for another worker's boundary evaluations.
     jobs: f64 = 0,
     /// Summed over workspaces, from xb_timing; the rest of jobs is certification, refinement
     /// steps and the driver. kernel_double holds the double-precision moments and their
@@ -343,10 +342,92 @@ fn longSide(b: xb.xb_rect) f64 {
 /// A queued job: a rectangle, or the index of a scan energy.
 const Task = union(enum) { cell: Cell, scan: u32 };
 
+/// Lives on the rectangle owner's stack until every claimed point finishes. The scheduler's
+/// mutex guards the round's bookkeeping; the plan is shared read-only and point writes are disjoint.
+const Round = struct {
+    plan: *const xb.xb_plan,
+    batch: rectangle.Batch,
+    remaining: usize,
+    next: usize = 0,
+    link: std.DoublyLinkedList.Node = .{},
+    done: Io.Condition = .init,
+    failure: ?struct { index: usize, err: anyerror } = null,
+};
+
+const Evaluation = struct { round: *Round, index: usize };
+const Work = union(enum) { job: Task, point: Evaluation };
+
+const WorkQueue = struct {
+    tasks: Io.Queue(Task),
+    mutex: Io.Mutex = .init,
+    ready: Io.Condition = .init,
+    rounds: std.DoublyLinkedList = .{},
+
+    fn put(self: *WorkQueue, io: Io, tasks: []const Task, min: usize) !usize {
+        // Do not hold the scheduler lock if the rectangle/scan queue needs to make space.
+        const n = try self.tasks.put(io, tasks, min);
+        if (n != 0) {
+            self.mutex.lockUncancelable(io);
+            defer self.mutex.unlock(io);
+            for (0..n) |_| self.ready.signal(io);
+        }
+        return n;
+    }
+
+    fn close(self: *WorkQueue, io: Io) void {
+        self.tasks.close(io);
+        self.mutex.lockUncancelable(io);
+        defer self.mutex.unlock(io);
+        self.ready.broadcast(io);
+    }
+
+    fn get(self: *WorkQueue, io: Io) !?Work {
+        try self.mutex.lock(io);
+        defer self.mutex.unlock(io);
+        while (true) {
+            if (self.rounds.first) |node| {
+                const round: *Round = @fieldParentPtr("link", node);
+                return .{ .point = self.claim(round).? };
+            }
+            var task: [1]Task = undefined;
+            if ((self.tasks.getUncancelable(io, &task, 0) catch return null) != 0) return .{ .job = task[0] };
+            try self.ready.wait(io, &self.mutex);
+        }
+    }
+
+    /// Called with the lock held. Once the last point is claimed, nobody else can find this
+    /// round; its owner still waits for the evaluations already in progress.
+    fn claim(self: *WorkQueue, round: *Round) ?Evaluation {
+        const index = round.next;
+        const len = round.batch.len();
+        if (index == len) return null;
+        round.next += 1;
+        if (round.next == len) self.rounds.remove(&round.link);
+        return .{ .round = round, .index = index };
+    }
+
+    fn evaluate(self: *WorkQueue, io: Io, model: *const xb.xb_model, ws: *xb.xb_ws, point: Evaluation) void {
+        const round = point.round;
+        const failure: ?anyerror = blk: {
+            rectangle.evaluatePoint(model, ws, round.plan, round.batch.point(point.index)) catch |err| break :blk err;
+            break :blk null;
+        };
+        self.mutex.lockUncancelable(io);
+        defer self.mutex.unlock(io);
+        if (failure) |err| {
+            if (round.failure == null or point.index < round.failure.?.index)
+                round.failure = .{ .index = point.index, .err = err };
+        }
+        round.remaining -= 1;
+        if (round.remaining == 0) round.done.signal(io);
+    }
+};
+
 const Worker = struct {
     ws: *xb.xb_ws,
     plan: *xb.xb_plan,
     samples: std.ArrayList(rectangle.Sample) = .empty,
+    boundary_wait: i96 = 0,
     /// Children that did not fit in the queue; this worker takes them first.
     local: std.ArrayList(Task) = .empty,
 };
@@ -360,8 +441,8 @@ const Search = struct {
     /// M_th: E is measured from it.
     origin: f64,
     plan_size: usize,
-    queue: Io.Queue(Task),
-    /// Jobs queued or in progress; the last one to finish closes the queue.
+    queue: WorkQueue,
+    /// Rectangle and scan jobs queued or in progress; the last one closes the queue.
     pending: std.atomic.Value(usize) = .init(0),
     failed: std.atomic.Value(bool) = .init(false),
     /// Guards out, err and the summary below.
@@ -401,22 +482,27 @@ const Search = struct {
         defer w.local.deinit(self.gpa);
         var busy: i96 = 0;
         while (true) {
-            const task = w.local.pop() orelse (self.queue.getOne(self.io) catch break);
-            if (!self.failed.load(.acquire)) {
-                const start = Io.Clock.awake.now(self.io);
-                (switch (task) {
-                    .cell => |cell| self.execute(&w, cell),
-                    .scan => |index| self.scanPoint(&w, index),
-                }) catch |err| self.fail(err);
-                busy += start.durationTo(Io.Clock.awake.now(self.io)).toNanoseconds();
+            const item: Work = if (w.local.pop()) |job| .{ .job = job } else (try self.queue.get(self.io) orelse break);
+            const start = Io.Clock.awake.now(self.io);
+            switch (item) {
+                .point => |point| self.queue.evaluate(self.io, self.model, w.ws, point),
+                .job => |task| {
+                    if (!self.failed.load(.acquire)) {
+                        (switch (task) {
+                            .cell => |cell| self.execute(&w, cell),
+                            .scan => |index| self.scanPoint(&w, index),
+                        }) catch |err| self.fail(err);
+                    }
+                    if (self.pending.fetchSub(1, .acq_rel) == 1) self.queue.close(self.io);
+                },
             }
-            if (self.pending.fetchSub(1, .acq_rel) == 1) self.queue.close(self.io);
+            busy += start.durationTo(Io.Clock.awake.now(self.io)).toNanoseconds();
         }
         var t: xb.xb_timing = undefined;
         try rectangle.check(xb.xb_ws_timing(ws, &t));
         self.mutex.lockUncancelable(self.io);
         defer self.mutex.unlock(self.io);
-        self.timing.jobs += seconds(busy);
+        self.timing.jobs += seconds(busy - w.boundary_wait);
         self.timing.kernel_double += seconds(t.kernel_double_ns);
         self.timing.moments_extended += seconds(t.moments_extended_ns);
         self.timing.assembly += seconds(t.assembly_ns);
@@ -434,8 +520,38 @@ const Search = struct {
         self.queue.close(self.io);
     }
 
+    const Sampling = struct {
+        search: *Search,
+        worker: *Worker,
+
+        fn evaluate(ctx: *const anyopaque, plan: *const xb.xb_plan, batch: rectangle.Batch) !void {
+            const self: *const Sampling = @ptrCast(@alignCast(ctx));
+            const search = self.search;
+            const io = search.io;
+            const queue = &search.queue;
+            var round: Round = .{ .plan = plan, .batch = batch, .remaining = batch.len() };
+            queue.mutex.lockUncancelable(io);
+            defer queue.mutex.unlock(io);
+            queue.rounds.append(&round.link);
+            queue.ready.broadcast(io);
+            while (queue.claim(&round)) |point| {
+                queue.mutex.unlock(io);
+                queue.evaluate(io, search.model, self.worker.ws, point);
+                queue.mutex.lockUncancelable(io);
+            }
+            if (round.remaining != 0) {
+                const start = Io.Clock.awake.now(io);
+                // Even on cancellation, the plan and samples must outlive the helpers.
+                while (round.remaining != 0) round.done.waitUncancelable(io, &queue.mutex);
+                self.worker.boundary_wait += start.durationTo(Io.Clock.awake.now(io)).toNanoseconds();
+            }
+            if (round.failure) |f| return f.err;
+        }
+    };
+
     fn execute(self: *Search, w: *Worker, cell: Cell) !void {
         const region = self.spec.domain[cell.region];
+        const sampling: Sampling = .{ .search = self, .worker = w };
         const job: rectangle.Job = .{
             .bounds = cell.bounds,
             .sheet = xbSheet(region.sheet),
@@ -445,6 +561,7 @@ const Search = struct {
             },
             .options = self.spec.options.job,
             .seeds = cell.seeds.slice(),
+            .sampler = if (self.spec.workers > 1) .{ .context = &sampling, .evaluate = Sampling.evaluate } else null,
         };
         const b = cell.bounds;
         const long = longSide(b);
@@ -824,7 +941,7 @@ pub fn run(io: Io, gpa: Allocator, params: xb.xb_params, spec: Spec, out: *Io.Wr
         .spec = spec,
         .origin = if (params.sector == xb.XB_1PP) params.m_B + params.m_Bstar else 2 * params.m_Bstar,
         .plan_size = plan_size,
-        .queue = .init(buffer),
+        .queue = .{ .tasks = .init(buffer) },
         .out = out,
     };
     defer search.deinit();
@@ -843,15 +960,17 @@ pub fn run(io: Io, gpa: Allocator, params: xb.xb_params, spec: Spec, out: *Io.Wr
                 .region = @intCast(i),
                 .id = .root(i),
             };
-            search.queue.putOne(io, .{ .cell = cell }) catch |err| {
+            _ = search.queue.put(io, &.{.{ .cell = cell }}, 1) catch |err| {
                 if (err == error.Canceled) search.fail(err);
                 break :seed;
             };
         }
-        for (0..points) |i| search.queue.putOne(io, .{ .scan = @intCast(i) }) catch |err| {
-            if (err == error.Canceled) search.fail(err);
-            break :seed;
-        };
+        for (0..points) |i| {
+            _ = search.queue.put(io, &.{.{ .scan = @intCast(i) }}, 1) catch |err| {
+                if (err == error.Canceled) search.fail(err);
+                break :seed;
+            };
+        }
     }
     try group.await(io);
     if (search.err) |err| return err;

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts in the complex-scaled LSE}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The observable OPE singularity is distinct from the three-body threshold}
+Where: \cite{Wang:2023iaz} v1 (arXiv:2309.09861v1), Sec.~II, Eqs.~(3)--(4), Fig.~2, Sec.~IV, Fig.~6\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The model is a single isoscalar $S$-wave $DD^*$ channel with contact plus energy-dependent OPE.
+Its pion denominator is
+\[
+ (E'+\delta)^2-p^2-p'^2+2pp'z-m_\pi^2+i0,\quad
+ E'=\frac{k_0^2}{2\mu},\quad\delta=m_{D^*}-m_D .
+\]
+The Green function is $2\mu/(k_0^2-q^2+i0)$: no dynamical $D^*$ self-energy or constituent width occurs in the displayed LSE.
+Resumming this complex OPE is not, by itself, the full OPE-plus-self-energy three-body-unitary construction of Du.
+The paper motivates resummation by unitarity but does not demonstrate that the omitted diagonal self-energy is restored.
+The basic three-body threshold is $E_{\rm total}=2m_D+m_\pi$.
+In addition, the on-shell projected OPE has an endpoint branch point
+\[
+ k_0^2=\frac{m_{\rm eff}^2}{4}
+ =\frac{(E'+\delta)^2-m_\pi^2}{4}.
+\]
+This is the ``extra new structure'' of Fig.~6, not a second molecular pole and not the basic three-body threshold.
+For $m_{\rm eff}^2>0$ it lies above the two-body threshold on the real axis; for $m_{\rm eff}^2<0$ it is a left-hand cut below threshold.
+The sign is opposite to the usual $\mu^2=m_\pi^2-q_0^2$.
+
+Figure~2 freezes $m_{\rm eff}^2=\pm8.43\,10^{-4}$ GeV$^2$ solely to illustrate the geometry.
+For real external $p=\kappa$ and physical $m_{\rm eff}^2>0$, the four spectator-plane branch points are
+$\kappa+m_{\rm eff}+i0$, $\kappa-m_{\rm eff}-i0$,
+$-\kappa+m_{\rm eff}+i0$, and $-\kappa-m_{\rm eff}-i0$.
+For $p=i\kappa$ they are $\pm m_{\rm eff}\pm i\kappa$.
+The branch-cut topology changes at $\kappa=|m_{\rm eff}|$, a \emph{different} momentum from the on-shell endpoint $k_0=|m_{\rm eff}|/2$.
+For a closed three-body channel the corresponding shifts are imaginary.
+\emph{Inference:} these are the static-transfer counterparts of our exchanged-meson endpoints, but not the recoil-dependent TOPT three-body branch-point equations.
+
+\section{Continuation requires moving the contour and the kernel logarithm together}
+Where: \cite{Wang:2023iaz} v1, Sec.~III, Eqs.~(9)--(12), Figs.~3--4, Sec.~IV, Eqs.~(14)--(16), Appendix~A\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+For a small real external momentum a clockwise loop rotation $q\to qe^{-i\theta}$ avoids the pion endpoints.
+The resulting mixed-contour LSE, Eq.~(10), is not directly a closed iterative equation.
+They first solve for a half-on-shell $T$ with its first argument and loop momentum continued consistently (Eq.~(11)), and reconstruct the on-shell amplitude from it.
+For counterclockwise external continuation $p=\kappa e^{i\phi}$, the small-$\kappa$ loop contour must rotate \emph{clockwise}, $q\to qe^{-i\phi}$ (Eq.~(12)), not follow the external leg.
+For larger $\kappa$, the text prescribes $q\to qe^{-i(180^\circ-\phi)}$.
+For $p=i\kappa$ below threshold it recommends a path near the negative imaginary axis.
+The rule follows which moving branch points cross the original contour, not simply a free-propagator sheet sign.
+
+For real $p>|m_{\rm eff}|$, a single clockwise ray crosses a circular OPE cut and enters another sheet.
+The source discusses crossing that cut in the upper half-plane and crossing back, rather than claiming a universal ray works.
+When a contour crosses the logarithmic cut, the v1 text explicitly requires ``an additional factor of $-2\pi i$ associated with the appropriate principal value.''
+Equations~(14)--(16) exhibit a spurious $1/(\kappa p)$ divergence if one naively puts $p=i\kappa$ but leaves the real loop contour on the wrong logarithm branch.
+This is an analytic-continuation defect, not the physical observable singularity.
+No channel-by-channel integer labels for the three-body logarithmic sheets are supplied; the sheet is selected operationally by continuation and contour.
+
+Appendix~A gives a real-axis alternative: integrate the logarithmic singularity analytically in small cells about the two positive endpoints, holding the smooth part fixed there.
+The distinct simple Green-function pole is handled by ``a principle value integral and discontinuity.''
+Thus the paper itself distinguishes logarithmic endpoint treatment from the simple-pole operation underlying SP.
+Its isospin-limit numerical example reproduces the earlier CSM pole/line shape, using $C_t=-22.3$ GeV$^{-2}$, $\Lambda=0.5$ GeV, $m_D=1.867$ GeV, $m_{D^*}=2.009$ GeV and $m_\pi=0.139$ GeV.
+It does not give a new table of pole shifts from a dressed constituent propagator.
+The extra enhancement survives $\Lambda=0.5$--$0.7$ GeV and recoil (Appendix~B, Fig.~9).
+The authors caution that it concerns \emph{on-shell} $DD^*$ scattering: inclusive production need not have an on-shell initial pair.
+
+\section{Published Supplemental Material and limitations of the contour statements}
+Where: \cite{Wang:2023iaz}, PRD \textbf{109}, L071505 (2024), Supplemental Material, Eqs.~(2)--(7), Figs.~2, 4--5; v1 Appendices~A--B, Eq.~(20), Figs.~8--9\\
+Checked: 2026-12-03, from the LaTeX source of v1 for the appendices; from the published supplemental PDF for its organization and Eq.~(5) qualification
+
+The published supplement is at
+\url{https://journals.aps.org/prd/supplemental/10.1103/PhysRevD.109.L071505/Supplemental_material.pdf}.
+No separate journal-supplement LaTeX is supplied in the arXiv v1 archive; its real-axis singular-cell algorithm and recoil discussion are source-backed by the v1 appendices.
+The published supplement's Eq.~(5) discussion is more qualified than the v1 discussion: for $p>|m_{\rm eff}|$, ``the only available integral path is along the positive real axis''; it mentions possible cut-cross-and-recross contours but says correctly obtaining the continued half-on-shell $T$ is difficult.
+It is not evidence that arbitrary circular-cut deformations have been implemented.
+With recoil,
+\[
+ m_{\rm eff}^2=\left(E'+m_{D^*}-m_D-\frac{p^2+p'^2}{2m_D}\right)^2-m_\pi^2 .
+\]
+The endpoint equation has eight roots, four near $4$ GeV and outside the EFT region.
+The four near-origin roots move modestly at small momenta; at larger momenta $m_{\rm eff}^2$ can turn negative and change the circular-cut geometry.
+The extra on-shell enhancement persists in their plotted recoil calculation.
+
+\paragraph{Comparison with the deformed SP method (inference).}
+The closest match is the supplement's separation of the Green pole's principal value/discontinuity from the potential's logarithmic singular cells.
+Our SP signs cannot replace the latter or select the $DD\pi$ sheet.
+A fixed energy-rectangle contour would need a joint homotopy/branch certificate covering the moving OPE cuts and any on-shell rows.
+The paper provides neither that certificate nor proof that principal logarithms suffice.
+There is also an unresolved implementation qualification: its literal negative-imaginary infinite ray and Gaussian regulator are not automatically compatible, because $\exp[-q^2/\Lambda^2]$ grows on that ray.
+The paper does not explain a finite-ray return or regulator continuation resolving this; its ``near the negative imaginary axis'' statement should not be imported as a universally convergent prescription.
+
+
+\bibliography{../../refs}
+\end{document}

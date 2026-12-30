@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{The $D\bar D\pi$ cut in Lippmann--Schwinger equations: a literature survey}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{Question}
+
+In charm $m_{D^*}-m_D>m_\pi$: the decay $D^*\to D\pi$ is open and the $D\bar D\pi$ threshold lies below the $D\bar D^*$ threshold, by $\delta=m_{D^{*0}}-m_{D^0}-m_{\pi^0}=7.14\pm0.07~\MeV$ in the neutral channel \cite{Braaten:2015tga} (v1, Sec.~I) and by about $3~\MeV$ with isospin-averaged masses (our estimate). The $\X$ and the $\chi_{c1}(4010)$ lie above it. Our continuation (note~07, S40) subtracts two-body propagator poles with Sokhotski--Plemelj (SP) terms and proves that every logarithm of the one-meson-exchange kernel is principal only below the lowest three-body threshold. This survey collects how the literature puts the $D\bar D\pi$ cut into Lippmann--Schwinger-type equations and how it reaches poles behind that cut. Statements marked \emph{inference} are ours, not the papers'. Each paper's pinned passages are in \texttt{literature/<citekey>/notes.tex}.
+
+\section{Where the cut enters: one three-body propagator in two places}
+
+The derivation of \cite{Baru:2011rs} (v2, Sec.~II) keeps the $D\bar D\pi$ state explicitly and eliminates it. With the two- and three-body energy denominators
+\begin{equation}
+D_2(p)=m+m_*+\frac{p^2}{2\mu_*}-M,\qquad
+D_3(\vep,\veq)=2m+m_\pi+\frac{p^2}{2\mu_p}+\frac{q^2}{2\mu_q}-M,
+\end{equation}
+the same $D_3$ appears in the $D^*$ self-energy and in the one-pion exchange,
+\begin{equation}
+\Sigma(p)=\frac{g^2}{3}\int\frac{q^2\,d^3q}{D_3(\vep,\veq)},\qquad
+V^{mn}_{\pm}(\vep,\vep')=\mp g^2\,\frac{(\vep'+\alpha\vep)_m(\vep+\alpha\vep')_n}{D_3(\vep,\vep')},
+\end{equation}
+with $-i0$ in $D_3$ and recoil kept, e.g.\ $D_{300}=2m_0+m_{\pi^0}+(p^2+p'^2)/2m_0+(\vep+\vep')^2/2m_{\pi^0}-M-i0$. Both carry the three-body cut. For their static comparison, with a constant $D^*$ width and the static $D_3$, the authors note that ``the constant width and the imaginary part of the potential, represent the same effect of the decay $D^*\to D\pi$ \dots\ keeping only one of these effects would lead to inconsistent treatment''; their full calculation keeps the $\pi D\bar D$ states and the running $D^*$ width together \cite{Baru:2011rs} (v2, subsection ``The effect of dynamical pions on a near-threshold resonance''). \cite{Ji:2025hjw} (v4, App.~G) states that keeping the self-energy while switching off the OPE violates three-body unitarity. No paper read here claims that the two discontinuities cancel. The seed--pair--three-body equation with nested self-energies is derived, without OPE, in \cite{Hanhart:2010wh} (v2).
+
+Our TOPT kernel already contains the $D_3$-type denominator (the three-body points of note~07); what our model lacks in charm is $\Sigma$, since $B^*$ is stable (\emph{inference}).
+
+\paragraph{Static OPE.} Dropping the energy dependence of $D_3$ gives a Yukawa with $\mu^2=m_\pi^2-(m_{D^*}-m_D)^2<0$. \cite{Lin:2022wmj} (v2, Eqs.~(2.14)--(2.16)) write $m_{\rm eff}^2=\delta^2-m_\pi^2=-\mu^2$; the static potential then has real singularities at transfer $\pm m_{\rm eff}$ and oscillates in coordinate space. Static OPE overestimates widths: for the $\X$, ``the width of the $X$ from the $D\bar D\pi$ intermediate states is reduced from 102 to 44~keV'' when the pion propagates \cite{Baru:2011rs} (v2, Table~I, $\Lambda=500~\MeV$, binding $0.5~\MeV$; the rows include a constant radiative $D^*$ width); for the $T_{cc}^+$, static OPE with a constant width gives a half width ``around 70~keV'', against a width of $56~\mathrm{keV}$ in the full treatment \cite{Du:2021zzh} (v2, subsection on the fits to the $D^0D^0\pi^+$ spectrum).
+
+\section{Approaches}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.19\textwidth}p{0.29\textwidth}p{0.29\textwidth}p{0.15\textwidth}@{}}
+\toprule
+Approach & What is kept & How poles are found & Papers\\
+\midrule
+Static or complex OPE & energy-independent OPE, constant or no $D^*$ width & real-energy line shapes; no three-body sheet & \cite{Baru:2016iwj}\\
+Perturbative pions (XEFT) & contact resummed; pion exchange and $D^*$ decay to fixed order & local expansion $E=-E_B-i\Gamma/2$; pole is an input & \cite{Fleming:2007rp,Braaten:2015tga}\\
+Isobar LSE: dressed $D^*$ + TOPT OPE & $\Sigma(E)$ with its continuation; recoil-retaining OPE & complex $E$ on a self-energy contour, a spectator contour and an angular contour or discontinuity & \cite{Baru:2011rs,Du:2021zzh,Qiu:2023uno,Zhang:2024dth,Peng:2026mte,Ji:2025hjw}\\
+Complex scaling & energy-dependent OPE; $D^*$ width added in the published version & rotate $p\to pe^{-i\theta}$ past the moving pion singularity & \cite{Lin:2022wmj,Wang:2023iaz}\\
+Relativistic three-body & $D^*$ as a $D\pi$ pole; exchange; three-body $K$ matrix & spectator contours; LSZ to the $D^*$ pole & \cite{Hansen:2024ffk,Dawid:2024dgy}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Isobar LSE.} The papers that compute $T_{cc}^+$ or $\X$ poles behind the cut \cite{Du:2021zzh,Qiu:2023uno,Zhang:2024dth,Peng:2026mte,Ji:2025hjw} solve a $DD^*$ (or $D\bar D^*$) equation with an energy- and spectator-momentum-dependent $D^*$ self-energy and a recoil-retaining OPE. ``The pole search requires analytic continuation of both the propagators and the OPE kernel'' \cite{Peng:2026mte} (v1, subsection ``Singularities and integration contours''). Three ingredients recur:
+\begin{enumerate}
+\item The self-energy cut is redirected downward to reach the sheet behind it: \cite{Du:2021zzh} (v2, Eq.~(34)), \cite{Qiu:2023uno} (v3, Eq.~(29)); in \cite{Ji:2025hjw} (v4) the square-root and logarithm cuts run along the negative imaginary axis.
+\item A spectator-momentum contour with fixed endpoints, e.g.\ $q=t+iV_0(1-e^{-t/w})(1-e^{(t-\Lambda)/w})$ with $w\simeq0.1~\GeV$, $V_0\simeq-0.1~\GeV$ \cite{Qiu:2023uno} (v3, App.~B, Eq.~(B3)); \cite{Peng:2026mte} uses the same family.
+\item The angular integral of the OPE on a lowered polyline, or with an explicit $+2\pi i$ discontinuity \cite{Qiu:2023uno} (v3, Eq.~(B7)). ``The spectator and angular contours must be chosen consistently'' \cite{Peng:2026mte} (v1). \cite{Qiu:2023uno} acknowledges ``certain flaws in our numerical treatment'' and a residual dependence on $w$.
+\end{enumerate}
+The sheet is the unphysical sheet of the three-body cut: ``RS-II is not the second Riemann sheet in the usual sense in two-body scattering'' \cite{Du:2021zzh} (v2, footnote in the subsection on the fits to the $D^0D^0\pi^+$ spectrum); near the $T_{cc}^+$ pole $D^0D^0\pi^+$ and $D^+D^0\pi^0$ are continued, $D^+D^+\pi^-$ stays physical. \cite{Zhang:2024dth} (v1) finds that one admissible contour needs the potential on its second sheet while another keeps it physical: which branch of the kernel is correct depends on the contour. None of these papers gives a complete three-body sheet tuple or a general rule for the kernel's branch. \cite{Baru:2011rs} computes line shapes at real energy only and gives no complex-energy prescription.
+
+\paragraph{Complex scaling.} \cite{Lin:2022wmj} (v2, Eqs.~(2.9)--(2.10)) rotate both momenta, $p\to pe^{-i\theta}$, with Jacobian $e^{-3i\theta}$; poles with $|\arg E|<2\theta$ are exposed, Gaussian convergence needs $\theta<\pi/4$, and the angle must be ``large enough'' to pass below the moving pion singularity $\sqrt{(E+\delta)^2-m_\pi^2}$. v2 treats the $D^*$ width only as an uncertainty (about 4~keV, App.~A); the published version (PRD~110, 054008, Secs.~II~D and IV~E, read from the journal PDF) includes the full self-energy. \cite{Wang:2023iaz} (v1) show that the on-shell OPE also has endpoint singularities at $k_0^2=m_{\rm eff}^2/4$ (an ``observable singularity'' above threshold), that the loop contour may need a clockwise rotation, and that a rotated ray crossing the circular OPE cut needs a $-2\pi i$ correction. Their published supplement qualifies the continuation beyond the simple-ray regime.
+
+\paragraph{Relativistic three-body.} \cite{Hansen:2024ffk} (v4) set up the $DD\pi$ formalism with the $D^*$ as a $p$-wave $D\pi$ pole and obtain $DD^*$ amplitudes by LSZ; contour deformation is recommended, not implemented. \cite{Dawid:2024dgy} (v3) implement it with spectator contours, for a stable $D^*$ at $m_\pi\simeq280~\MeV$, below the $DD\pi$ threshold; the imaginary parts in their Table~1 are not $DD\pi$ widths.
+
+\section{Continuing through three-body cuts in general}
+
+The meson--baryon and three-body literature supplies the method:
+\begin{itemize}
+\item \emph{Complex branch points.} Continuing an unstable isobar's self-energy creates branch points at $m_{\rm spectator}+z_{\rm isobar\ pole}$ on the second sheet, leading to further sheets \cite{Ceci:2011ae} (v1, Secs.~II--III), \cite{Doring:2009yv} (v2, Sec.~II). Omitting such a branch point can fake a resonance pole \cite{Ceci:2011ae}.
+\item \emph{Nested contours.} The spectator contour must pass ``below the $\pi\pi N$ cut \dots\ and the singularity $p_x$''; the inner self-energy contour must pass below the self-energy pole for every spectator node \cite{Suzuki:2008rp} (v2, Secs.~V--VII).
+\item \emph{Compatible spectator and self-energy contours with exchange.} \cite{Sadasivan:2021emk} (v2, Secs.~II--III) continue a dressed-isobar equation with forward TOPT exchange $[2E_{p+p'}(\sqrt s-E_p-E_{p'}-E_{p+p'}+i0)]^{-1}$. Their conditions exclude zeros of the exchange denominator for every pair of contour momenta and angle, zeros of the exchanged-particle energy, and crossings between the mapped spectator and self-energy contours. One contour does not serve all energies: violations ``are poles induced by three-body singularities coinciding with the SMC \dots\ one needs to choose a different SMC'' (subsection ``Real and complex threshold openings''). Default pole $1232-266i~\MeV$; without exchange, after refit, $1174-252i~\MeV$.
+\item \emph{Explicit discontinuities.} Where deformation alone fails (circular exchange cuts), \cite{Dawid:2023jrj} (v1, Secs.~III--IV, App.~B) add the exchange discontinuity to the driving term and kernel; it is interval-dependent, $\Delta(p,q)=-2\pi iH(p,q)/(4pq)$, not a residue at one on-shell point.
+\item \emph{Limits.} ``We make no attempt to access the sheets induced by the three-body cuts associated with the exchange potentials $V$'' \cite{Doring:2009yv} (v2, subsection on the implementation of the continued $\sigma N$, $\rho N$, $\pi\Delta$ sheets); its insertion of the continued propagator is factorized approximately. \cite{Sadasivan:2020syi} (v3) solve at physical energies on a rotated ray, $\operatorname{Im}q/\operatorname{Re}q=-0.2$, and leave the pole continuation out of scope.
+\end{itemize}
+
+\section{Size of the effect}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.11\textwidth}p{0.3\textwidth}p{0.36\textwidth}p{0.15\textwidth}@{}}
+\toprule
+State & Result & Treatment & Source\\
+\midrule
+$\X$ & $\Gamma$ from $D\bar D\pi$: 102, 53, 44~keV & static neutral; dynamical neutral; dynamical with charged channels; binding $0.5~\MeV$ & \cite{Baru:2011rs} v2, Tab.~I\\
+$\X$ & $\Gamma\approx40$~keV at $E_B=0.2~\MeV$, 26~keV at $0.6~\MeV$ & XEFT, LO, read from a figure & \cite{Fleming:2007rp} v2, Fig.~7\\
+$\X$ & $\Gamma$: $34\to66\to45$~keV; full: 50~keV & OPE only, $+$ width, $+$ recoil & \cite{Lin:2022wmj} (journal)\\
+$\X$ & $E=(-160-125i)$~keV & includes hidden-charm inelastic channels & \cite{Ji:2025hjw} v4, Eq.~(3)\\
+$T_{cc}^+$ & $E=(-356-28i)$~keV, $\Gamma=56$~keV & dressed $D^*$ + OPE; static OPE gives $\approx140$~keV & \cite{Du:2021zzh} v2, Tab.~II\\
+$T_{cc}^+$ & $E=(-350.4-24.6i)$~keV, $\Gamma=49.2$~keV & isobar LSE, scheme~III & \cite{Qiu:2023uno} v3, Tab.~I\\
+$T_{cc}^+$ & $\Gamma$: 36 (no exchange) vs 56~keV & separate refits & \cite{Zhang:2024dth} v1, Tab.~II\\
+$T_{cc}^+$ & $\Gamma/2$: 17 $\to$ 25--28~keV & self-energy only $\to$ $+$OPE, real part fixed & \cite{Peng:2026mte} v1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All of these concern states within about $0.5~\MeV$ of the $D^{(*)}D^*$ threshold, where the $D\bar D\pi$ width is tens of keV. \cite{Ji:2025hjw} (v4) quote the isovector partner at $(3.09+1.26i)~\MeV$ in Eq.~(4) but $(3.7+1.3i)~\MeV$ in Supplement Table~IV.
+
+\section{What carries over to our method (inference)}
+
+\begin{enumerate}
+\item SP subtraction remains valid for isolated, undressed propagator poles. A dressed $D^*$ makes the $D\bar D^*$ propagator $[E-E_D-E_{D^*}-\Sigma]^{-1}$ a function with its own $D\pi$ cut; its on-shell point is the root of $D_2-\Sigma$, and the sheet with respect to that cut is chosen by the self-energy contour, not by an SP sign.
+\item The kernel's three-body points must avoid the contour for every pair of contour momenta, as in \cite{Sadasivan:2021emk}. Our three-body locator and per-rectangle certificate already do this below threshold; above it, the energy path winds around the three-body threshold, so the principal branch is no longer the continued one. One then needs the continued branch or explicit discontinuity terms \cite{Dawid:2023jrj,Wang:2023iaz,Qiu:2023uno}.
+\item Our sheet labels need a three-body entry; the papers' ``RS-II'' is defined per charge channel \cite{Du:2021zzh}.
+\item No paper gives a contour certified over a region of energies; the literature checks contours by hand and changes them where spurious poles appear \cite{Sadasivan:2021emk,Qiu:2023uno}. A per-rectangle certificate extended to self-energy and three-body conditions would be new.
+\item Cheap limits for a toy: static OPE (overestimates the width, about $2\times$--$2.5\times$ above), dressed $D^*$ without exchange \cite{Du:2021zzh,Zhang:2024dth}, and the XEFT width for a shallow neutral $\X$ \cite{Fleming:2007rp}.
+\item None of the quantitative results concerns a broad state far above the $D\bar D^*$ threshold, such as the $\chi_{c1}(4010)$ ($\Gamma\approx63~\MeV$, near the $D^*\bar D^*$ and $D\bar D^*\pi$ thresholds). Whether the $D\bar D\pi$ and $D\bar D^*\pi$ cuts matter there at the level of our other uncertainties is open.
+\end{enumerate}
+
+\bibliography{../refs}
+\end{document}

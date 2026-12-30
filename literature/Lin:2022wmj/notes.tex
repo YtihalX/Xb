@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Complex scaling and three-body charm cuts}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{Energy-dependent OPE supplies a three-body threshold absent from static OPE}
+Where: \cite{Lin:2022wmj} v2 (arXiv:2205.14628v2), Secs.~2.2--2.3, Eqs.~(2.9)--(2.10), (2.14)--(2.16), Fig.~3, Sec.~3, Eq.~(3.2)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The paper retains relativistic pions, initially takes the heavy-meson limit in the OPE kernel, and later estimates recoil corrections.
+Its $m_{\rm eff}^2=\delta^2-m_\pi^2>0$ is \emph{minus} the usual Yukawa parameter $\mu^2=m_\pi^2-\delta^2$.
+With a static nonzero pion energy the transfer potential is
+\[
+ V_{1\pi}=-C\frac{(\epsilon\cdot p)(\epsilon'\cdot p)}
+ {{\bf p}^2-m_{\rm eff}^2-i0},\qquad
+ \operatorname{Im}V_{1\pi}=-\pi C(\epsilon\cdot p)(\epsilon'\cdot p)
+ \delta({\bf p}^2-m_{\rm eff}^2).
+\]
+Here $p$ is \emph{transfer} momentum, not the LSE spectator momentum.
+The singularities lie at real transfer momenta $\pm m_{\rm eff}$.
+Equation~(2.16) replaces this by
+\[
+ V_{1\pi}=C\frac{(\epsilon\cdot p)(\epsilon'\cdot p)}
+ {(E+\delta)^2-{\bf p}^2-m_\pi^2+i0}.
+\]
+The potential then has a cut from $E=m_\pi-\delta$ to infinity.
+The moving singularity is $p=\sqrt{(E+\delta)^2-m_\pi^2}$.
+The text says ``If we do not change the integral path, the discontinuity arises.''
+This is energy-dependent OPE, not the full recoil-retaining TOPT kernel in the project's baseline.
+Recoil is included later by changing the energy transfer (Sec.~4.4, Eq.~(4.4)).
+
+The CSM solves a nonlinear, energy-dependent homogeneous Schr\"odinger equation equivalent to the pole LSE:
+\[
+ p\to pe^{-i\theta},\quad
+ E\widetilde\phi(p)=\frac{p^2e^{-2i\theta}}{2\mu}\widetilde\phi(p)
+ +\int\frac{p'^2dp'}{(2\pi)^3}e^{-3i\theta}
+ V(pe^{-i\theta},p'e^{-i\theta};E)\widetilde\phi(p').
+\]
+The Gaussian regulator requires $\theta<\pi/4$.
+The outgoing wave must satisfy $\operatorname{Im}(ke^{i\theta})>0$;
+the exposed two-body resonance wedge obeys $|\arg E|<2\theta$ (Fig.~1).
+Figure~7 uses angles $5^\circ$ through $30^\circ$ to distinguish fixed isolated poles from rotating continuum eigenvalues.
+For a $DD\pi$ resonance the ray must pass below the moving potential singularity (brown path, Fig.~3), not follow the physical-sheet detour above it.
+The text requires the angle to be ``large enough'' but gives no universal numerical angle valid for all energies.
+The desired pole is on the first sheet with respect to $DD^*$ and the second with respect to $DD\pi$.
+Thus ``physical sheet'' in the abstract means the two-body channel only.
+\emph{Inference:} conventional positive-angle CSM does not expose a two-body virtual pole $k=-i\kappa$ with this $\theta<\pi/4$ regulator; neither does it reach arbitrary distant sheets or poles shielded by OPE singularities.
+The source provides no general principal-log prescription across these cuts.
+
+\section{The source version and journal publication have different self-energy treatments}
+Where: \cite{Lin:2022wmj} v2, Tables~3--6, Secs.~4.1--4.4 and 5, Appendix~A, Eqs.~(A.1)--(A.2)\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+At fixed binding energy, Table~3 gives total widths $42$, $38$, $38$ keV at cutoffs $0.5$, $0.6$, $0.7$ GeV in the isospin-conserving OPE calculation.
+Table~6 gives $DD^*$ widths $42$ keV (isospin conservation), $78$ keV (physical channel masses), and $36$ keV (physical masses plus recoil);
+the analogous $D\bar D^*$ widths are $34$ and $15$ keV.
+These entries do \emph{not} include a consistently iterated constituent self-energy.
+Appendix~A proposes
+\[
+ E\phi(p)=\left(\frac{p^2}{2\mu}-\frac{i}{2}\Gamma(E)\right)\phi(p)+V\phi,
+\]
+with $\Gamma_{D^*}\propto k_{D\pi}^3$, but says ``we leave the effect of $D^*$ width as uncertainties'' and estimates $4$ keV.
+It neglects the dispersive variation of the self-energy.
+Accordingly the v2 OPE-only width must not be described as a full three-body-unitary OPE-plus-self-energy prediction.
+Section~5 explicitly warns that the truncated TPE calculation does \emph{not} guarantee unitarity: the interference is kept without the higher-order squared amplitude, and the pole can enter the upper half-plane.
+This is a limitation, not a physical negative decay width.
+
+\section{Published-only completion of the constituent self-energy calculation}
+Where: \cite{Lin:2022wmj}, Phys.~Rev.~D \textbf{110}, 054008 (2024), Secs.~II B--D, IV D--E, Eqs.~(18)--(26), (38)--(43), Tables~VI--VII and Appendix~A\\
+Checked: 2026-12-03, from the published PDF; this content is not supplied by the pinned arXiv v2 LaTeX archive
+
+The publication is materially more complete than arXiv v2.
+The PDF is available at \url{https://journals.aps.org/prd/pdf/10.1103/PhysRevD.110.054008}.
+Section~II B explicitly calls this a three-body ``kinematic'' effect: intermediate $DD\pi$ states are free, no three-body force is included, and they interact only through coupling back to the two-body states.
+The introductory Fig.~1 identifies OPE as interference of the two decay diagrams and the self-energy as their diagonal squared contribution; they are comparable, not double counting.
+The propagator includes the energy- and spectator-dependent $D^*$ width, with rest-frame energy
+$E_{D^*}\simeq E_{\rm total}-m_D-p^2/(2\mu)$.
+Equations~(25)--(26) put $-i\Gamma(E)/2$ in the kinetic term and $+i\Gamma(E)/2$ in the LSE denominator.
+The full self-energy alternative uses $[\Sigma(E)-\Sigma(E_0)]/2$ and on-shell renormalization (Eq.~(39)).
+Equation~(43), including full self-energies and recoil, gives
+\[
+ \Gamma[T_{cc}^+]=72\ {\rm keV},\qquad
+ \Gamma[X(3872)]=50\ {\rm keV}.
+\]
+Table~VII's imaginary-self-energy approximation gives respectively
+$78\to138\to79$ keV and $34\to66\to45$ keV:
+no $D^*$ width, dynamical $D^*$ width without recoil, then both width and recoil.
+Table~VI's $78\to36$ and $34\to15$ keV instead isolates OPE recoil \emph{without} the constituent width.
+The reported binding energies are $360$ keV for $T_{cc}^+$ and $100$ keV for $X(3872)$, each relative to its lowest physical two-body threshold.
+The paper notes possible hidden-charm and electromagnetic channels beyond its displayed $D\pi$ mechanisms.
+The regulator dependence of the real self-energy motivates comparing prescriptions rather than asserting a unique parameter-free width.
+
+\paragraph{Comparison with the deformed SP method (inference).}
+CSM chooses the three-body sheet by the position of the deformed contour relative to the moving pion singularity.
+Our SP sign only handles simple two-body propagator poles and cannot replace that choice.
+The paper does not establish a fixed contour per energy rectangle, a uniform admissibility certificate, or principal kernel logarithms behind the cut.
+
+
+\bibliography{../../refs}
+\end{document}

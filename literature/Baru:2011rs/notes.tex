@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body dynamics and continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The three-body channel generates both OPE and the dressed propagator}
+Where: \cite{Baru:2011rs} arXiv:1108.5644v2, Secs.~II A--D, Eqs.~(13), (15)--(27), (39)--(40), (48), (50)--(53), (58), and Appendix A\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The starting channels are $D\bar D^*$, $\bar D D^*$, and $D\bar D\pi$. The paper explicitly derives their coupled equations, then eliminates the three-body channel. In its normalization,
+\begin{align*}
+ D_3(\boldsymbol p,\boldsymbol q)&=2m+m_\pi+\frac{p^2}{2\mu_p}+\frac{q^2}{2\mu_q}-M,\\
+ \Sigma(p)&=\frac{g^2}{3}\int\frac{q^2d^3q}{D_3(\boldsymbol p,\boldsymbol q)},\\
+ \Delta(p)&=m_*+m+\frac{p^2}{2\mu_*}-M-\Sigma(p),\\
+ a_\pm&=V_\pm-V_\pm\Delta^{-1}a_\pm,\\
+ V_\pm^{mn}(\boldsymbol p,\boldsymbol p')
+ &=\mp g^2\frac{(\boldsymbol p'+\alpha\boldsymbol p)_m
+                       (\boldsymbol p+\alpha\boldsymbol p')_n}
+                      {D_3(\boldsymbol p,\boldsymbol p')},
+ \qquad \alpha=\frac{m}{m+m_\pi}.
+\end{align*}
+The last denominator is expressed in the two spectator momenta, not the Jacobi pair of Eq.~(13). Its neutral-channel expression, Eq.~(40), is
+\[
+ D_{300}=2m_0+m_{\pi^0}+\frac{p^2}{2m_0}
+       +\frac{p'^2}{2m_0}
+       +\frac{(\boldsymbol p+\boldsymbol p')^2}{2m_{\pi^0}}
+       -M-i0 .
+\]
+Thus this is an energy-dependent, recoiling three-body resolvent with a nonrelativistic pion; it is not the static Yukawa denominator. The $D\pi$ input is a $P$-wave $D^*$ vertex, not an independently fitted nonresonant $D\pi$ interaction. The derivation is described as a diagrammatic representation of Aaron--Amado--Young, Phys.\ Rev.\ 174, 2022 (1968), but its explicit charm reduction is given here, including Appendix A.
+
+Neutral and charged channels and $S$--$D$ mixing are retained. The actual numerical inverse pair propagator is
+\[
+ \Delta_i(p)=m_i+m_{i*}+\frac{p^2}{2\mu_{i*}}-M-\frac{i}{2}\varGamma_i(p).
+\]
+Eqs.~(52)--(53) supply the $P$-wave threshold powers with both absorptive terms above each $D\pi$ threshold and dispersive terms below it. The neutral width includes constant $\varGamma(D^{*0}\to D^0\gamma)=21$ keV; the charged radiative decay is neglected. Eq.~(52) also contains an on-mass subtraction of the closed charged $D\pi$ contribution. The inputs are $\varGamma(D^{*0}\to D^0\pi^0)=42$ keV and $g=1.29\,10^{-5}\ {\rm MeV}^{-3/2}$, Eqs.~(56)--(57). A sharp spectator-momentum cutoff and one $S$-wave contact $C_0(\Lambda)$ complete the equation, Eq.~(58).
+
+\section{Consistency requires the potential cut as well as the constituent width}
+Where: \cite{Baru:2011rs} v2, Sec.~III B, immediately after Eqs.~(79)--(80), and Sec.~II B\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The authors write: ``the constant width and the imaginary part of the potential, represent the same effect of the decay $D^*\to D\pi$ related to two-body unitarity. Thus, keeping only one of these effects would lead to inconsistent treatment.'' The coupled-channel elimination above generates both from the same vertices. This is a consistency relation, not a statement that the OPE discontinuity and self-energy discontinuity cancel identically. No such complete cancellation is established in this paper. The interference of pion emission from $D^{*0}$ and $\bar D^{*0}$ is retained explicitly in the production rate, Eq.~(54).
+
+\section{Widths are obtained from real-axis line shapes, not a documented three-body-sheet pole search}
+Where: \cite{Baru:2011rs} v2, opening of Sec.~III, Sec.~III B, Eqs.~(79)--(86), Table~I, Figs.~5--6\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The paper specifies numerical solution of the cut-off coupled equations with the displayed $-i0$ three-body denominators and running widths. It defines the resonance location by the peak of $D^0\bar D^0\pi^0$ production: ``in the presence of pions there is no bound state.'' The contact is retuned in every comparison to keep that peak at $E=-0.5$ MeV relative to $D^0\bar D^{*0}$. The neutral three-body threshold for the masses used is $E=-7.15$ MeV, not an isospin-averaged charm threshold.
+
+The static comparison sets $\alpha=1$, uses
+\[
+ D_{300}^{\rm static}=2m_0+m_{\pi^0}
+ +\frac{(\boldsymbol p+\boldsymbol p')^2}{2m_{\pi^0}}
+ -(m_{0*}+m_0)-i0,
+\]
+and replaces the running constituent width by 63 keV. Table~I gives
+\[
+\begin{array}{c|ccc}
+ &\hbox{static neutral}&\hbox{dynamical neutral}&
+ \hbox{dynamical neutral+charged}\\ \hline
+ \varGamma_X\ ({\rm keV})&102&53&44\\
+ \gamma_2\ ({\rm MeV})&1.58&0.82&0.68
+\end{array}
+\]
+at $\Lambda=500$ MeV and the common peak binding energy 0.5 MeV. The widths are extracted with the Breit--Wigner times three-body-phase-space shape of Eq.~(82); Eq.~(83) alternatively fits an inverse scattering length $\gamma_1+i\gamma_2$ with $\gamma_1=31.1$ MeV. Eqs.~(84)--(85) relate these parameters to the approximate pole:
+\[
+ E_{\rm pole}\simeq-\frac{\gamma_1^2-\gamma_2^2}{2\mu_{0*}}
+                   -i\frac{\gamma_1\gamma_2}{\mu_{0*}}.
+\]
+This equation is an algebraic consequence of their scattering-length approximation, not evidence of a direct complex-energy solution of the full dynamical equation. In particular, the comparison does not measure a real pole shift at fixed contact: the peak is held fixed by refitting.
+
+Although the prose calls 102 to 44 keV the effect of the $D\bar D\pi$ intermediate states, these tabulated model widths also retain the 21 keV radiative constituent term. Figure~6 separately shows results with and without $D\bar D\gamma$; the tabulated numbers must not be presented as an isolated pion-only partial width or as the complete physical $X$ width.
+
+The discussion attributes the reduction to smaller imaginary contributions from both the dynamical constituent self-energy and the dynamical OPE, each reduced roughly by a factor two relative to the static treatment. Near the three-body threshold the pion-induced imaginary parts vanish, unlike the static approximation; the remaining radiative contribution stays finite. The residue is only weakly sensitive to dynamical pions, Fig.~3 and Sec.~IV.
+
+No spectator-contour deformation, complex rotation, explicit continued discontinuity term, or three-body sheet-labeling algorithm is given in Secs.~II--III or Appendix A. The analytic contact-only poles of Sec.~III A are not a continuation prescription for the dynamical-pion equation. Consequently this paper does not establish that a principal-branch angular logarithm is valid behind the three-body cut.
+
+\section{Scope and stated limitations}
+Where: \cite{Baru:2011rs} v2, Sec.~II D, final paragraphs of Sec.~III B, Sec.~IV\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The physical inelastic channels $J/\psi\pi\pi$ and $J/\psi\pi\pi\pi$ are not included in the width calculation. Width variations over $\Lambda=300$--1700 MeV are only a few percent, comparable to numerical noise; however, some cutoff intervals admit no contact value with the desired peak, and the authors mention possible additional counterterms. They explicitly deny a regulator-independent assignment of binding to OPE rather than short-range dynamics. These are near-threshold nonrelativistic equations, not a treatment of all three-body interactions or higher charm excitations.
+
+\section{How the reduced equations are obtained, re-derived step by step}
+Where: \cite{Baru:2011rs} v2, Secs.~II~A--B, Appendix~A (source labels \texttt{chandef}, \texttt{g1}--\texttt{G2def}, \texttt{s10}--\texttt{a}, \texttt{Vmn}), Sec.~II~C (\texttt{Vmn2}, \texttt{D3s}, \texttt{oureq}, \texttt{G0}, \texttt{Gc}, \texttt{dbrde})\\
+Checked: 2026-12-03, re-derived from the LaTeX source of v2; steps the paper does not display are marked.
+
+\paragraph{1. Model space and Hamiltonian.} Three sectors: $|2\rangle=D\bar D^*$, $|\bar2\rangle=\bar DD^*$, $|3\rangle=D\bar D\pi$, with bare $D^*$ mass $m_*$, nonrelativistic kinetic energies (pion included) and one interaction, the $P$-wave vertex $D^*\leftrightarrow D\pi$, $v=g\,\bm\epsilon\cdot\veq$ with $\veq$ the $D\pi$ relative momentum. There is no direct $D\bar D^*$, $D\pi$ or $D\bar D$ interaction and no $D^*\bar D^*\pi$ sector. States are $\delta$-normalised, $\langle\vep|\vep'\rangle=\delta^3(\vep-\vep')$, without $(2\pi)^3$.
+
+\paragraph{2. Jacobi variables and $D_3$.} In $|3\rangle$ the set $\{\vep,\veq\}$ takes $D$ as spectator: $\vep_D=\vep$, $\vep_{\bar D}=-\veq-\alpha\vep$, $\vep_\pi=\veq-\frac{m_\pi}{m+m_\pi}\vep$, $\alpha=m/(m+m_\pi)$. Then $\vep_{\bar D}+\vep_\pi=-\vep$, $\veq=(m\vep_\pi-m_\pi\vep_{\bar D})/(m+m_\pi)$, and the kinetic energy separates, $\sum p_i^2/2m_i=p^2/2\mu_p+q^2/2\mu_q$ with $\mu_p=m(m+m_\pi)/(2m+m_\pi)$, $\mu_q=mm_\pi/(m+m_\pi)$. Hence the inverse free propagators $D_2=m+m_*+p^2/2\mu_*-M$ and $D_3=2m+m_\pi+p^2/2\mu_p+q^2/2\mu_q-M$. The set $\{\bar\vep,\bar\veq\}$ takes $\bar D$ as spectator, and $\bar\veq=\alpha\veq+\beta\vep$, $\bar\vep=-\veq-\alpha\vep$, $\beta=\alpha^2-1$. With the LSE written as $t=V-V\mathcal G_0t$, $\mathcal G_0=D^{-1}$ and $D=H_0-M$, the physical boundary condition $M\to M+i0$ gives $D_3\to D_3-i0$.
+
+\paragraph{3. Coupling from the width.} By the golden rule, $\Gamma_*=2\pi\int d^3q\,\overline{|g\,\bm\epsilon\cdot\veq|^2}\,\delta(m_*-m-m_\pi-q^2/2\mu_q)$ with $\overline{|\bm\epsilon\cdot\veq|^2}=q^2/3$, so $\Gamma_*=\frac{8\pi^2}{3}g^2\mu_q\,q_0^3$, $q_0=[2\mu_q(m_*-m-m_\pi)]^{1/2}$: label \texttt{D*width}. With the masses of label \texttt{masses} and $\Gamma_*=42$~keV this gives $g=1.2885\times10^{-5}~\MeV^{-3/2}$ (paper: $1.29\times10^{-5}$).
+
+\paragraph{4. Three-channel LSE.} The only nonzero potentials are $V_{32}^m(\vep,\veq;\vep')=gq_m\delta(\vep-\vep')$ (the $\bar D^*$ of $|2,\vep'\rangle$ decays, the $D$ is a spectator) and $V_{3\bar2}^m=g\bar q_m\delta(\bar\vep-\bar\vep')$, with their transposes. Writing $t_{ik}=V_{ik}-\sum_jV_{ij}\mathcal G_jt_{jk}$ column by column gives the three decoupled systems \texttt{s10}, \texttt{s20}, \texttt{s30}; e.g.\ for the column $k=2$
+\[
+t_{22}=-V_{23}D_3^{-1}t_{32},\quad t_{\bar22}=-V_{\bar23}D_3^{-1}t_{32},\quad t_{32}=V_{32}-V_{32}D_2^{-1}t_{22}-V_{3\bar2}D_2^{-1}t_{\bar22}.
+\]
+
+\paragraph{5. Eliminating $|3\rangle$.} Substituting $t_{32}$ produces two products of the same form $V_{\cdot3}D_3^{-1}V_{3\cdot}$:
+\begin{itemize}
+\item the \emph{diagonal} one, $V_{23}D_3^{-1}V_{32}$: the pion is emitted and reabsorbed by the same $\bar D^*$. Its spectator momentum is conserved and $\int d^3q\,q_mq_n/D_3=\delta_{mn}\frac13\int d^3q\,q^2/D_3$, so it is $\Sigma(p)\delta_{mn}\delta(\vep-\vep')$ with $\Sigma(p)=\frac{g^2}{3}\int q^2d^3q/D_3(\vep,\veq)$: label \texttt{G2def};
+\item the \emph{off-diagonal} one, $V_{23}D_3^{-1}V_{3\bar2}$: the pion is emitted by the $D^*$ of $|\bar2,\bar\vep'\rangle$ and absorbed by the $\bar D$. The intermediate state is fixed, $\vep_D=\vep$, $\vep_{\bar D}=\bar\vep'$, $\vep_\pi=-(\vep+\bar\vep')$, so $\veq=-(\bar\vep'+\alpha\vep)$, $\bar\veq=-(\vep+\alpha\bar\vep')$ and the $\delta$ function removes the intermediate integral with unit Jacobian: $g^2(\bar\vep'+\alpha\vep)_m(\vep+\alpha\bar\vep')_n/D_3$, with $D_3=2m+m_\pi+p^2/2m+\bar p'^2/2m+(\vep+\bar\vep')^2/2m_\pi-M-i0$. This is one-pion exchange in TOPT, with only the time ordering whose intermediate state is $D\bar D\pi$.
+\end{itemize}
+Both carry the same $D_3^{-1}$, hence the same three-body cut; the system becomes \texttt{s102}: $t_{22}=-\Sigma+\Sigma D_2^{-1}t_{22}+V_{\rm OPE}D_2^{-1}t_{\bar22}$, $t_{\bar22}=-V_{\rm OPE}+V_{\rm OPE}D_2^{-1}t_{22}+\Sigma D_2^{-1}t_{\bar22}$. The Born term $-\Sigma$ of $t_{22}$ is the dressing of the external bare $\bar D^*$.
+
+\paragraph{6. $C$ parity and the dressed propagator.} $C$ maps $|2\rangle\leftrightarrow|\bar2\rangle$, so $\Sigma$ is the same for $D^*$ and $\bar D^*$ and $V_{\rm OPE}(2\leftarrow\bar2)=V_{\rm OPE}(\bar2\leftarrow2)$. For $t_\pm=t_{22}\pm t_{\bar22}$: $t_\pm=-\Sigma\mp V_{\rm OPE}+(\Sigma\pm V_{\rm OPE})D_2^{-1}t_\pm$, and moving $\Sigma D_2^{-1}t_\pm$ to the left, $\Delta D_2^{-1}t_\pm=-\Sigma\mp V_{\rm OPE}\pm V_{\rm OPE}D_2^{-1}t_\pm$ with $\Delta=D_2-\Sigma$ (label \texttt{Deltadef}). Insert $t_\pm=-\Sigma D_2/\Delta+(D_2/\Delta)a_\pm(D_2/\Delta)$ (label \texttt{intra0}; $D_2$, $\Delta$, $\Sigma$ are diagonal): the left side is $-\Sigma+a_\pm D_2/\Delta$; on the right, $\mp V_{\rm OPE}\mp V_{\rm OPE}\Sigma/\Delta=\mp V_{\rm OPE}D_2/\Delta$. Multiplying by $\Delta/D_2$ from the right gives $a_\pm=V_\pm-V_\pm\Delta^{-1}a_\pm$ with $V_\pm=\mp V_{\rm OPE}$: labels \texttt{a0}, \texttt{a}, \texttt{Vmn}. The sign $\Delta=D_2-\Sigma$ is the usual $E-H_0-\Sigma_{\rm std}$ written with $D=H_0-M$, since $\Sigma_{\rm std}=V(M-H_0)^{-1}V=-\Sigma$.
+
+\paragraph{7. From $\Sigma$ to the running width (not displayed in the paper).} With $\varepsilon=M-2m-m_\pi-p^2/2\mu_p$ and $k^2=2\mu_q\varepsilon$,
+\[
+\Sigma=\frac{2\mu_qg^2}{3}\int d^3q\,\frac{q^2}{q^2-k^2-i0}
+=\frac{8\pi\mu_qg^2}{3}\Bigl[\frac{\Lambda^3}{3}+\Lambda k^2+\frac{i\pi}{2}k^3+O\!\left(\frac{k^4}{\Lambda}\right)\Bigr]
+\]
+with a cutoff $\Lambda$ on $q$, using $\int_0^\Lambda dq/(q^2-k^2-i0)=[i\pi+\log\frac{\Lambda-k}{\Lambda+k}]/2k$; in dimensional regularisation only the last term survives. Since $\frac{8\pi\mu_qg^2}{3}\frac{i\pi}{2}k^3=\frac{i}{2}\Gamma(k)$ with $\Gamma(k)=\frac{8\pi^2}{3}g^2\mu_qk^3$, the renormalised $\Delta=m_*+m+p^2/2\mu_*-M-\frac{i}{2}\Gamma(p)$, provided the $\Lambda^3$ term is absorbed into the physical $D^*$ mass and the $\Lambda k^2$ term into the field normalisation. Below the $D\pi$ threshold $k=i\kappa$ on the physical sheet, so $k^3=-i\kappa^3$: the $-i$ terms of labels \texttt{G0}, \texttt{Gc}. The charged-channel constant in \texttt{G0} subtracts the value of the closed $D^+\pi^-$ term at $M-m_0-p^2/2\mu_{0*}=m_{0*}$, keeping $m_{0*}$ the physical mass; the radiative width is added by hand; $\mu_p$ is replaced by $\mu_{0*}$, consistent with ``nonrelativistically $\mu_*=\mu_p$''.
+
+\paragraph{8. Static limit and the omitted ordering (inference).} Setting $M-p^2/2m-\bar p'^2/2m\to m_{0*}+m_0$ gives label \texttt{tildeD3staticdef}, $D_3^{\rm static}=[(\vep+\bar\vep')^2-2m_\pi\delta]/2m_\pi-i0$ with $\delta=m_*-m-m_\pi$. This is the nonrelativistic form of the static Yukawa $1/(\veq^2+m_\pi^2-(m_*-m)^2)$, since $m_\pi^2-(m_*-m)^2=-2m_\pi\delta-\delta^2$. The second TOPT ordering (intermediate $D^*\bar D^*\pi$) is absent from the model space. With a relativistic pion the two orderings are $1/2\omega(\omega\mp\Delta m)$, $\Delta m=m_*-m$, and sum to the static propagator; for transfers small compared with $m_\pi$ the omitted one is nearly constant, $\approx1/4m_\pi^2$, which a contact can absorb.
+
+\paragraph{9. Isospin, partial waves, regularisation.} $\vec\tau_1\cdot\vec\tau_2$ gives 1 for neutral and 2 for charged pion exchange (label \texttt{isocoef}); the factor 2 is put into \texttt{aa}. With $T_{SS}^{mn}=\delta_{mn}/4\pi$, projecting the $\delta_{mn}$ part, $V^{SS}=\frac13\frac{1}{4\pi}\int d\Omega\,d\Omega'\,V^{mm}=\frac{2\pi}{3}\int_{-1}^1dx\,F[\alpha p^2+\alpha'p'^2+(\alpha\alpha'+1)pp'x]$, as in the paper; the $SD$, $DS$, $DD$ projections were not re-derived here. A contact $C_0(\Lambda)$ is added to $V^{SS}$ and the spectator integral is cut sharply at $\Lambda$ (label \texttt{Vs}).
+
+\paragraph{10. Production rate.} The two decay chains ($\bar D^{*0}\to\bar D^0\pi^0$ with $D^0$ spectator, momentum $\vep$, and $D^{*0}\to D^0\pi^0$ with $\bar D^0$ spectator, $\bar\vep$) carry $g\,\bm\epsilon\cdot\veq$ and $g\,\bm\epsilon\cdot\bar\veq$ with $\veq=-(\bar\vep+\alpha\vep)$, $\bar\veq=-(\vep+\alpha\bar\vep)$. With $K=E+E_*$ the three-body kinetic energy, $q^2/2\mu_q=K-p^2/2\mu_p$ and $\veq\cdot\bar\veq/2\mu_q=[(\alpha^2+1)K-(p^2+\bar p^2)/2\mu_p]/2\alpha$, which are the weights of the direct and interference terms of label \texttt{dbrde}.
+
+\paragraph{Scratch verification (not a recorded check).} (i) $g$ as in item 3. (ii) A finite model with the structure of items 1--6 ($|2,i\rangle$, $|\bar2,j\rangle$, $|3,(i,j)\rangle$, random $C$-symmetric couplings and complex $D_3$): solving the three-channel LSE directly reproduces $t_\pm=-\Sigma D_2/\Delta+(D_2/\Delta)a_\pm(D_2/\Delta)$ to $4\times10^{-15}$ for both $C$ parities; flipping the sign of $V_\pm$ gives a deviation of order one. (iii) The two kinematic identities of item 10, symbolically.
+
+
+\bibliography{../../refs}
+\end{document}

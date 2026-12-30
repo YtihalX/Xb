@@ -1,0 +1,788 @@
+{
+  "baseline_archived": {
+    "g0_target": {
+      "cutoff_GeV": 4.0,
+      "M_MeV": 10547.816036770233,
+      "M_minus_BB_MeV": -11.22396322976675,
+      "overlap": null,
+      "mode_index": 3
+    },
+    "g_lat_lower_at_4": {
+      "cutoff_GeV": 4.0,
+      "M_MeV": 10547.722242110487,
+      "M_minus_BB_MeV": -11.31775788951274,
+      "overlap": null,
+      "mode_index": 5,
+      "P_bb": 0.11969210900239025
+    },
+    "g_lat_upper_at_4": {
+      "cutoff_GeV": 4.0,
+      "M_MeV": 10548.496871324654,
+      "M_minus_BB_MeV": -10.543128675345375,
+      "overlap": null,
+      "mode_index": 6,
+      "P_bb": 0.7770418011813026
+    }
+  },
+  "refits": {
+    "3.0": {
+      "g_lat_lower_at_4": {
+        "cutoff_GeV": 3.0,
+        "M_MeV": 10548.4480201,
+        "M_minus_BB_MeV": -10.591979899999798,
+        "overlap": 0.999995,
+        "mode_index": 4,
+        "P_bb": 0.910306442266056,
+        "doubled_node_shift_MeV": -3.256109271099206e-08
+      }
+    },
+    "4.0": {
+      "g0_target": {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10547.81519096693,
+        "M_minus_BB_MeV": -11.224809033069217,
+        "overlap": 0.9999999631858474,
+        "mode_index": 3,
+        "doubled_node_shift_MeV": -8.21805123951691e-09
+      },
+      "g_lat_lower_at_4": {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10547.678718355251,
+        "M_minus_BB_MeV": -11.361281644748464,
+        "overlap": 0.9968190952480902,
+        "mode_index": 5,
+        "P_bb": 0.21136764065426775,
+        "doubled_node_shift_MeV": -8.203840384801708e-09
+      },
+      "g_lat_upper_at_4": {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10548.297615003374,
+        "M_minus_BB_MeV": -10.742384996625761,
+        "overlap": 0.9977056913751184,
+        "mode_index": 6,
+        "P_bb": 0.6854669126743371,
+        "doubled_node_shift_MeV": 3.0551255969513136e-09
+      }
+    },
+    "5.0": {
+      "g0_target": {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10519.229347,
+        "M_minus_BB_MeV": -39.81065299999981,
+        "overlap": 0.996885,
+        "mode_index": 3,
+        "doubled_node_shift_MeV": 4.476585768742325e-09
+      },
+      "g_lat_lower_at_4": {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10521.2883986,
+        "M_minus_BB_MeV": -37.75160139999981,
+        "overlap": 0.996875,
+        "mode_index": 5,
+        "P_bb": 0.033097607305492535,
+        "doubled_node_shift_MeV": -3.596084541257483e-08
+      },
+      "g_lat_upper_at_4": {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10548.0395761,
+        "M_minus_BB_MeV": -11.000423899999792,
+        "overlap": 0.999991,
+        "mode_index": 6,
+        "P_bb": 0.8923552029375232,
+        "doubled_node_shift_MeV": 1.3028939038761678e-08
+      }
+    }
+  },
+  "crossings": {
+    "g0_target": {
+      "last_bound_cutoff_GeV": 3.90234375,
+      "first_unbound_cutoff_GeV": 3.88671875,
+      "doubled_threshold_mode_values": [
+        -0.002830009343783231,
+        0.00025887912575682054
+      ]
+    },
+    "g_lat_upper_at_4": {
+      "last_bound_cutoff_GeV": 3.90234375,
+      "first_unbound_cutoff_GeV": 3.88671875,
+      "doubled_threshold_mode_values": [
+        -0.00280073328525751,
+        0.00028738840394132274
+      ]
+    }
+  },
+  "paths": {
+    "g0_target": [
+      {
+        "cutoff_GeV": 3.90234375,
+        "M_MeV": 10557.6630756,
+        "M_minus_BB_MeV": -1.376924399999794,
+        "overlap": 0.998939
+      },
+      {
+        "cutoff_GeV": 3.93359375,
+        "M_MeV": 10554.5955684,
+        "M_minus_BB_MeV": -4.444431599999788,
+        "overlap": 0.999048
+      },
+      {
+        "cutoff_GeV": 3.96484375,
+        "M_MeV": 10551.4478277,
+        "M_minus_BB_MeV": -7.592172299999788,
+        "overlap": 0.999596
+      },
+      {
+        "cutoff_GeV": 3.98046875,
+        "M_MeV": 10549.8450553,
+        "M_minus_BB_MeV": -9.194944699999795,
+        "overlap": 0.999812
+      },
+      {
+        "cutoff_GeV": 3.98828125,
+        "M_MeV": 10549.0366002,
+        "M_minus_BB_MeV": -10.003399799999798,
+        "overlap": 0.999909
+      },
+      {
+        "cutoff_GeV": 3.9921875,
+        "M_MeV": 10548.6306227,
+        "M_minus_BB_MeV": -10.40937729999979,
+        "overlap": 0.999955
+      },
+      {
+        "cutoff_GeV": 3.994140625,
+        "M_MeV": 10548.4271985,
+        "M_minus_BB_MeV": -10.61280149999979,
+        "overlap": 0.999955
+      },
+      {
+        "cutoff_GeV": 3.99609375,
+        "M_MeV": 10548.2234848,
+        "M_minus_BB_MeV": -10.816515199999799,
+        "overlap": 0.999955
+      },
+      {
+        "cutoff_GeV": 3.998046875,
+        "M_MeV": 10548.0194821,
+        "M_minus_BB_MeV": -11.020517899999788,
+        "overlap": 0.999955
+      },
+      {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10547.81519096693,
+        "M_minus_BB_MeV": -11.224809033069217,
+        "overlap": 0.9999999631858474,
+        "mode_index": 3,
+        "doubled_node_shift_MeV": -8.21805123951691e-09
+      },
+      {
+        "cutoff_GeV": 4.001953125,
+        "M_MeV": 10547.610612,
+        "M_minus_BB_MeV": -11.42938799999979,
+        "overlap": 0.999955
+      },
+      {
+        "cutoff_GeV": 4.005859375,
+        "M_MeV": 10547.2005928,
+        "M_minus_BB_MeV": -11.839407199999798,
+        "overlap": 0.999909
+      },
+      {
+        "cutoff_GeV": 4.013671875,
+        "M_MeV": 10546.3771243,
+        "M_minus_BB_MeV": -12.662875699999788,
+        "overlap": 0.999812
+      },
+      {
+        "cutoff_GeV": 4.029296875,
+        "M_MeV": 10544.7165876,
+        "M_minus_BB_MeV": -14.323412399999796,
+        "overlap": 0.999599
+      },
+      {
+        "cutoff_GeV": 4.060546875,
+        "M_MeV": 10541.3420775,
+        "M_minus_BB_MeV": -17.69792249999979,
+        "overlap": 0.999102
+      },
+      {
+        "cutoff_GeV": 4.123046875,
+        "M_MeV": 10534.3884142,
+        "M_minus_BB_MeV": -24.651585799999793,
+        "overlap": 0.997709
+      },
+      {
+        "cutoff_GeV": 4.185546875,
+        "M_MeV": 10527.2002283,
+        "M_minus_BB_MeV": -31.839771699999787,
+        "overlap": 0.995924
+      },
+      {
+        "cutoff_GeV": 4.201171875,
+        "M_MeV": 10525.3856194,
+        "M_minus_BB_MeV": -33.6543805999998,
+        "overlap": 0.99885
+      },
+      {
+        "cutoff_GeV": 4.216796875,
+        "M_MeV": 10523.5872426,
+        "M_minus_BB_MeV": -35.4527573999998,
+        "overlap": 0.997353
+      },
+      {
+        "cutoff_GeV": 4.224609375,
+        "M_MeV": 10522.7077303,
+        "M_minus_BB_MeV": -36.3322696999998,
+        "overlap": 0.998316
+      },
+      {
+        "cutoff_GeV": 4.232421875,
+        "M_MeV": 10521.8589439,
+        "M_minus_BB_MeV": -37.18105609999979,
+        "overlap": 0.996553
+      },
+      {
+        "cutoff_GeV": 4.236328125,
+        "M_MeV": 10521.4545403,
+        "M_minus_BB_MeV": -37.5854596999998,
+        "overlap": 0.998399
+      },
+      {
+        "cutoff_GeV": 4.244140625,
+        "M_MeV": 10520.7158008,
+        "M_minus_BB_MeV": -38.32419919999978,
+        "overlap": 0.988605
+      },
+      {
+        "cutoff_GeV": 4.248046875,
+        "M_MeV": 10520.3986205,
+        "M_minus_BB_MeV": -38.6413794999998,
+        "overlap": 0.995299
+      },
+      {
+        "cutoff_GeV": 4.251953125,
+        "M_MeV": 10520.1278537,
+        "M_minus_BB_MeV": -38.91214629999979,
+        "overlap": 0.994359
+      },
+      {
+        "cutoff_GeV": 4.255859375,
+        "M_MeV": 10519.9079165,
+        "M_minus_BB_MeV": -39.132083499999794,
+        "overlap": 0.994262
+      },
+      {
+        "cutoff_GeV": 4.263671875,
+        "M_MeV": 10519.6074006,
+        "M_minus_BB_MeV": -39.43259939999979,
+        "overlap": 0.9831
+      },
+      {
+        "cutoff_GeV": 4.271484375,
+        "M_MeV": 10519.4376122,
+        "M_minus_BB_MeV": -39.6023877999998,
+        "overlap": 0.991833
+      },
+      {
+        "cutoff_GeV": 4.287109375,
+        "M_MeV": 10519.280418,
+        "M_minus_BB_MeV": -39.759581999999796,
+        "overlap": 0.990216
+      },
+      {
+        "cutoff_GeV": 4.318359375,
+        "M_MeV": 10519.1909058,
+        "M_minus_BB_MeV": -39.8490941999998,
+        "overlap": 0.993903
+      },
+      {
+        "cutoff_GeV": 4.380859375,
+        "M_MeV": 10519.1832812,
+        "M_minus_BB_MeV": -39.85671879999978,
+        "overlap": 0.996868
+      },
+      {
+        "cutoff_GeV": 4.505859375,
+        "M_MeV": 10519.2440536,
+        "M_minus_BB_MeV": -39.79594639999979,
+        "overlap": 0.99727
+      },
+      {
+        "cutoff_GeV": 4.755859375,
+        "M_MeV": 10519.2985608,
+        "M_minus_BB_MeV": -39.7414391999998,
+        "overlap": 0.996128
+      },
+      {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10519.229347,
+        "M_minus_BB_MeV": -39.8106529999998,
+        "overlap": 0.996885
+      }
+    ],
+    "g_lat_lower_at_4": [
+      {
+        "cutoff_GeV": 3.0,
+        "M_MeV": 10548.4480201,
+        "M_minus_BB_MeV": -10.5919798999998,
+        "overlap": 0.999995
+      },
+      {
+        "cutoff_GeV": 3.16796875,
+        "M_MeV": 10548.4045802,
+        "M_minus_BB_MeV": -10.635419799999795,
+        "overlap": 0.999929
+      },
+      {
+        "cutoff_GeV": 3.41796875,
+        "M_MeV": 10548.3210852,
+        "M_minus_BB_MeV": -10.718914799999794,
+        "overlap": 0.999878
+      },
+      {
+        "cutoff_GeV": 3.66796875,
+        "M_MeV": 10548.2388167,
+        "M_minus_BB_MeV": -10.801183299999792,
+        "overlap": 0.999964
+      },
+      {
+        "cutoff_GeV": 3.79296875,
+        "M_MeV": 10548.2015118,
+        "M_minus_BB_MeV": -10.838488199999787,
+        "overlap": 0.999982
+      },
+      {
+        "cutoff_GeV": 3.85546875,
+        "M_MeV": 10548.1834168,
+        "M_minus_BB_MeV": -10.85658319999979,
+        "overlap": 0.999989
+      },
+      {
+        "cutoff_GeV": 3.88671875,
+        "M_MeV": 10548.174113,
+        "M_minus_BB_MeV": -10.865886999999788,
+        "overlap": 0.999994
+      },
+      {
+        "cutoff_GeV": 3.90234375,
+        "M_MeV": 10548.1692225,
+        "M_minus_BB_MeV": -10.87077749999979,
+        "overlap": 0.999933
+      },
+      {
+        "cutoff_GeV": 3.93359375,
+        "M_MeV": 10548.1581618,
+        "M_minus_BB_MeV": -10.881838199999791,
+        "overlap": 0.999443
+      },
+      {
+        "cutoff_GeV": 3.96484375,
+        "M_MeV": 10548.1407188,
+        "M_minus_BB_MeV": -10.899281199999791,
+        "overlap": 0.99808
+      },
+      {
+        "cutoff_GeV": 3.98046875,
+        "M_MeV": 10548.1182773,
+        "M_minus_BB_MeV": -10.92172269999979,
+        "overlap": 0.994762
+      },
+      {
+        "cutoff_GeV": 3.98828125,
+        "M_MeV": 10548.0846134,
+        "M_minus_BB_MeV": -10.955386599999798,
+        "overlap": 0.991447
+      },
+      {
+        "cutoff_GeV": 3.9921875,
+        "M_MeV": 10548.0405285,
+        "M_minus_BB_MeV": -10.9994714999998,
+        "overlap": 0.993241
+      },
+      {
+        "cutoff_GeV": 3.994140625,
+        "M_MeV": 10547.9979307,
+        "M_minus_BB_MeV": -11.042069299999795,
+        "overlap": 0.9866
+      },
+      {
+        "cutoff_GeV": 3.99609375,
+        "M_MeV": 10547.9282085,
+        "M_minus_BB_MeV": -11.111791499999796,
+        "overlap": 0.981841
+      },
+      {
+        "cutoff_GeV": 3.998046875,
+        "M_MeV": 10547.821288,
+        "M_minus_BB_MeV": -11.218711999999798,
+        "overlap": 0.985506
+      },
+      {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10547.678718355251,
+        "M_minus_BB_MeV": -11.361281644748464,
+        "overlap": 0.9968190952480902,
+        "mode_index": 5,
+        "P_bb": 0.21136764065426775,
+        "doubled_node_shift_MeV": -8.203840384801708e-09
+      },
+      {
+        "cutoff_GeV": 4.001953125,
+        "M_MeV": 10547.5116717,
+        "M_minus_BB_MeV": -11.5283282999998,
+        "overlap": 0.992023
+      },
+      {
+        "cutoff_GeV": 4.005859375,
+        "M_MeV": 10547.1408161,
+        "M_minus_BB_MeV": -11.899183899999798,
+        "overlap": 0.988787
+      },
+      {
+        "cutoff_GeV": 4.013671875,
+        "M_MeV": 10546.3472849,
+        "M_minus_BB_MeV": -12.692715099999788,
+        "overlap": 0.992177
+      },
+      {
+        "cutoff_GeV": 4.029296875,
+        "M_MeV": 10544.7053187,
+        "M_minus_BB_MeV": -14.334681299999787,
+        "overlap": 0.996562
+      },
+      {
+        "cutoff_GeV": 4.060546875,
+        "M_MeV": 10541.3421137,
+        "M_minus_BB_MeV": -17.697886299999794,
+        "overlap": 0.998183
+      },
+      {
+        "cutoff_GeV": 4.123046875,
+        "M_MeV": 10534.4010119,
+        "M_minus_BB_MeV": -24.638988099999793,
+        "overlap": 0.997302
+      },
+      {
+        "cutoff_GeV": 4.185546875,
+        "M_MeV": 10527.2551091,
+        "M_minus_BB_MeV": -31.784890899999795,
+        "overlap": 0.993046
+      },
+      {
+        "cutoff_GeV": 4.201171875,
+        "M_MeV": 10525.4815855,
+        "M_minus_BB_MeV": -33.5584144999998,
+        "overlap": 0.996978
+      },
+      {
+        "cutoff_GeV": 4.216796875,
+        "M_MeV": 10523.789588,
+        "M_minus_BB_MeV": -35.2504119999998,
+        "overlap": 0.988768
+      },
+      {
+        "cutoff_GeV": 4.224609375,
+        "M_MeV": 10523.0305546,
+        "M_minus_BB_MeV": -36.00944539999979,
+        "overlap": 0.991088
+      },
+      {
+        "cutoff_GeV": 4.232421875,
+        "M_MeV": 10522.3985283,
+        "M_minus_BB_MeV": -36.6414716999998,
+        "overlap": 0.982732
+      },
+      {
+        "cutoff_GeV": 4.236328125,
+        "M_MeV": 10522.1499584,
+        "M_minus_BB_MeV": -36.89004159999979,
+        "overlap": 0.994459
+      },
+      {
+        "cutoff_GeV": 4.244140625,
+        "M_MeV": 10521.7961583,
+        "M_minus_BB_MeV": -37.24384169999979,
+        "overlap": 0.981137
+      },
+      {
+        "cutoff_GeV": 4.248046875,
+        "M_MeV": 10521.6790626,
+        "M_minus_BB_MeV": -37.3609373999998,
+        "overlap": 0.996875
+      },
+      {
+        "cutoff_GeV": 4.251953125,
+        "M_MeV": 10521.5906177,
+        "M_minus_BB_MeV": -37.4493822999998,
+        "overlap": 0.997864
+      },
+      {
+        "cutoff_GeV": 4.255859375,
+        "M_MeV": 10521.5233958,
+        "M_minus_BB_MeV": -37.51660419999979,
+        "overlap": 0.998569
+      },
+      {
+        "cutoff_GeV": 4.263671875,
+        "M_MeV": 10521.4314127,
+        "M_minus_BB_MeV": -37.60858729999978,
+        "overlap": 0.996919
+      },
+      {
+        "cutoff_GeV": 4.271484375,
+        "M_MeV": 10521.3741397,
+        "M_minus_BB_MeV": -37.66586029999979,
+        "overlap": 0.998499
+      },
+      {
+        "cutoff_GeV": 4.287109375,
+        "M_MeV": 10521.3116906,
+        "M_minus_BB_MeV": -37.7283093999998,
+        "overlap": 0.997657
+      },
+      {
+        "cutoff_GeV": 4.318359375,
+        "M_MeV": 10521.2689115,
+        "M_minus_BB_MeV": -37.77108849999979,
+        "overlap": 0.997547
+      },
+      {
+        "cutoff_GeV": 4.380859375,
+        "M_MeV": 10521.2691354,
+        "M_minus_BB_MeV": -37.77086459999978,
+        "overlap": 0.997798
+      },
+      {
+        "cutoff_GeV": 4.505859375,
+        "M_MeV": 10521.3169514,
+        "M_minus_BB_MeV": -37.7230485999998,
+        "overlap": 0.997421
+      },
+      {
+        "cutoff_GeV": 4.755859375,
+        "M_MeV": 10521.3551188,
+        "M_minus_BB_MeV": -37.68488119999978,
+        "overlap": 0.996138
+      },
+      {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10521.2883986,
+        "M_minus_BB_MeV": -37.7516013999998,
+        "overlap": 0.996875
+      }
+    ],
+    "g_lat_upper_at_4": [
+      {
+        "cutoff_GeV": 3.90234375,
+        "M_MeV": 10557.6775989,
+        "M_minus_BB_MeV": -1.3624010999997864,
+        "overlap": 0.998831
+      },
+      {
+        "cutoff_GeV": 3.93359375,
+        "M_MeV": 10554.6133707,
+        "M_minus_BB_MeV": -4.426629299999789,
+        "overlap": 0.998093
+      },
+      {
+        "cutoff_GeV": 3.96484375,
+        "M_MeV": 10551.4757977,
+        "M_minus_BB_MeV": -7.564202299999792,
+        "overlap": 0.996306
+      },
+      {
+        "cutoff_GeV": 3.98046875,
+        "M_MeV": 10549.8920241,
+        "M_minus_BB_MeV": -9.147975899999793,
+        "overlap": 0.991109
+      },
+      {
+        "cutoff_GeV": 3.98828125,
+        "M_MeV": 10549.1155637,
+        "M_minus_BB_MeV": -9.924436299999797,
+        "overlap": 0.98673
+      },
+      {
+        "cutoff_GeV": 3.9921875,
+        "M_MeV": 10548.7528501,
+        "M_minus_BB_MeV": -10.28714989999979,
+        "overlap": 0.990618
+      },
+      {
+        "cutoff_GeV": 3.994140625,
+        "M_MeV": 10548.5916167,
+        "M_minus_BB_MeV": -10.44838329999979,
+        "overlap": 0.983979
+      },
+      {
+        "cutoff_GeV": 3.99609375,
+        "M_MeV": 10548.4572205,
+        "M_minus_BB_MeV": -10.582779499999788,
+        "overlap": 0.982193
+      },
+      {
+        "cutoff_GeV": 3.998046875,
+        "M_MeV": 10548.3597362,
+        "M_minus_BB_MeV": -10.680263799999793,
+        "overlap": 0.988259
+      },
+      {
+        "cutoff_GeV": 4.0,
+        "M_MeV": 10548.297615003374,
+        "M_minus_BB_MeV": -10.742384996625761,
+        "overlap": 0.9977056913751184,
+        "mode_index": 6,
+        "P_bb": 0.6854669126743371,
+        "doubled_node_shift_MeV": 3.0551255969513136e-09
+      },
+      {
+        "cutoff_GeV": 4.001953125,
+        "M_MeV": 10548.2596856,
+        "M_minus_BB_MeV": -10.780314399999796,
+        "overlap": 0.994361
+      },
+      {
+        "cutoff_GeV": 4.005859375,
+        "M_MeV": 10548.219735,
+        "M_minus_BB_MeV": -10.820264999999793,
+        "overlap": 0.992828
+      },
+      {
+        "cutoff_GeV": 4.013671875,
+        "M_MeV": 10548.1882557,
+        "M_minus_BB_MeV": -10.851744299999794,
+        "overlap": 0.995403
+      },
+      {
+        "cutoff_GeV": 4.029296875,
+        "M_MeV": 10548.1667387,
+        "M_minus_BB_MeV": -10.873261299999797,
+        "overlap": 0.998223
+      },
+      {
+        "cutoff_GeV": 4.060546875,
+        "M_MeV": 10548.1502209,
+        "M_minus_BB_MeV": -10.8897790999998,
+        "overlap": 0.999466
+      },
+      {
+        "cutoff_GeV": 4.123046875,
+        "M_MeV": 10548.1324445,
+        "M_minus_BB_MeV": -10.907555499999788,
+        "overlap": 0.999851
+      },
+      {
+        "cutoff_GeV": 4.185546875,
+        "M_MeV": 10548.118961,
+        "M_minus_BB_MeV": -10.921038999999794,
+        "overlap": 0.999979
+      },
+      {
+        "cutoff_GeV": 4.201171875,
+        "M_MeV": 10548.1158979,
+        "M_minus_BB_MeV": -10.9241020999998,
+        "overlap": 0.999999
+      },
+      {
+        "cutoff_GeV": 4.216796875,
+        "M_MeV": 10548.1129296,
+        "M_minus_BB_MeV": -10.927070399999792,
+        "overlap": 0.999999
+      },
+      {
+        "cutoff_GeV": 4.224609375,
+        "M_MeV": 10548.1114785,
+        "M_minus_BB_MeV": -10.928521499999789,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.232421875,
+        "M_MeV": 10548.1100484,
+        "M_minus_BB_MeV": -10.929951599999796,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.236328125,
+        "M_MeV": 10548.1093412,
+        "M_minus_BB_MeV": -10.93065879999979,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.244140625,
+        "M_MeV": 10548.1079412,
+        "M_minus_BB_MeV": -10.932058799999794,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.248046875,
+        "M_MeV": 10548.1072487,
+        "M_minus_BB_MeV": -10.932751299999794,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.251953125,
+        "M_MeV": 10548.1065608,
+        "M_minus_BB_MeV": -10.933439199999796,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.255859375,
+        "M_MeV": 10548.1058779,
+        "M_minus_BB_MeV": -10.934122099999797,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.263671875,
+        "M_MeV": 10548.1045255,
+        "M_minus_BB_MeV": -10.935474499999799,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.271484375,
+        "M_MeV": 10548.1031917,
+        "M_minus_BB_MeV": -10.936808299999797,
+        "overlap": 1.0
+      },
+      {
+        "cutoff_GeV": 4.287109375,
+        "M_MeV": 10548.1005775,
+        "M_minus_BB_MeV": -10.939422499999793,
+        "overlap": 0.999999
+      },
+      {
+        "cutoff_GeV": 4.318359375,
+        "M_MeV": 10548.0955548,
+        "M_minus_BB_MeV": -10.944445199999791,
+        "overlap": 0.999998
+      },
+      {
+        "cutoff_GeV": 4.380859375,
+        "M_MeV": 10548.086283,
+        "M_minus_BB_MeV": -10.953716999999799,
+        "overlap": 0.999996
+      },
+      {
+        "cutoff_GeV": 4.505859375,
+        "M_MeV": 10548.0705902,
+        "M_minus_BB_MeV": -10.969409799999795,
+        "overlap": 0.999993
+      },
+      {
+        "cutoff_GeV": 4.755859375,
+        "M_MeV": 10548.0493561,
+        "M_minus_BB_MeV": -10.990643899999796,
+        "overlap": 0.99999
+      },
+      {
+        "cutoff_GeV": 5.0,
+        "M_MeV": 10548.0395761,
+        "M_minus_BB_MeV": -11.000423899999788,
+        "overlap": 0.999991
+      }
+    ]
+  },
+  "matched_bound_offset_spread_MeV": 28.585843966930593,
+  "threshold_BB_MeV": 10559.039999999999,
+  "min_radial_overlap": 0.981137,
+  "trajectory_provenance": "accepted cutoff steps from the solver log (intermediate energies rounded to 1e-7 MeV); 3, 4, 5 GeV endpoints checked anew with full determinants on doubled nodes"
+}

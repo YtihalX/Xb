@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Relativistic isobar-spectator DDpi continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+\setlength{\emergencystretch}{2em}
+
+\section{A relativistic isobar LSE combines dressed \texorpdfstring{$D^*$}{D-star} propagation and dynamical pion exchange}
+Where: \cite{Zhang:2024dth} arXiv:2402.02151v1, Secs.~II--III, Eqs.~(1), (5), (11)--(14), (24)--(28)\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The coupled channels are $D^0D^{*+}$ and $D^+D^{*0}$, with the $D^*$
+an unstable $p$-wave $D\pi$ isobar rather than an asymptotic particle.
+Only $L=L'=0$ heavy-pair waves are included.
+The effective Bethe--Salpeter equation is
+\[
+ T=V+\int_0^\Lambda\frac{k^2dk}{(2\pi)^3\,2\omega_D(k)}
+             V\,\tau(\sigma_k)\,T,\qquad
+ \sigma_k=s-2\sqrt{s}\,\omega_D(k)+m_D^2.
+\]
+The sign/normalization are the paper's, not directly the project's $V-VGT$.
+The isobar propagator contains both allowed charge-specific $D\pi$
+self-energies, twice subtracted at the physical $D^*$ mass, and the
+radiative width:
+\[
+ \tau^i(\sigma)=
+ \frac1{\sigma-m_{i,1}^2-\Sigma^R_{i,34}(\sigma)
+ -\Sigma^R_{i,3'4'}(\sigma)+im_{i,1}\Gamma_{i,\gamma}+i0}.
+\]
+The self-energies are relativistic $D\pi$ loop integrals, not constant
+hadronic widths. The OBE kernel includes $\sigma,\rho,\omega,\pi$;
+its pion factor in Eq.~(28) is
+\[
+ \frac{\omega_D(p)+\omega_D(p')+\omega_\pi(\boldsymbol p+\boldsymbol p')}
+ {\omega_\pi(\boldsymbol p+\boldsymbol p')
+ \{s-[\omega_D(p)+\omega_D(p')+\omega_\pi(\boldsymbol p+\boldsymbol p')]^2+i0\}}.
+\]
+The paper states that the isobar propagator and pion-exchange potential
+are fixed by matching to two- and three-body unitarity, assuming only
+two- and three-body intermediate states. It retains the three-body cut
+and the isobar decay cut together; it does not claim they cancel.
+The separable $p$-wave subsystem interaction is generated exclusively
+by the $D^*$ pole. No general nonresonant $D\pi$ rescattering model is used.
+
+\section{Two independently deformed loop contours define the continued sheets}
+Where: \cite{Zhang:2024dth} v1, Secs.~IV.A--IV.C, Eqs.~(31)--(41), Figs.~4--8\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+There are separate spectator and self-energy contours,
+$\Gamma_{\rm spe}:0\to\Lambda$ and $\Gamma_{\rm sef}:0\to\infty$.
+The $D\pi$ self-energy is continued to its second sheet by following its
+on-shell momentum as energy descends, deforming its contour so that the
+pole remains on the same side. The explicit constituent poles are
+$m_{D^{*+}}^p=m_{D^{*+}}-43.5i$ keV and
+$m_{D^{*0}}^p=m_{D^{*0}}-32.5i$ keV, Eqs.~(32)--(33).
+The self-energy branch points induce real three-body branch points at
+$2m_{D^0}+m_{\pi^+}$, $m_{D^0}+m_{D^+}+m_{\pi^0}$, and
+$2m_{D^+}+m_{\pi^-}$. The unstable-isobar poles additionally induce
+complex branch points at $m_D+m_{D^*}^p$, Eq.~(39).
+
+For pole searches the external and internal spectator momenta are
+rotated together,
+$p'\to p'e^{-i\theta}$, $k\to ke^{-i\theta}$,
+$0<\theta<\pi/2$, Eq.~(37). The paper states that the common rotation
+avoids problems from the potential in this configuration.
+The moving spectator contour is mapped into the $\sqrt{\sigma}$ plane;
+it must not intersect the self-energy contour there. Figs.~7--8 show
+the real and complex cuts and a rotation $\theta=\pi/8$ that opens
+the desired resonance domain.
+
+At the $T_{cc}$ pole both open $D^0D^0\pi^+$ and $D^0D^+\pi^0$ cuts
+have been crossed, whereas $D^+D^+\pi^-$ is on its physical sheet.
+The spectator contours pass the two $D^*$ poles to the left in the
+mapped subenergy plane. The self-energy contour placements for each
+$D\pi$ charge channel are specified at the end of Sec.~IV.C.
+Thus the sheet is determined by the whole contour configuration, not
+just a sign attached to a nominal stable $DD^*$ threshold.
+
+\section{Real momenta expose a circular exchange cut}
+Where: \cite{Zhang:2024dth} v1, Secs.~IV.B, IV.D, Eqs.~(34)--(36), Fig.~6\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The angular integration produces moving logarithmic singularities
+$k_\pm(p',s,x)$, $x\in[-1,1]$, given in Eq.~(34).
+As real $p'$ moves between the two critical values in Eq.~(36),
+a circular cut forms and then opens. A generic downward straight
+rotation is not by itself an all-external-momenta solution.
+
+The authors solve first at nonsingular complex momenta and recover
+real external momenta using Cauchy's theorem and contour deformation.
+For the circular-cut configuration they discuss one candidate contour
+that requires going ``onto the second sheet'' of the potential, but
+do not use it because a needed ordering of momenta is not always true.
+Their chosen alternative contour threads between logarithmic cuts so
+that ``the potentials ... are always calculated on the physical Riemann
+sheet.'' Its squeeze point $k_0$ depends on $p'$, requiring a separate
+equation for each external mesh momentum.
+
+This is a conditional statement about an explicitly selected contour,
+not permission to evaluate every continued kernel with principal
+logarithms. \emph{Inference for our calculation:} kernel-sheet tracking
+or a proof that a chosen deformation stays on the desired kernel branch
+remains necessary above the three-body threshold.
+
+\section{Including exchange changes the fitted width more than the binding energy}
+Where: \cite{Zhang:2024dth} v1, Sec.~V, Table~II, Fig.~9; Sec.~VI\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+Both schemes retain dressed $D^*$ propagation.
+Scheme I omits the pion-exchange \emph{potential}; Scheme II includes
+full dynamical pion exchange. They are not static versus dynamical fits.
+With independent cutoff fits to the $D^0D^0\pi^+$ line shape, Table~II gives
+\[
+\begin{array}{c|c|c}
+ &\Lambda\ ({\rm GeV})&
+ E_{\rm pole}\text{ from }D^0D^{*+}\ ({\rm keV})\\ \hline
+ {\rm I}&0.4551\pm0.0018&
+ -332^{+37}_{-36}-i(18\pm1)\\
+ {\rm II}&0.3701\pm0.0017&
+ -351^{+37}_{-35}-i(28\pm1)
+\end{array}
+\]
+Thus $\Gamma=36\pm2$ and $56\pm2$ keV, respectively; the authors
+describe the increase as a factor $1.5$. The central binding energies
+differ by $19$ keV after refitting; this is not a fixed-parameter
+perturbative mass shift. The paper says shallow-state pion exchange can
+be treated perturbatively, but does not itself perform that expansion.
+It gives no $X(3872)$ result or numerical static/dynamical comparison.
+
+The isobar/separable-subsystem approximation, $S$-wave truncation,
+model OBE short-distance forces, and omitted higher-particle channels
+bound the interpretation. \emph{Inference for our calculation:}
+the double-contour continuation and common complex rotation offer
+a concrete independent method behind the open cut; the no-exchange,
+dressed-constituent scheme is a cheap limiting benchmark, not an
+adequate substitute for the exchange contribution to the width.
+
+\bibliography{../../refs}
+\end{document}

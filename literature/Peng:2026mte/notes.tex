@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Joint continuation of propagator and OPE cuts}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The November 2026 paper uses recoil-retaining TOPT OPE and dynamical constituent loops}
+Where: \cite{Peng:2026mte} v1 (arXiv:2611.11472v1), Secs.~II--III A, Eqs.~(16), (19)--(24), (36)--(44)\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The identified paper is Fang-Zheng Peng, Li-Sheng Geng and Ju-Jun Xie,
+``Short-range dynamics of $X(3872)$ and $T_{cc}(3875)^+$ in a coupled-channel framework.''
+It uses charged/neutral $S$-wave molecular channels, a sharp momentum cutoff, resonance-saturated contact terms and OPE with its local constant subtracted.
+For the LSE it explicitly uses TOPT, not a fixed effective-mass Yukawa:
+\[
+ \frac{1}{D^{\rm full}}=\frac{1}{2E_\pi({\bf q})}
+ \left(\frac1{D_{\alpha\beta\pi}}+\frac1{D_{\alpha^*\beta^*\pi}}\right),
+\]
+\[
+ D_{\alpha\beta\pi}=E-E_\alpha({\bf p}')-E_\beta({\bf p})-E_\pi({\bf q})+i0,
+ \qquad E_\pi=\sqrt{{\bf q}^2+m_\pi^2}.
+\]
+The backward ordering uses the two vector-meson energies.
+Only the forward ordering can go on shell near threshold.
+The potential's angular integral is Eq.~(23); the subtracted local term is analytic and does not remove its three-body branch.
+
+The LSE is $T=V+VGT$ with denominators $E-m_i-m_i^*-k^2/(2\mu_i)+i\Gamma_i(E,k)/2$.
+This is equivalent to the project's opposite-sign $G$, not an opposite physical potential convention.
+The $D^*$ self-energy includes radiative constants and $P$-wave $D\pi$ loops.
+The closed charged-pion contribution to the neutral constituent is subtracted at $E=m_j+m_{D^{*0}}$, $k=0$, retaining its energy-dependent dispersive part but no spurious input mass shift.
+The spectator-dependent available energy is
+$E'=E+m^*-\sqrt{m^{*2}+k^2}-\sqrt{m_j^2+k^2}$.
+Scheme A keeps only contacts in $V$ but retains the self-energy in $G$; Scheme B adds iterated subtracted OPE and is described as including the full three-body effects.
+The paper does not give a separate proof of exact three-body unitarity or an OPE--self-energy cancellation identity; its ``full'' refers to these mechanisms within the approximation.
+
+\section{Both the spectator and angular contours are continued behind the three-body cut}
+Where: \cite{Peng:2026mte} v1, Sec.~III B ``Singularities and integration contours'', Eqs.~(45)--(47)\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The exact requested sentence is: ``The pole search requires analytic continuation of both the propagators and the OPE kernel.''
+The constituent $D\pi$ momentum
+$P_{i\pi j}=\sqrt{2\mu_{i\pi}(E'-m_i-m_\pi)}$ is assigned a minus sign when $\operatorname{Re}E'>m_i+m_\pi$ and $\operatorname{Im}E'<0$, and retains its original sign otherwise.
+This redirects its threshold cut along the imaginary direction.
+Because the image of a real spectator contour may still cross it, the loop uses
+\[
+ k_{\cal C}=k_r+iV_0(1-e^{-k_r/w})(1-e^{(k_r-\Lambda)/w}),
+ \qquad 0\leq k_r\leq\Lambda,\quad V_0<0,\quad w>0 .
+\]
+The endpoints are fixed.
+The source gives no numerical $V_0,w$ choice or energy-rectangle certificate.
+For OPE, the angular contour in $z$ is separately deformed around the zeros/branch points associated with $E_\pi({\bf q})$ and $D_{\alpha\beta\pi}$.
+It explicitly says ``The spectator and angular contours must be chosen consistently''.
+The backward three-body cut cannot go on shell in this near-threshold application.
+The detailed $z$ deformation is delegated to the cited antecedents; no all-energy branch locator or principal-log formula is presented here.
+
+Its two-body discussion mentions four sheets from the two on-shell square roots and calls the bound-state sheet physical.
+The separate self-energy prescription controls the $DD\pi$ branch.
+It does not provide a complete tuple of three-body sheet indices for every reported pole.
+One must therefore not interpret its ``first sheet'' as physical with respect to all open three-body channels.
+Its wording that the unstable two-body cut starts at a threshold ``with an imaginary part'' is descriptive, not a determination of all complex branch points of the fully dressed propagator.
+
+\section{OPE's quantitative effect is modest in mass but important for the decay width}
+Where: \cite{Peng:2026mte} v1, Secs.~IV A--B, Figs.~4--7, Eq.~(51), and discussion after Fig.~7\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The contact strength is refitted in each scheme to the same $T_{cc}^+$ real pole energy, $-360$ keV relative to $D^0D^{*+}$; the width is predicted.
+Scheme A gives half-width about $17$ keV.
+Scheme B gives about $28$ keV at $\Lambda=0.8,1.2$ GeV and $25$ keV at $1.0$ GeV.
+Thus the OPE-plus-self-energy total width is $50$--$56$ keV, rather than the contact-plus-self-energy $34$ keV.
+This is not a static-versus-dynamical OPE comparison and is not a fixed-contact perturbative shift.
+
+In the correlated $X(3872)$ saturation model, the shallowest Scheme-B predicted real masses are $3866.63$, $3863.67$, $3859.48$ MeV for those increasing cutoffs, still approximately $5$--$12$ MeV below the observed near-threshold state.
+For $\Lambda=1$ GeV and $m_\sigma=475,550$ MeV, the OPE-induced binding correction relative to Scheme A is about $8$--$10\%$; for $m_\sigma=400$ MeV it reaches about $17\%$ at the endpoint.
+The included widths account for constituent $D\pi$ and $D\gamma$ decays, not additional hidden-charm decays.
+The authors discuss residual cutoff and saturation-model dependence, uncertain scalar mass, missing higher-order pion/derivative-contact interactions, and possible compact-channel mixing.
+This is not a precision extraction of the measured $X(3872)$ pole.
+
+\paragraph{Comparison with the deformed SP method (inference).}
+The fixed-endpoint spectator contour is geometrically similar to our graph paths, and its angular singularities are exactly the two categories we distinguish: exchanged-pion and TOPT three-body points.
+But here the forward three-body state is open, so both its angular branch and the constituent self-energy need additional continuation.
+SP signs for simple two-body poles do not supply that information.
+The paper supports a joint spectator/angular-contour approach, not the continued use of principal kernel logarithms from our below-three-body-threshold theorem.
+
+
+\bibliography{../../refs}
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and analytic continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+
+\section{A directly relevant TOPT exchange equation with two contour types}
+Where: \cite{Sadasivan:2021emk} arXiv:2112.03355v2,
+Secs.~II and III\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+This is \emph{Pole position of the $a_1(1260)$ resonance in a
+three-body unitary framework}, correcting the identifier
+2002.12431 attached to that title in the research question.
+The S- and D-wave isobar-spectator equation is
+\[
+ T=(B+C)+(B+C)\tau T,\qquad
+ \int_0^\Lambda\frac{dl\,l^2}{(2\pi)^3\,2E_l}.
+\]
+The exchange kernel is explicitly the forward TOPT term
+\[
+ B_{\lambda\lambda'}(\boldsymbol p,\boldsymbol p')
+ =\frac{v_\lambda^*(P-p-p',p)
+ v_{\lambda'}(P-p-p',p')}
+ {2E_{p+p'}[\sqrt{s}-E_p-E_{p'}-E_{p+p'}+i\epsilon]}.
+\]
+The dressed $\rho$ is described by
+$\tau^{-1}(\sigma)=K_n^{-1}(\sigma)-\Sigma(\sigma)$,
+where
+\[
+ \Sigma(\sigma)=\int_0^\infty
+ \frac{dk\,k^2}{(2\pi)^3\,2E_k}
+ \left(\frac{\sigma}{4E_k^2}\right)^n
+ \frac{\widetilde v^2(k)}{\sigma-4E_k^2+i\epsilon},
+ \qquad n\ge2.
+\]
+These are transcriptions in the paper's normalization.\par
+Source labels: \texttt{eq:Bethe-SalpeterPartial},
+\texttt{eq:Bterm}, \texttt{eq:tau-infinite}.
+They are not a static complex-mass exchange.
+The complex-valued exchange and the self-energy are both required
+by three-body unitarity; $C$ is real in the physical region.
+The authors use a hard spectator cutoff to avoid extra
+form-factor singularities. Unlike the precursor, they do not
+add backward exchange, warning that doing so can generate
+unphysical imaginary parts with unsuitable regularization.
+No cancellation justifies discarding exchange or the self-energy.
+
+The spectator-momentum contour (SMC) runs $0\to\Lambda$,
+and the independent self-energy contour (SEC) runs $0\to\infty$.
+``Different choices for the contours define different Riemann
+sheets in $\sqrt{s}$.'' The paper calls its treatment rigorous,
+in contrast to the approximate treatment of three-body cuts in
+the 2009 J\"ulich continuation.
+
+Source pins: \texttt{src/main.tex}, lines 369--432, 459--474,
+578--590, 669--671.
+
+\section{Contour conditions include the moving exchange cut for all pairs}
+Where: \cite{Sadasivan:2021emk} v2, Secs.~III~A--C\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+For the self-energy, a deformed SEC keeps the causal two-pion
+pole on its original side as $\operatorname{Im}\sigma$ becomes
+negative, thereby accessing the second subsystem sheet.
+The example SEC is
+\[
+ k=t+\frac{ic_1}{2}\arctan(c_2t),\qquad 0\le t<\infty .
+\]
+Its image $\sigma=4(m_\pi^2+k^2)$ bounds the accessible region
+of the subsystem's second sheet, including the $\rho$ pole.
+This contour \emph{replaces} an explicit added-discontinuity
+representation; it does not assert that principal branches
+at the final complex energy give the same result.
+
+For the spectator integral the exchange singularities
+$p'_\pm(p,x)$ solve its TOPT energy denominator for every
+$x\in[-1,1]$. Their explicit quadratic-root formula is given
+under source label \texttt{eq:Bsingularities}.
+For some real $p$, this cut encloses the origin, making naive
+real integration impossible. Placing \emph{both} $p,p'$ on
+the SMC opens it. The proposed smooth graph path is
+\[
+ p=t+iV_0(1-e^{-t/w})(1-e^{(t-\Lambda)/w}),
+ \qquad 0\le t\le\Lambda .
+\]
+The conditions are, in the paper's notation:
+\begin{enumerate}
+\item The SEC avoids $k_{\rm cm}=\sqrt{\sigma/4-m_\pi^2}$
+except at its endpoint threshold.
+\item The SMC does not intersect
+$\{p'_\pm(p,x):p\in{\rm SMC},\ -1\le x\le1\}$.
+\item It also avoids zeros of the kinematic exchange energy
+$E_{p+p'}$ for all such pairs and angles.
+\item The mapped SMC and SEC do not cross:
+$\sigma(p)\ne4E_k^2$ for every $p$ on SMC and $k$ on SEC.
+\item Neither image crosses the $\rho$ pole; the possible
+SMC endpoint coincidence at $p=0$ identifies a branch point.
+\end{enumerate}
+The source labels for these conditions are
+\texttt{eq:cond0}, \texttt{eq:cond1}, \texttt{eq:cond2},
+\texttt{eq:nocrossing}, and \texttt{eq:norho}.
+The specific contour parameters are valid only over a limited
+complex-energy region. Violating the exchange conditions produces
+spurious numerical poles, and requires a different SMC.
+This is an explicit warning against interpreting discretization
+artifacts as resonance poles.
+
+Source pins: \texttt{src/main.tex}, lines 610--645, 673--755,
+766--782, 816--834.
+
+\section{Real three-body and complex isobar branch points select distinct sheets}
+Where: \cite{Sadasivan:2021emk} v2, Sec.~III~C\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+At $p=0$, $\sigma(p)=(\sqrt{s}-m_\pi)^2$.
+If this equals the two-pion branch point $4m_\pi^2$,
+the spectator integral starts at a branch point and generates
+the real threshold $\sqrt{s}=3m_\pi$.
+If it equals the second-subsystem-sheet $\rho$ pole
+$\sigma_\rho$, it generates the complex branch points
+\[
+ \sqrt{s}=\sqrt{\sigma_\rho}+m_\pi,\qquad
+ \sqrt{s}=\sqrt{\sigma_\rho}^{\,*}+m_\pi .
+\]
+These endpoint singularities are not removable by moving an
+interior contour.
+
+The real three-pion cut is chosen along the real total-energy
+axis, gluing sheets I and II. The complex $\pi\rho$ branch
+points lie on sheet II and lead to further sheets III and IV.
+For the reported pole search the lower complex branch cut is
+run approximately downward, so the sheet shown is the one
+closest to the physical axis. For energies to the left/right
+of that cut, the SMC image must pass the $\rho$ pole on the
+corresponding left/right. More complicated contours are needed
+behind it. This distinguishes ``behind the real three-body
+cut'' from ``behind the complex isobar cut.''
+
+Source pins: \texttt{src/main.tex}, lines 766--803, 816--834.
+
+\section{Pole shift from omitting exchange, limitations, and transfer to OME}
+Where: \cite{Sadasivan:2021emk} v2, Table~III,
+Secs.~IV~B and V\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The default $\Lambda=0.73$ GeV fit gives
+\[
+ \sqrt{s_0}=
+ (1232^{+15+9}_{-0-11}-i\,266^{+0+15}_{-22-27})\ {\rm MeV}.
+\]
+The first errors are statistical, the second systematic.
+Refitting without the exchange term gives $1174-252i$ MeV
+(Table~III), versus $1232-266i$ MeV with exchange.
+This is a refitted model comparison, not a perturbative shift
+at fixed parameters and not a static/dynamical OPE comparison.
+The fitted models retain only $\rho\pi$ S and D waves;
+omitted $\sigma\pi$ and other channels remain a limitation.
+Far-unphysical-region structures not fixed by $s$-channel
+unitarity are not resolved, and one contour is not universally
+valid at arbitrary energies.
+
+\textbf{Inference for the project's full TOPT OME.}
+The denominator is the same \emph{type} as
+$[2E_\phi(E_\phi+\nu_\beta)]^{-1}$ up to the paper's
+energy/sign conventions. Its exchange-root exclusion and
+kinematic-energy exclusion can therefore be adapted time
+ordering by time ordering, with the project's actual masses,
+recoil, numerator, and cutoff. The self-energy's own contour
+and sheet also need to be specified when the constituent can decay.
+No theorem here guarantees a principal projected potential
+throughout an arbitrary energy rectangle: one must establish
+the admissible homotopy and the branch actually reached.
+Simple two-body SP subtraction can still treat isolated
+propagator poles, but cannot replace these exchange-cut
+and nested-self-energy conditions. The paper does not give a
+single SP-sign formula for a three-body cut.
+
+Source pins: \texttt{src/main.tex}, lines 669--671,
+834--871, 940--950, 981--997.
+
+\bibliography{../../refs}
+\end{document}

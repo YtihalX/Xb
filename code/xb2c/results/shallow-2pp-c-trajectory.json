@@ -1,0 +1,1632 @@
+{
+  "params": {
+    "sector": 2,
+    "n_bare": 4,
+    "panel_nodes": 16,
+    "m_b": 4.534047672900046,
+    "sigma": 0.19840639309997352,
+    "gamma": -0.434,
+    "v0": 0.36160467856259715,
+    "contact": 2.664633069849494,
+    "g": 0.05715476066494084,
+    "g_b": 0.56,
+    "f_pi": 0.0922,
+    "cutoff": 4.0,
+    "m_B": 5.27952,
+    "m_Bstar": 5.32475,
+    "m_pi": 0.138039407,
+    "m_eta": 0.548,
+    "mu_pv": null,
+    "panel_length": 0.25,
+    "pole_margin": 0.05
+  },
+  "archived_resonance": "2/0",
+  "projected": false,
+  "recovered_full_D_anchors": {
+    "(-,+,+)": 20,
+    "(-,-,+)": 20
+  },
+  "thresholds_MeV": [
+    -90.4600000000002,
+    -45.2300000000001,
+    0.0
+  ],
+  "mass_origin_MeV": 10649.5,
+  "BB_onset_C_GeV^-2": -6.182628781156701,
+  "bound_anchor": {
+    "C_GeV^-2": -6.277684348054416,
+    "E_MeV": [
+      -90.9600000000002,
+      0.0
+    ],
+    "nodes_per_panel": 16,
+    "abs_D": 6.941808573119505e-19,
+    "last_correction_MeV": null,
+    "H_MeV": 0.0,
+    "on_shell_nodes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "backward": {
+    "sheet": "(-,-,+)",
+    "points": [
+      {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -37.82065951169894,
+          -5.619316606829098
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": 2.257309289193485e-16,
+        "last_correction_MeV": null,
+        "H_MeV": 0.0,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": 2.41463307,
+        "E_MeV": [
+          -38.7371887,
+          -5.35692549
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 2.03963307,
+        "E_MeV": [
+          -40.2144696,
+          -5.03407361
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 1.47713307,
+        "E_MeV": [
+          -42.6930875,
+          -4.7514041
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 1.10213307,
+        "E_MeV": [
+          -44.5621055,
+          -4.7452722
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.82088307,
+        "E_MeV": [
+          -46.1163788,
+          -4.88334538
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.60994557,
+        "E_MeV": [
+          -47.3928856,
+          -5.11165165
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.451742445,
+        "E_MeV": [
+          -48.4218634,
+          -5.3957574
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.214437757,
+        "E_MeV": [
+          -50.0406634,
+          -6.11870957
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.1254485,
+        "E_MeV": [
+          -50.632067,
+          -6.50951558
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.008035387,
+        "E_MeV": [
+          -51.4429566,
+          -7.21164839
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.108148302,
+        "E_MeV": [
+          -51.9675958,
+          -7.80308279
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.183232989,
+        "E_MeV": [
+          -52.3105046,
+          -8.26677231
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.295860018,
+        "E_MeV": [
+          -52.7484111,
+          -8.97529928
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.38033029,
+        "E_MeV": [
+          -53.0227659,
+          -9.5071621
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.443682994,
+        "E_MeV": [
+          -53.2015783,
+          -9.90284596
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.491197522,
+        "E_MeV": [
+          -53.3218884,
+          -10.196821
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.562469314,
+        "E_MeV": [
+          -53.4820249,
+          -10.6322556
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.669377002,
+        "E_MeV": [
+          -53.6810709,
+          -11.2709084
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.829738534,
+        "E_MeV": [
+          -53.9002821,
+          -12.1918236
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -1.070280833,
+        "E_MeV": [
+          -54.0867807,
+          -13.4825106
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -1.320280833,
+        "E_MeV": [
+          -54.1453547087388,
+          -14.706730370270963
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.972227992634815e-11,
+        "H_MeV": 148.49491212687067,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -1.695280833,
+        "E_MeV": [
+          -54.061656801956026,
+          -16.330606903665043
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 3.405511210271143e-10,
+        "H_MeV": 161.43848628292378,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -2.257780833,
+        "E_MeV": [
+          -53.715080798563505,
+          -18.35799038340545
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.3700583378854158e-08,
+        "H_MeV": 178.2218894149009,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -3.007780833,
+        "E_MeV": [
+          -53.077140145434925,
+          -20.484815791756795
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 9.734684477059051e-08,
+        "H_MeV": 196.1591127033743,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -3.757780833,
+        "E_MeV": [
+          -52.383557034859635,
+          -22.146979900697026
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.2795547440717766e-08,
+        "H_MeV": 209.29671247795432,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -4.507780833,
+        "E_MeV": [
+          -51.69580311502296,
+          -23.48331750757239
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.4024972354224954e-09,
+        "H_MeV": 219.71574033301067,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -5.257780833,
+        "E_MeV": [
+          -51.03620189620759,
+          -24.58191136454894
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 3.707860277071381e-10,
+        "H_MeV": 171.41911211259912,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -6.007780833,
+        "E_MeV": [
+          -50.41240622761537,
+          -25.500525369441338
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 7.846713483804694e-11,
+        "H_MeV": 177.1484773329665,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -6.757780833,
+        "E_MeV": [
+          -49.82595373777003,
+          -26.279236161021704
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.027137303261893e-11,
+        "H_MeV": 182.15532035361514,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -7.507780833,
+        "E_MeV": [
+          -49.27606613608264,
+          -26.946590764484277
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 5.41633120635783e-12,
+        "H_MeV": 186.57541596006922,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -8.257780833,
+        "E_MeV": [
+          -48.76089794414046,
+          -27.523662404014644
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.5782253620062852e-12,
+        "H_MeV": 190.50747989929857,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -9.007780833,
+        "E_MeV": [
+          -48.278215382583575,
+          -28.026441539563347
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.1009221675247708e-07,
+        "H_MeV": 194.0292101813349,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -9.757780833,
+        "E_MeV": [
+          -47.82571906313008,
+          -28.467340077873256
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 6.350303939907827e-08,
+        "H_MeV": 197.20212618525983,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -10.507780833,
+        "E_MeV": [
+          -47.401125651319816,
+          -28.856151195781937
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 3.822776782670444e-08,
+        "H_MeV": 200.07562972585316,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -11.257780833,
+        "E_MeV": [
+          -47.00232946264557,
+          -29.200739137590986
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.3879512271603807e-08,
+        "H_MeV": 202.690190288486,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -12.007780833,
+        "E_MeV": [
+          -46.62735340526704,
+          -29.507497045619225
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.536296099238541e-08,
+        "H_MeV": 205.07880461351047,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -12.757780833,
+        "E_MeV": [
+          -46.274373611646155,
+          -29.781678738270944
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.0143636364344302e-08,
+        "H_MeV": 207.26922661141512,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -13.507780833,
+        "E_MeV": [
+          -45.94171586457542,
+          -30.027643291168133
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 6.853683586484193e-09,
+        "H_MeV": 209.28473599723557,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -14.257780833,
+        "E_MeV": [
+          -45.62784746310104,
+          -30.249037825710065
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 4.7211505793921845e-09,
+        "H_MeV": 211.1450722917054,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -15.007780833,
+        "E_MeV": [
+          -45.33136715526174,
+          -30.448936414080563
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 3.3113132827039855e-09,
+        "H_MeV": 212.8670976893759,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -15.757780833,
+        "E_MeV": [
+          -45.05099395278823,
+          -30.62994802459063
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 2.3587613371515614e-09,
+        "H_MeV": 213.1043536963957,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -16.26782020427067,
+        "E_MeV": [
+          -44.86892560798788,
+          -30.743405101915474
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 1.9489335343526384e-10,
+        "H_MeV": 212.8636778674133,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "limit": null
+  },
+  "forward": {
+    "sheet": "(-,+,+)",
+    "points": [
+      {
+        "C_GeV^-2": -6.088257678694694,
+        "E_MeV": [
+          -89.96000007001494,
+          -0.000118395603491349
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": 9.124211229194957e-20,
+        "last_correction_MeV": null,
+        "H_MeV": 0.0,
+        "on_shell_nodes": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "C_GeV^-2": -5.963257679,
+        "E_MeV": [
+          -89.2925334,
+          -0.000986670534
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -5.775757679,
+        "E_MeV": [
+          -88.2805802,
+          -0.00469051203
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -5.494507679,
+        "E_MeV": [
+          -86.7392359,
+          -0.0177551032
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -5.072632679,
+        "E_MeV": [
+          -84.3762062,
+          -0.0598094588
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -4.439820179,
+        "E_MeV": [
+          -80.720273,
+          -0.188214715
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -4.064820179,
+        "E_MeV": [
+          -78.4924252,
+          -0.308543934
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -3.502320179,
+        "E_MeV": [
+          -75.0683849,
+          -0.55947228
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -3.127320179,
+        "E_MeV": [
+          -72.7335674,
+          -0.77725689
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -2.564820179,
+        "E_MeV": [
+          -69.1596748,
+          -1.18314733
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -2.189820179,
+        "E_MeV": [
+          -66.7343282,
+          -1.50664753
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -1.627320179,
+        "E_MeV": [
+          -63.0430312,
+          -2.06710875
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -1.252320179,
+        "E_MeV": [
+          -60.5542994,
+          -2.48525888
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.689820179,
+        "E_MeV": [
+          -56.7947289,
+          -3.16250002
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": -0.314820179,
+        "E_MeV": [
+          -54.2808539,
+          -3.63235868
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.247679821,
+        "E_MeV": [
+          -50.5178468,
+          -4.32746125
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 0.622679821,
+        "E_MeV": [
+          -48.0255484,
+          -4.75409326
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 1.185179821,
+        "E_MeV": [
+          -44.3253003,
+          -5.27010446
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 1.560179821,
+        "E_MeV": [
+          -41.884544,
+          -5.48589707
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 2.122679821,
+        "E_MeV": [
+          -38.2580097,
+          -5.54693352
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -34.8139559,
+          -5.24549657
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      }
+    ],
+    "limit": null
+  },
+  "matched_C": [
+    {
+      "backward": {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -37.82065951169894,
+          -5.619316606829098
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": 2.257309289193485e-16,
+        "last_correction_MeV": null,
+        "H_MeV": 0.0,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      "forward": {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -34.8139559,
+          -5.24549657
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      }
+    },
+    {
+      "backward": {
+        "C_GeV^-2": 1.10213307,
+        "E_MeV": [
+          -44.5621055,
+          -4.7452722
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "forward": {
+        "C_GeV^-2": 1.10213307,
+        "E_MeV": [
+          -44.86853065868022,
+          -5.206655761451941
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": 1.6233500806557622e-16,
+        "last_correction_MeV": null,
+        "H_MeV": 28.341447346798933,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "backward": {
+        "C_GeV^-2": -6.007780833,
+        "E_MeV": [
+          -50.41240622761537,
+          -25.500525369441338
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": 7.846713483804694e-11,
+        "H_MeV": 177.1484773329665,
+        "on_shell_nodes": [
+          1,
+          1,
+          0
+        ]
+      },
+      "forward": {
+        "C_GeV^-2": -6.007780833,
+        "E_MeV": [
+          -89.5309432538683,
+          -0.0005574108673193513
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": 6.508469272260695e-20,
+        "last_correction_MeV": null,
+        "H_MeV": 0.0,
+        "on_shell_nodes": [
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "sheet": "(-,-,+)",
+      "pole": {
+        "C_GeV^-2": -16.26782020427067,
+        "E_MeV": [
+          -44.86892560798788,
+          -30.743405101915474
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 5.538063524047653e-06,
+          "refined": {
+            "C_GeV^-2": -16.26782020427067,
+            "E_MeV": [
+              -44.86893061743585,
+              -30.74340274064915
+            ],
+            "nodes_per_panel": 16,
+            "abs_D": 1.2074807034376597e-14,
+            "last_correction_MeV": null,
+            "H_MeV": 212.85967887702597,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "C3 on (-,-,+), path 2; margins=[inf, 0.0760965034581531, 0.0023682366958179984, nan, nan]"
+        }
+      ]
+    },
+    {
+      "sheet": "(-,-,+)",
+      "pole": {
+        "C_GeV^-2": -15.007780833,
+        "E_MeV": [
+          -45.33136715526174,
+          -30.448936414080563
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 6.0562591324619865e-06,
+          "refined": {
+            "C_GeV^-2": -15.007780833,
+            "E_MeV": [
+              -45.33137233986912,
+              -30.448933283885527
+            ],
+            "nodes_per_panel": 16,
+            "abs_D": 8.495790964361302e-15,
+            "last_correction_MeV": null,
+            "H_MeV": 212.73104263663916,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "outside the sheet's adjacent strip"
+        }
+      ]
+    },
+    {
+      "sheet": "(-,-,+)",
+      "pole": {
+        "C_GeV^-2": -6.007780833,
+        "E_MeV": [
+          -50.41240622761537,
+          -25.500525369441338
+        ],
+        "nodes_per_panel": 8,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 4.9341503358588034e-05,
+          "refined": {
+            "C_GeV^-2": -6.007780833,
+            "E_MeV": [
+              -50.41236619603161,
+              -25.500496524055993
+            ],
+            "nodes_per_panel": 16,
+            "abs_D": 9.547003425252162e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 176.28292860399154,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "outside the sheet's adjacent strip"
+        }
+      ]
+    },
+    {
+      "sheet": "(-,-,+)",
+      "pole": {
+        "C_GeV^-2": 1.10213307,
+        "E_MeV": [
+          -44.5621055,
+          -4.7452722
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.6781578360627948e-06,
+          "refined": {
+            "C_GeV^-2": 1.10213307,
+            "E_MeV": [
+              -44.56210339615077,
+              -4.745273857210848
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 5.607039044516229e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 10.0,
+          "dE_MeV": 2.6009782420984106e-06,
+          "refined": {
+            "C_GeV^-2": 1.10213307,
+            "E_MeV": [
+              -44.5621034407764,
+              -4.74527378892604
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 4.462397735535609e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 115.14793337700148,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sheet": "(-,-,+)",
+      "pole": {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -37.82065951169894,
+          -5.619316606829098
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 4.6124457438303405e-11,
+          "refined": {
+            "C_GeV^-2": 2.664633069849494,
+            "E_MeV": [
+              -37.82065951168992,
+              -5.619316606783864
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 6.612516725893327e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 4.5240399016058466e-11,
+          "refined": {
+            "C_GeV^-2": 2.664633069849494,
+            "E_MeV": [
+              -37.820659511690884,
+              -5.61931660678458
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 5.410537279850755e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 122.29743271533746,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": -6.088257678694694,
+        "E_MeV": [
+          -89.96000007001494,
+          -0.000118395603491349
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 6.938948926123926e-14,
+          "refined": {
+            "C_GeV^-2": -6.088257678694694,
+            "E_MeV": [
+              -89.96000007001487,
+              -0.00011839560349162533
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 2.46388198693896e-18,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 10.0,
+          "dE_MeV": 2.4275612921504694e-09,
+          "refined": {
+            "C_GeV^-2": -6.088257678694694,
+            "E_MeV": [
+              -89.96000006936634,
+              -0.00011839326417908528
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 5.3177459458444975e-18,
+            "last_correction_MeV": null,
+            "H_MeV": 15.707256754761065,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": -6.007780833,
+        "E_MeV": [
+          -89.5309432538683,
+          -0.0005574108673193513
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.7755576061732905e-14,
+          "refined": {
+            "C_GeV^-2": -6.007780833,
+            "E_MeV": [
+              -89.53094325386827,
+              -0.0005574108673193464
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 7.546027836470018e-20,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 10.0,
+          "dE_MeV": 1.8553371530630114e-07,
+          "refined": {
+            "C_GeV^-2": -6.007780833,
+            "E_MeV": [
+              -89.53094331316836,
+              -0.0005572350655508075
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 1.2048147275915987e-17,
+            "last_correction_MeV": null,
+            "H_MeV": 14.004929766326255,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": 0.622679821,
+        "E_MeV": [
+          -48.0255484,
+          -4.75409326
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.005581985725225e-08,
+          "refined": {
+            "C_GeV^-2": 0.622679821,
+            "E_MeV": [
+              -48.02554837995452,
+              -4.754093259356048
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 3.243706360080972e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.0063272877271236e-08,
+          "refined": {
+            "C_GeV^-2": 0.622679821,
+            "E_MeV": [
+              -48.025548379947246,
+              -4.754093259350316
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 2.803089128692375e-17,
+            "last_correction_MeV": null,
+            "H_MeV": 77.05939945501235,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": 1.10213307,
+        "E_MeV": [
+          -44.86853065868022,
+          -5.206655761451941
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 1.6926003733647426e-13,
+          "refined": {
+            "C_GeV^-2": 1.10213307,
+            "E_MeV": [
+              -44.86853065868006,
+              -5.206655761451884
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 3.976627044932969e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "outside the sheet's adjacent strip"
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": 1.185179821,
+        "E_MeV": [
+          -44.3253003,
+          -5.27010446
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 6.599590547645722e-09,
+          "refined": {
+            "C_GeV^-2": 1.185179821,
+            "E_MeV": [
+              -44.325300305799786,
+              -5.2701044568508575
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 7.84340678831766e-16,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "outside the sheet's adjacent strip"
+        }
+      ]
+    },
+    {
+      "sheet": "(-,+,+)",
+      "pole": {
+        "C_GeV^-2": 2.664633069849494,
+        "E_MeV": [
+          -34.8139559,
+          -5.24549657
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.556002323619005e-08,
+          "refined": {
+            "C_GeV^-2": 2.664633069849494,
+            "E_MeV": [
+              -34.81395592509261,
+              -5.245496565134188
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 1.3111855884355363e-15,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "limit": "outside the sheet's adjacent strip"
+        }
+      ]
+    },
+    {
+      "sheet": "(+,+,+)",
+      "pole": {
+        "C_GeV^-2": -6.277684348054416,
+        "E_MeV": [
+          -90.9600000000002,
+          0.0
+        ],
+        "nodes_per_panel": 16,
+        "abs_D": null,
+        "last_correction_MeV": null,
+        "H_MeV": null,
+        "on_shell_nodes": []
+      },
+      "replay": [
+        {
+          "path": 1,
+          "pole_margin_MeV": 50.0,
+          "dE_MeV": 2.7755575615628914e-13,
+          "refined": {
+            "C_GeV^-2": -6.277684348054416,
+            "E_MeV": [
+              -90.95999999999992,
+              3.3997518800872147e-29
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 1.3623598991060785e-18,
+            "last_correction_MeV": null,
+            "H_MeV": 0.0,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "path": 2,
+          "pole_margin_MeV": 10.0,
+          "dE_MeV": 2.0124128237064438e-13,
+          "refined": {
+            "C_GeV^-2": -6.277684348054416,
+            "E_MeV": [
+              -90.96000000000001,
+              -5.243879117782554e-14
+            ],
+            "nodes_per_panel": 32,
+            "abs_D": 6.033829814637226e-18,
+            "last_correction_MeV": null,
+            "H_MeV": 10.0,
+            "on_shell_nodes": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

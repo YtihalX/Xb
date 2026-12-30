@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Spectator contours and three-body unitarity}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{The PRD 109, 076016 paper dresses both OPE and the unstable constituent}
+Where: \cite{Qiu:2023uno} v3 (arXiv:2311.10067v3), Sec.~II B, Eqs.~(19)--(29), Fig.~2\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+The requested paper is Lin Qiu, Chang Gong and Qiang Zhao,
+``Coupled-channel description of charmed heavy hadronic molecules within the meson-exchange model and its implication.''
+It uses an effective two-body isobar LSE rather than solving general Faddeev equations.
+The charged/neutral $S$-wave LSE is $T=V+VGT$ with
+$G^{-1}=E-m_1-m_2-q^2/(2\mu)+i\Gamma(q;E)/2$.
+Thus its $G$ is the negative of the project's propagator and the physical LSE sign agrees.
+OBE includes $\pi$ and heavier exchanges; the local OPE contribution is parametrized out and set to zero in the baseline.
+A hard cutoff is used explicitly to avoid form-factor complications in analytic continuation.
+The pion is represented in Feynman form; the authors identify its forward/backward TOPT content but do not implement the clean TOPT split as their preferred final algorithm.
+The $D^*$ width includes constant radiative widths and $P$-wave $D\pi$ self-energies proportional to $\mathcal F^3$.
+The neutral closed charged-pion loop is subtracted at the physical mass.
+The available constituent energy is approximated by
+\[
+ E'(E,q)=E+m_{D^*}-\sqrt{m_{D^*}^2+q^2}-\sqrt{m_D^2+q^2}.
+\]
+Scheme III retains OPE and dynamical constituent widths and is described as incorporating three-body unitarity.
+No cancellation of the entire physical OPE/self-energy discontinuity is claimed; these are the two distinct manifestations of the same three-body channels.
+
+\section{Redirected self-energy cuts, a spectator contour, and an explicit angular discontinuity}
+Where: \cite{Qiu:2023uno} v3, Eq.~(29), Appendix~B, Eqs.~(B3)--(B8), Figs.~9--10\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+For pole searches the constituent momentum is continued as
+\[
+ \widetilde{\mathcal F}=
+ \begin{cases}
+ -\mathcal F,&\operatorname{Im}E'<0,\quad\operatorname{Re}E'>m_1+m_2,\\
+ \mathcal F,&\text{otherwise}.
+ \end{cases}
+\]
+This redirects the constituent $D\pi$ right-hand cut downward.
+The image of a real spectator path may still cross the redirected cut, so Eq.~(B3) introduces
+\[
+ q(t)=t+iV_0(1-e^{-t/w})(1-e^{(t-\Lambda)/w}),\qquad 0\leq t\leq\Lambda .
+\]
+The example uses $w\simeq0.1$ GeV, $V_0\simeq-0.1$ GeV.
+The endpoints remain fixed while the path bends into the fourth quadrant.
+The three-body thresholds are $D^0D^0\pi^+$, $D^0D^+\pi^0$ and $D^+D^+\pi^-$.
+For the self-energy subchannel, RS-I/II means $\operatorname{Im}p_{\rm cm}>0/<0$.
+The full constant-width two-body problem separately has four sheets, Eq.~(23):
+$(+,+),(-,+),(-,-),(+,-)$.
+Table~I's RS-II with dynamical widths refers instead to Eq.~(29)'s continuation.
+
+The angular-projected exchange is a difference of logarithms (Eq.~(B4)).
+The source warns that its identification with a single logarithm is safe only on or near physical momenta; otherwise one must continue properly.
+For $u$-channel on-shell pion exchange, finite real and circular cuts can reach the near-threshold domain.
+Their singular-region locator is
+\[
+ p^\pm=-lz\pm\sqrt{l^2(z^2-1)-m_\pi^2+|E_4-E_1|^2},
+ \qquad l\in\Gamma_{\rm SMC},\quad -1\leq z\leq1
+\]
+(Eq.~(B8), quoted in the paper's notation).
+One may deform the angular contour as
+$-1\to-1-ia\to1-ia\to1$, or explicitly add the crossed-cut discontinuity:
+\[
+ \int_{-1}^{1}\frac{dz}{z-\xi}
+ =\operatorname{Log}(1-\xi)-\operatorname{Log}(-1-\xi)
+ +2\pi i
+\]
+when $|\operatorname{Re}\xi|<1$ and $\operatorname{Im}\xi<0$; otherwise the added term is absent (Eq.~(B7)).
+This is \emph{not} permission to use principal logarithms everywhere.
+The $+2\pi i$ here and Wang's quoted $-2\pi i$ belong to different integrand/continuation conventions and must not be copied without their definitions.
+
+\section{Numerical impact and acknowledged continuation limitations}
+Where: \cite{Qiu:2023uno} v3, Sec.~III A, Table~I, Fig.~6 and its footnote; Appendix~B, paragraph after Eq.~(B8)\\
+Checked: 2026-12-03, from the LaTeX source of v3
+
+The baseline poles relative to $D^0D^{*+}$ are
+\[
+ E_{\rm I}=(-379.9-37.0i)\ {\rm keV},\quad
+ E_{\rm II}=(-347.4-18.7i)\ {\rm keV},\quad
+ E_{\rm III}=(-350.4-24.6i)\ {\rm keV}.
+\]
+Schemes I/II omit OPE and use constant/dynamical constituent widths; Scheme III includes both dynamical widths and OPE.
+The full width is twice the absolute imaginary part.
+The OPE local term is removed in all these fits; this is not a static-versus-TOPT comparison.
+The source explicitly admits ``certain flaws in our numerical treatment'' and says TOPT is better because only the forward diagram has the $DD\pi$ cut.
+A footnote attributes a mild Scheme-III width/fit dependence on the contour parameter $w$ (called $\omega$ in the prose) to imperfect numerical treatment, anticipating stability for a perfect treatment.
+It is therefore evidence for the required ingredients, not a validated contour-independent numerical prescription.
+The underlying near-threshold two-body propagator is nonrelativistic and the $D^*$ energy expression is an approximation.
+Section~III B estimates the $X(3872)$ binding from hundreds of keV to a few MeV with an imaginary part comparable to $T_{cc}^+$, without a unique precision prediction.
+
+\paragraph{Comparison with the deformed SP method (inference).}
+This is directly closer to our fixed-endpoint graph paths than an infinite rotated ray.
+However its deformation is needed for the self-energy branch as well as OPE.
+Our two-body SP sign does not implement Eq.~(29) or the angular $2\pi i$ term.
+No fixed-per-rectangle admissibility proof is supplied, and its residual contour-parameter dependence prevents interpreting the example curve as such a proof.
+
+
+\bibliography{../../refs}
+\end{document}

@@ -103,6 +103,25 @@ pub fn build(b: *std.Build) void {
     const run_onshell = b.addRunArtifact(onshell);
     b.step("check-onshell-point", "Compare S40 with the independent Stage 6 on-shell-point route").dependOn(&run_onshell.step);
 
+    const stability_mod = b.createModule(.{
+        .root_source_file = b.path("../../checks/stage7_pole_stability.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .imports = &.{
+            .{ .name = "xb", .module = xb },
+            .{ .name = "driver", .module = driver },
+            .{ .name = "rectangle", .module = rectangle },
+        },
+    });
+    stability_mod.addLibraryPath(.{ .cwd_relative = libdir });
+    stability_mod.linkLibrary(lib);
+    const stability = b.addExecutable(.{ .name = "stage7-pole-stability", .root_module = stability_mod });
+    const run_stability = b.addRunArtifact(stability);
+    run_stability.setCwd(b.path("."));
+    run_stability.addPassthruArgs();
+    b.step("check-pole-stability", "Re-refine archived baseline poles (or the shallow resonance with -- shallow)").dependOn(&run_stability.step);
+
     const filters = b.option([]const []const u8, "test-filter", "Run only the tests whose names contain this") orelse &.{};
     const test_step = b.step("test", "Run both test seams");
     for ([_][]const u8{ "seam1", "seam2" }) |seam| {

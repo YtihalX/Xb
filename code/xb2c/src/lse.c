@@ -341,23 +341,6 @@ static double clearance(size_t n, const double complex v[static n],
   return fmax(0, pad(lower, lower, scale).lo);
 }
 
-/* (C2), S35: the smallest E_{3,beta} - (h_beta + a_beta) H^2 - Re E over the
- * rectangle, widened as the reference widens it. */
-static double s35_margin(const xb_model *m, double depth, xb_rect r) {
-  const double hh = depth * depth;
-  double value = INFINITY,
-         scale = fmax(fmax(m->p.m_pi, m->p.m_eta),
-                      fmax(hh, fmax(fabs(r.re_lo), fabs(r.re_hi))));
-  for (int b = 0; b < 4; b++) {
-    value = fmin(
-        value, fmin(m->p.m_pi + m->t[b] - (m->h[b] + m->a[b]) * hh - r.re_hi,
-                    m->p.m_eta + m->t[b] - (m->h[b] + m->a[b]) * hh - r.re_hi));
-    scale =
-        fmax(scale, fmax(fabs(m->t[b]), fmax(fabs(m->h[b]), fabs(m->a[b]))));
-  }
-  return pad(value, value, scale).lo;
-}
-
 /* A lower bound of Re sqrt(w) over Re w >= a and |Im w| >= c, both of which it
  * grows with; for a < 0 the rationalised c / sqrt(2 (|w| - a)) avoids the
  * cancellation. */
@@ -367,11 +350,35 @@ static double root_bound(double a, double c) {
   return fmax(0, down(sqrt(fmax(0, down(down(hypot(a, c)) + a) / 2))));
 }
 
+/* (C2): the smallest lower bound of Re Z on the path over the rectangle,
+ * widened as the reference widens it. On a path with slopes at most 1, S35(a):
+ * E_{3,beta} - (h_beta + a_beta) H^2 - Re E; on a steeper one, S35(b), the root
+ * term m drops to sqrt(m^2 - 4 H^2). */
+static double s35_margin(const xb_model *m, double depth, xb_rect r,
+                         bool steep) {
+  const double hh = depth * depth, mass[2] = {m->p.m_pi, m->p.m_eta};
+  double root[2], value = INFINITY,
+                  scale = fmax(fmax(mass[0], mass[1]),
+                               fmax(hh, fmax(fabs(r.re_lo), fabs(r.re_hi))));
+  for (int f = 0; f < 2; f++)
+    root[f] = steep ? root_bound(down(down(mass[f] * mass[f]) - up(4 * hh)), 0)
+                    : mass[f];
+  for (int b = 0; b < 4; b++) {
+    for (int f = 0; f < 2; f++)
+      value = fmin(value,
+                   root[f] + m->t[b] - (m->h[b] + m->a[b]) * hh - r.re_hi);
+    scale =
+        fmax(scale, fmax(fabs(m->t[b]), fmax(fabs(m->h[b]), fabs(m->a[b]))));
+  }
+  return pad(value, value, scale).lo;
+}
+
 /* A lower bound of Re s_+- = Re sqrt(m^2 + (p +- q)^2) over the boxes of p and
- * q; m itself for two path points, whose sum and difference stay within 45
- * degrees of the real axis (S34). */
-static double s_bound(const box *p, const box *q, double mass) {
-  if (p->graph && q->graph)
+ * q. For two points of a path with slopes at most 1 it is m itself: their sum
+ * and difference stay within 45 degrees of the real axis (S35(a)). On a steeper
+ * path the boxes bound it, as for a node, the root being principal (S34). */
+static double s_bound(const box *p, const box *q, double mass, bool steep) {
+  if (p->graph && q->graph && !steep)
     return mass;
   double s = INFINITY;
   for (int sign = -1; sign <= 1; sign += 2) {
@@ -391,6 +398,7 @@ typedef struct query {
   double t, h, a, mass;
   double scale; /* the path's, to widen its pieces */
   bool row;
+  bool steep; /* the path has a leg steeper than 1 */
 } query;
 
 /* A lower bound of Re nu over the cell; a node's Re k^2 enters as mu2 (Re E -
@@ -425,7 +433,7 @@ static double pair_bound(size_t nn, const box node[static nn], size_t no,
     for (size_t j = 0; j < no; j++) {
       const box *p = y->row ? &node[i] : &other[j],
                 *q = y->row ? &other[j] : &node[i];
-      sn = fmin(sn, s_bound(p, q, y->mass));
+      sn = fmin(sn, s_bound(p, q, y->mass, y->steep));
       nu = fmin(nu, nu_bound(p, q, y));
     }
   return down(sn + nu);
@@ -459,17 +467,24 @@ static double piece_bound(const query *y, const box node[static 2],
 /* (C5) at one node's row and column over one path piece and energy cell: the
  * smallest bound over both mesons and the orderings of its blocks (bit b of
  * rows and cols). The root and recoil terms of pair_bound are shared among
- * them; an inconclusive one goes to piece_bound. */
+ * them; an inconclusive one goes to piece_bound. The root term is the smaller
+ * at the two ends of the node's vertical segment; at the path end it is m on a
+ * path with slopes at most 1 (S35(a)) and its box bound on a steeper one. */
 static double node_piece(const xb_model *m, const box node[static 2],
                          double complex pa, double complex pb, const box *p,
-                         unsigned rows, unsigned cols, ivl re, double scale) {
+                         unsigned rows, unsigned cols, ivl re, double scale,
+                         bool steep) {
   const double mass[2] = {m->p.m_pi, m->p.m_eta};
   double least = INFINITY;
   for (int side = 0; side < 2; side++) {
-    query y = {.re = re, .scale = scale, .row = side == 0};
-    const box *out_k = y.row ? &node[1] : p, *in_k = y.row ? p : &node[1];
-    const double s[2] = {fmin(mass[0], s_bound(out_k, in_k, mass[0])),
-                         fmin(mass[1], s_bound(out_k, in_k, mass[1]))};
+    query y = {.re = re, .scale = scale, .row = side == 0, .steep = steep};
+    double s[2];
+    for (int f = 0; f < 2; f++) {
+      s[f] = mass[f];
+      for (int i = 0; i < 2; i++)
+        s[f] = fmin(s[f], y.row ? s_bound(&node[i], p, mass[f], steep)
+                                : s_bound(p, &node[i], mass[f], steep));
+    }
     for (int b = 0; b < 4; b++) {
       if (!((y.row ? rows : cols) >> b & 1u))
         continue;
@@ -544,7 +559,7 @@ static void certify_fixed(const xb_model *m, xb_rect r, enum xb_path path,
     cert->failed = 1;
     return;
   }
-  cert->margin[1] = s35_margin(m, depth, r);
+  cert->margin[1] = s35_margin(m, depth, r, false);
   if (!(cert->margin[1] > 0)) {
     cert->failed = 2;
     return;
@@ -596,11 +611,14 @@ static void certify_fixed(const xb_model *m, xb_rect r, enum xb_path path,
 
 /* Certify the candidate over the whole rectangle. Return the bits of the
  * mandatory node channels whose path-dependent kernel bounds need a bend;
- * zero means pass, or a failure that is not a reason to deform the path. */
+ * zero means pass, or a failure that is not a reason to deform the path. A
+ * steep trial may have legs steeper than 1: (C1) then asks only for a graph
+ * path, and (C2) uses S35(b). */
 static unsigned certify_s40_path(const xb_model *m, xb_rect r,
                                  const xb_plan *plan,
                                  const bool present[static 3],
-                                 const bool mandatory[static 3], xb_cert *cert) {
+                                 const bool mandatory[static 3],
+                                 bool steep_trial, xb_cert *cert) {
   const double lambda = m->p.cutoff;
   const double complex *v = plan->vertex;
   const size_t n = plan->n_vertex;
@@ -610,11 +628,12 @@ static unsigned certify_s40_path(const xb_model *m, xb_rect r,
     depth = fmax(depth, -cimag(v[i]));
   cert->depth = depth;
   cert->slope = path_slope(n, v);
-  if (!(cert->slope <= 1 + 16 * DBL_EPSILON)) {
+  const bool steep = !(cert->slope <= 1 + 16 * DBL_EPSILON);
+  if (steep && !(steep_trial && cert->slope < INFINITY)) {
     cert->failed = 1;
     return 0;
   }
-  cert->margin[1] = s35_margin(m, depth, r);
+  cert->margin[1] = s35_margin(m, depth, r, steep);
   if (!(cert->margin[1] > 0)) {
     cert->failed = 2;
     return 0;
@@ -675,7 +694,7 @@ static unsigned certify_s40_path(const xb_model *m, xb_rect r,
                            m->order_mask[s][XB_ALL_SPECIES],
                            m->order_mask[XB_ALL_SPECIES][s],
                            (ivl){.lo = xs[c / n_sub], .hi = xs[c / n_sub + 1]},
-                           vscale));
+                           vscale, steep));
     }
   }
   const double mass[2] = {m->p.m_pi, m->p.m_eta};
@@ -692,7 +711,8 @@ static unsigned certify_s40_path(const xb_model *m, xb_rect r,
                 .h = m->h[b],
                 .a = m->a[b],
                 .mass = mass[f],
-                .row = true};
+                .row = true,
+                .steep = steep};
             const double bound = pair_bound(2, e[c][s], 2, e[c][t], &y);
             pairs[s][t] = fmin(pairs[s][t], bound);
             /* Endpoint boxes for k and k' themselves are independent of the
@@ -740,11 +760,21 @@ static unsigned certify_s40_path(const xb_model *m, xb_rect r,
     return 0;
   }
   /* (C3): the poles without a node, a dropped near pole among them, clear the
-   * path. */
+   * path. They are unflipped, so they must also lie outside R(C), below the
+   * path: under the slope-1 line L2 of the S40 proposal puts them there, but a
+   * steep leg dips below that line. A box that clears the path lies on one
+   * side of it, so its centre decides. */
   double clear = INFINITY, least_window = INFINITY, z = INFINITY;
   for (int s = 0; s < 3; s++) {
-    if (present[s] && !node[s])
+    if (present[s] && !node[s]) {
       clear = fmin(clear, dist[s]);
+      for (size_t c = 0; steep && c < n_sub * n_sub; c++) {
+        const box *k = &e[c][s][1];
+        const double x = (k->x.lo + k->x.hi) / 2, y = (k->y.lo + k->y.hi) / 2;
+        if (0 < x && x < lambda && !(y < height(n, v, x)))
+          clear = 0;
+      }
+    }
     cert->node[s] = node[s];
     cert->dropped[s] = dropped[s];
   }
@@ -781,7 +811,11 @@ static unsigned certify_s40_path(const xb_model *m, xb_rect r,
 /* Mandatory nodes depend on the sheet and thresholds, not on the geometry.
  * Try the real path first. If the kernel needs deformation, try increasing
  * depths of the reference polygon, first using only the failing kernel
- * channels' abscissae, then the full family. No untested path is accepted. */
+ * channels' abscissae, then the full family. If no such gentle trial
+ * certifies, repeat both with steep vertices: a failing channel whose pole
+ * lies under the slope-1 line at Re k < m_pi / 2 has its vertex deepened in
+ * quarters from Re k to min(|Im k|, m_pi / 2), where S35(b) ends; the other
+ * vertices keep their full gentle depth. No untested path is accepted. */
 static void certify_s40(const xb_model *m, xb_rect r, xb_plan *plan,
                         xb_cert *cert) {
   const double lambda = m->p.cutoff;
@@ -795,46 +829,63 @@ static void certify_s40(const xb_model *m, xb_rect r, xb_plan *plan,
   }
   plan->n_vertex = 2;
   plan->vertex[1] = lambda;
-  const unsigned needs = certify_s40_path(m, r, plan, present, mandatory, cert);
+  const unsigned needs =
+      certify_s40_path(m, r, plan, present, mandatory, false, cert);
   if (needs == 0)
     return;
 
   const double re_c = (r.re_lo + r.re_hi) / 2, im_c = (r.im_lo + r.im_hi) / 2;
   const unsigned masks[2] = {needs, all};
-  for (size_t i = 0; i < (needs == all ? 1u : 2u); i++) {
-    double complex base[5];
-    size_t n = 1;
-    for (int s = 0; s < 3; s++) {
-      if (!(masks[i] >> s & 1u))
-        continue;
-      const double complex k =
-          csqrt(k_squared(re_c, im_c, m->delta[s], m->mu[s]));
-      const double x = creal(k);
-      if (!(0 < x && x < lambda))
-        continue;
-      size_t j = n++;
-      for (; j > 1 && creal(base[j - 1]) > x; j--)
-        base[j] = base[j - 1];
-      base[j] = __builtin_complex(x, -fmin(fabs(cimag(k)), x));
-    }
-    if (n == 1)
-      continue;
-    plan->vertex[n++] = lambda;
-    plan->n_vertex = n;
-    for (int quarter = 1; quarter <= 4; quarter++) {
-      for (size_t j = 1; j + 1 < n; j++)
-        plan->vertex[j] =
-            __builtin_complex(creal(base[j]), cimag(base[j]) * (quarter / 4.0));
-      xb_cert trial = {.margin = {NAN, NAN, NAN, NAN, NAN}};
-      certify_s40_path(m, r, plan, present, mandatory, &trial);
-      if (trial.failed == 0) {
-        *cert = trial;
-        return;
+  for (int pass = 0; pass < 2; pass++)
+    for (size_t i = 0; i < (needs == all ? 1u : 2u); i++) {
+      const bool steep = pass == 1;
+      /* The vertices in increasing Re k, and the depth each steep trial
+       * deepens towards; 0 marks a vertex that keeps its gentle depth. */
+      double complex base[5];
+      double deep[5];
+      bool deepens = false;
+      size_t n = 1;
+      for (int s = 0; s < 3; s++) {
+        if (!(masks[i] >> s & 1u))
+          continue;
+        const double complex k =
+            csqrt(k_squared(re_c, im_c, m->delta[s], m->mu[s]));
+        const double x = creal(k), y = fabs(cimag(k));
+        if (!(0 < x && x < lambda))
+          continue;
+        size_t j = n++;
+        for (; j > 1 && creal(base[j - 1]) > x; j--) {
+          base[j] = base[j - 1];
+          deep[j] = deep[j - 1];
+        }
+        base[j] = __builtin_complex(x, -fmin(y, x));
+        deep[j] = (needs >> s & 1u) && x < y && x < m->p.m_pi / 2
+                      ? fmin(y, m->p.m_pi / 2)
+                      : 0;
+        deepens = deepens || deep[j] > 0;
       }
-      if (trial.failed == 2)
-        break; /* Greater depth cannot improve (C2) in this family. */
+      if (n == 1 || (steep && !deepens))
+        continue;
+      plan->vertex[n++] = lambda;
+      plan->n_vertex = n;
+      for (int quarter = 1; quarter <= 4; quarter++) {
+        for (size_t j = 1; j + 1 < n; j++) {
+          const double x = creal(base[j]), y = -cimag(base[j]);
+          const double depth = !steep       ? y * (quarter / 4.0)
+                               : deep[j] > 0 ? x + (deep[j] - x) * (quarter / 4.0)
+                                             : y;
+          plan->vertex[j] = __builtin_complex(x, -depth);
+        }
+        xb_cert trial = {.margin = {NAN, NAN, NAN, NAN, NAN}};
+        certify_s40_path(m, r, plan, present, mandatory, steep, &trial);
+        if (trial.failed == 0) {
+          *cert = trial;
+          return;
+        }
+        if (trial.failed == 2)
+          break; /* Greater depth cannot improve (C2) in this family. */
+      }
     }
-  }
   /* No trial certified. Keep the real-path failure for subdivision. */
   plan->n_vertex = 2;
   plan->vertex[1] = lambda;

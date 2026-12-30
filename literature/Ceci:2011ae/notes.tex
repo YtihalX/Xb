@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and analytic continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+
+\section{Complex branch points follow from three-body unitarity}
+Where: \cite{Ceci:2011ae} arXiv:1104.3490v1, Sec.~II\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+This is a general analytic-structure argument, not a new numerical
+LSE continuation algorithm. Starting with the optical theorem,
+the authors isolate a $\rho[\pi\pi]N$ contribution and factor the
+three-body phase space into a two-pion spectral density times
+the spectator--pair phase space. The analytically continued
+discontinuity has the form
+\[
+ \delta T(z)=-\frac{\pi}{4z}
+ \int_{4m_\pi^2}^{(z-M_N)^2}dm^2\,
+ \rho(m^2)p(z,m,M_N)^{2L+1}g(z,m),\qquad z=\sqrt{s}.
+\]
+This is a transcription of source label \texttt{imt}, with
+all normalizations belonging to this paper. The analytic function
+$\delta T$ equals $\operatorname{Im}T$ on the real axis but
+must not be confused with the nonanalytic operation
+$\operatorname{Im}$ at complex $z$.
+
+A subsystem pole at complex mass $m_0$ meets the upper integration
+endpoint when $z=M_N+m_0$, giving conjugate complex branch points
+$z_{b1,2}=M_N+m_\rho\pm i\Gamma/2$ in the illustrative parametrization.
+The lower endpoint produces the real three-body threshold
+$z_{b3}=M_N+2m_\pi$.
+The physical sheet contains the real threshold. The complex branch
+points occur in the continued discontinuity, hence on sheet 2,
+and their cuts lead from there to sheets 3 and 4.
+The cut directions are conventional: this paper draws them
+parallel to the real axis, whereas the earlier contour study draws
+them vertically for pole searches.
+
+Short quotation: ``the model-independent result is that $z_b$ is
+given by the sum of the mass of the stable particle plus $m_0$,
+where $m_0$ is the pole position in the scattering amplitude of
+the subsystem.''
+Source pins: \texttt{src/polesandbranchpoints\_5.tex},
+lines 124--138, 158--183, 234--303.
+
+\section{Threshold powers, spectral continuation, and limitations}
+Where: \cite{Ceci:2011ae} v1, Secs.~II~A--B and Appendix~A\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+For spectator--isobar orbital angular momentum $L$ and isobar
+decay angular momentum $\ell$, Sec.~II~A finds
+\[
+ \delta T\sim(z-z_{b1,2})^{(2L+1)/2},\qquad
+ \delta T\sim(z-z_{b3})^{\ell+L+2}.
+\]
+The complex threshold exponent is independent of $\ell$;
+the real three-body threshold is smooth, even for
+$\ell=L=0$. These are discontinuity powers, not an assertion
+that the full amplitude is a single-valued polynomial there.
+In the zero-width limit the spectral density becomes a delta
+function and the ordinary stable two-body cut is recovered.
+
+Appendix~A connects this derivation to a dressed TOPT
+$\rho N$ propagator. It stresses that spectral integration
+limits must be analytically continued to complex total energy:
+``the integration limits have to be analytically continued
+\ldots\ to obtain the analytic continuation of the loop itself.''
+No specific spectator rotation, kernel branch-tracking algorithm,
+or isolated-pole SP extension is supplied here.
+The proof deliberately ignores left-hand, short-nucleon,
+and circular cuts because they are unnecessary to this argument;
+it is not a proof that exchange-kernel cuts can be omitted in
+a three-body-unitary LSE.
+No exchange/self-energy cancellation is claimed.
+
+Source pins: the same source, lines 135--138, 307--413,
+524--561.
+
+\section{Quantitative example: a missing branch point can mimic a pole}
+Where: \cite{Ceci:2011ae} v1, Sec.~III\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The example J\"ulich $P_{11}$ amplitude has a $\rho N$
+complex branch point near $1700\pm75i$ MeV but no pole in
+that region. A CMB-type fit lacking that complex branch point
+fits the physical-axis amplitude very accurately but produces
+a pole at $1698-130i$ MeV.
+The authors explicitly do not use this exercise to rule out the
+physical $N(1710)$; it establishes an ambiguity in elastic-only
+fits when the analytic structure is incomplete.
+There is no charm width or static/dynamical exchange comparison.
+
+\textbf{Inference for TOPT OME.}
+If $D^*$ is dressed dynamically, a spectator plus the complex
+$D^*$ pole produces complex quasi-two-body branch points in
+addition to the real $D\bar D\pi$ threshold. A sheet label
+containing only signs of stable two-body momenta cannot encode
+all these continuations. A finite-width spectral convolution
+cannot be continued by holding real spectral bounds fixed.
+This does not by itself prescribe how to continue the project's
+exchange logarithms.
+
+Source pins: the same source, lines 439--493.
+
+\bibliography{../../refs}
+\end{document}

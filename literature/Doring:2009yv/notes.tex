@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Three-body cuts and analytic continuation}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+
+\section{Unstable-channel continuation is a nested self-energy problem}
+Where: \cite{Doring:2009yv} arXiv:0903.4337v2, Secs.~I and II~A--B\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The model iterates meson-exchange interactions in a coupled-channel
+equation $T=V+VGT$, with stable $\pi N,\eta N$ and effective three-body
+channels $\sigma N,\rho N,\pi\Delta$. These last channels have dressed,
+energy-dependent propagators, not constant complex masses. For example,
+the source equation labeled \texttt{signpro} reads
+\[
+ g_{\sigma N}(z,k)=
+ \frac{1}{z-E_N(k)-E_\sigma^0(k)-\Pi_\sigma(z_\sigma(z,k),k)},\qquad
+ z_\sigma=z+m_\sigma^0-E_\sigma^0(k)-E_N(k).
+\]
+Here $z$ is total energy, not the project's threshold-subtracted $E$.
+The equations are transcribed in the paper's normalization; no conversion
+of amplitudes or potentials is being used.
+
+Sec.~II~A obtains the second sheet of the two-pion self-energy by
+adding its analytically continued discontinuity:
+\[
+ \Pi_\sigma^{(2)}(z)=\Pi_\sigma^{(1)}(z)
+ +\frac{2\pi i q_{\rm on}^{>} E_1^{\rm on}E_2^{\rm on}}{z}
+ v^2(q_{\rm on}^{>},k).
+\]
+The source label is \texttt{prescristable}.
+This is a residue statement for a simple momentum pole.
+Sec.~II~B stresses that the physical $\pi\pi N$ cut in the dressed
+spectator loop is instead ``entirely induced by the cut of
+$\Pi_\sigma$ itself.'' One must first continue the self-energy,
+then integrate the spectator momentum.
+The approximation replacing the fully boosted self-energy by the
+specified effective energy is stated to have only a very small
+observable effect; no numerical bound is supplied there.
+
+Source pins: \texttt{src/analytisch\_V6\_replace\_arXiv.tex},
+lines 105--140, 173--227, 290--341, 353--380.
+
+\section{The three-body sheet is fixed by contour history, not one pole sign}
+Where: \cite{Doring:2009yv} v2, Secs.~II~B--D and III~A\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The spectator contour has fixed endpoints $0,\infty$ and may move
+only through analytic regions without crossing poles, branch points,
+or cuts. Its image $z_\sigma(z,k)$ must also avoid the self-energy cut.
+The authors move that cut into the negative imaginary $z_\sigma$
+direction by taking $\Pi_\sigma^{(2)}$ for
+$\operatorname{Im}z_\sigma<0,\operatorname{Re}z_\sigma>2m_\pi$
+and $\Pi_\sigma^{(1)}$ elsewhere (source label \texttt{bsheet}).
+Piecewise-linear spectator paths are then specified explicitly in
+Sec.~II~D and its path table.
+
+The physical sheet and its continuation through the real
+$\pi\pi N$ cut are called sheets 1 and 2. Sheet 2 in the lower
+half-plane is defined as the one reachable by straight downward
+energy paths from the physical axis. The second-sheet pole
+$z_p$ of the unstable constituent generates a complex branch point
+\[
+ z_{b_2}=m_N+z_p
+\]
+and its Schwarz-reflected partner. These connect sheet 2 to
+additional sheets 3 and 4. Encircling the complex branch point
+while further deforming the spectator contour changes sheets.
+This is separate from continuation across the real three-body
+threshold $2m_\pi+m_N$.
+
+The paper warns that always passing the quasi-two-body momentum
+pole on the same side gives sheet 3 instead of sheet 2 for some
+energies. Its proposed paths have explicitly limited energy
+domains and must be changed if the moving pole approaches them.
+Thus a principal self-energy branch everywhere is not the proposed
+continuation.
+
+Source pins: the same source, lines 367--408, 432--507,
+511--564, 629--650. The complex branch point follows when the
+dressed denominator vanishes at the spectator endpoint $k=0$
+(lines 438--449).
+
+\section{Crucial limitation: exchange-kernel cuts were not continued exactly}
+Where: \cite{Doring:2009yv} v2, Sec.~II~E\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The full model does \emph{not} simply implement the preceding
+spectator contour in every kernel factor. It computes
+$\delta\widetilde G^{(j)}=G^{(j)}-G^{(1)}$ by the deformed contour
+and inserts this difference at one representative on-shell momentum,
+factoring $V$ and $T$ outside it (source label \texttt{analun}).
+The paper explicitly says:
+``In case of the effective $\pi\pi N$ channels, this factorization
+\ldots\ is an approximation.''
+For stable channels, in contrast, its on-shell insertion is exact
+because the delta function puts the vertices on shell.
+
+The reason is particularly relevant here:
+``the incompatibility of the integration paths that lead to
+unphysical sheets of the effective $\pi\pi N$ propagators, and
+the position of three-body cuts in the transition potentials $V$
+that require a different integration path.''
+The latter uses a straight rotated momentum ray.
+``A unified treatment is beyond the scope of this work, although
+possible in principle.''
+Moreover:
+``We make no attempt to access the sheets induced by the three-body
+cuts associated with the exchange potentials $V$.''
+
+Its TOPT exchange denominator is explicitly of the form
+$[E_x(z-E_x-E_1-E_2+i\epsilon)]^{-1}$.
+The rotated-contour artifacts restrict its accessible energies.
+The calculation is performed in the upper energy half-plane and
+reflected to report lower-half-plane poles. The quoted safe widths
+of about 300--400 MeV are model/domain-specific, not a theorem for charm.
+There is no demonstrated cancellation of exchange and self-energy cuts,
+nor a proof here that this factorized continuation is exactly
+three-body unitary.
+
+Source pins: the same source, lines 568--622.
+
+\section{Numerical impact and what carries over to full OME}
+Where: \cite{Doring:2009yv} v2, Secs.~II~A, II~E, and III~A--B\\
+Checked: 2026-12-03, from the LaTeX source of v2
+
+The example subsystem pole positions are
+$z_\rho=763-64i$ MeV and $z_\Delta=1211-37i$ MeV.
+The corresponding complex branch points are shifted by the
+spectator mass. These are model inputs/extractions, not modern
+precision pole values. Changing the representative factorization
+kinematics between two and three pion masses gives ``very similar''
+pole positions and residues, without a numerical systematic bound.
+An example full-model pole is the Roper at
+$z_0=1387-i\,147/2$ MeV in the resonance-parameter table.
+No static-versus-dynamical OPE width comparison is supplied.
+The paper's ``SP'' context elsewhere must not be confused with
+the project's Sokhotski--Plemelj construction.
+
+\textbf{Inference for the project's TOPT OME.}
+The self-energy and exchange branch sets must both be controlled
+along a continuation homotopy; tracking a two-body propagator pole
+alone cannot select the exchange-kernel branch. The exact stable
+channel residue insertion does not become an exact three-body
+on-shell-node prescription: this paper explicitly requires an
+approximation to make that replacement. Its assertion that neglected
+exchange sheets are far from the physical region belongs to this
+meson-baryon model and cannot be assumed for an open $D\bar D\pi$
+threshold.
+
+Source pins: the same source, lines 280--284, 603--622, 717--729.
+
+\bibliography{../../refs}
+\end{document}

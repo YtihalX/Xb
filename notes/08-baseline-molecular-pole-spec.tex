@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\title{Baseline tensor pole near 10548 MeV: hyperfine, composition and cutoff tests}
+\author{}
+\date{2026-12-09}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} Baseline fit only. The agreed specification is given with the numerical results. No shallow fit, \mbox{$2^{++}$} refit, or unphysical-sheet continuation is used.
+
+\section{Target and controlled comparisons}
+
+Track the unprojected $2^{++}$ pole at $M=10547.81604~\MeV$ at $g=0$, $\Lambda=4~\GeV$, and physical $B$ and $B^*$ masses. It is $11.22396~\MeV$ below $B\bar B$ and $101.68396~\MeV$ below $B^*\bar B^*$. This is the branch that reaches $10547.72224~\MeV$ at $g_{\rm lat}$, not the other hadronic endpoint at $10518.78204~\MeV$ or the near-degenerate $3P$-dominated pole at $g_{\rm lat}$. The previous OME-only calculation found a nearby level, but neither that observation nor this study presupposes an $X_{b2}$ assignment.
+
+Keep the full isoscalar $\pi+\eta$ kernel, with recoil and energy dependence, and the single LO contact in $B^*\bar B^*({}^5S_2)$. Use the same sharp regulator and $N=4$ in the two sectors. Do not project out the target. Keep the baseline convention for deeper spurious poles; record any activation of the existing spurious-pole rule separately rather than attributing its effect to the change of cutoff. The hyperfine scan and the composition measurement use the baseline $\Lambda=4~\GeV$ parameters without refitting. The cutoff scan uses physical heavy-meson masses and matches the $1^{++}$ parameters independently of the $2^{++}$ results. This is not a two-dimensional scan of hyperfine splitting and cutoff.
+
+\section{Hyperfine trajectory at \texorpdfstring{$g=0$}{g=0}}
+\label{sec:mol-hf}
+
+Define $\Delta m_{\rm phys}=m_{B^*}^{\rm phys}-m_B^{\rm phys}=45.23~\MeV$ and preserve the spin-weighted mass $\bar m_B=(m_B^{\rm phys}+3m_{B^*}^{\rm phys})/4$. A dimensionless multiplier $x_{\rm hf}$ gives
+\begin{equation}
+\begin{aligned}
+m_B(x_{\rm hf})&=\bar m_B-\tfrac34 x_{\rm hf}\Delta m_{\rm phys},\\
+m_{B^*}(x_{\rm hf})&=\bar m_B+\tfrac14 x_{\rm hf}\Delta m_{\rm phys}.
+\end{aligned}
+\label{eq:mol-hf-masses}
+\end{equation}
+Track from $x_{\rm hf}=1$ to $0$, changing the thresholds, reduced masses, and all heavy-meson masses in the TOPT offsets and recoil terms together. Hold $C$ and the exchange inputs fixed. In particular, $g=0$ removes the bare exchange, not the axial coupling $g_b$. At $x_{\rm hf}=0$ the thresholds coincide at $2\bar m_B$; this is the strict HQSS limit of the model at finite common meson mass, not a kinetic limit $m_b\to\infty$ or the TOPT-offset-only variant of Table VII in Ref.~\cite{Zhang:2026iyr}.
+
+Continue the same determinant zero with adaptive steps, using two-meson null-vector overlaps to check its identity. For each point save $E_{\rm pole}=M-2m_{B^*}(x_{\rm hf})$ and the three thresholds; plot $M-2m_B(x_{\rm hf})$ against $x_{\rm hf}$. The trajectory is bound-only. If the pole reaches $B\bar B$, bracket the crossing in $x_{\rm hf}$ from the bound side and stop the trajectory. A failed solve without such a bracket is unresolved, not a crossing. Do not switch poles by nearest mass or continue onto an unphysical sheet.
+
+A pole survives \emph{as a bound state on this trajectory} only if the connected zero reaches $x_{\rm hf}=0$ strictly below the common threshold. If the branch stops earlier, still solve independently for bound levels at exact degeneracy, from the common threshold down to the largest $B\bar B$ binding attained by the tracked branch. Report this window and any candidate, without assigning a connection across the gap. An exact threshold pole is not counted as strictly bound.
+
+At degeneracy use the established spin recoupling to resolve poles in the $(s_{\bar bb},J_\ell)$ blocks. The $S$ wave belongs to $J_\ell=1$, the $G$ wave to $J_\ell=3$. Only the shared $J_\ell=1$ block has the $S$-wave contact and the corresponding $1^{++}$ $S/D$ kernel. Comparing to $1^{++}$ here means using the same degenerate meson masses and reduced masses, $g=0$ and $C$, not comparing to the physical $1^{++}$ fit pole.
+
+\subsection{Result}
+
+The tracked pole stays below the lowest threshold at all nine points from $x_{\rm hf}=1$ to 0. Its mass changes from $10547.81604$ to $10564.26037~\MeV$, while the lowest threshold changes from $10559.040$ to $10626.885~\MeV$. Thus the binding to the lowest threshold increases from $11.22396$ to $62.62463~\MeV$. The smallest consecutive radial overlap is $0.99968628$. At degeneracy, spin recoupling puts the zero in $(s_H,j_\ell)=(1,3)$, with off-block wave norm $6.0\times10^{-15}$. The separate solve of that $D/G$ block agrees within $3.2\times10^{-13}~\MeV$; independent full determinants on doubled nodes at $x_{\rm hf}=1,\tfrac12,0$ agree within $4.7\times10^{-10}~\MeV$.
+
+The block has neither an $S$ wave nor the $S$-wave contact. Its pole at degeneracy is bound by pion and eta exchange alone and cannot be the strict-HQSS partner of the $1^{++}$ $X_b$: $1\otimes3$ contains $J=2,3,4$, not $J=1$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{../code/xb2c/results/baseline-2pp-hyperfine.pdf}
+\caption{Bound hyperfine trajectory at $g=0$ and fixed spin-average mass. Energies are shown relative to the moving $B\bar B$ threshold.}
+\label{fig:mol-hf}
+\end{figure}
+
+\section{\texorpdfstring{$S/D/G$}{S/D/G} content at \texorpdfstring{$g=0$}{g=0}}
+\label{sec:mol-content}
+
+Obtain the radial bound-state null vector of the full two-meson equation, not just the contact-dressed amplitude: a pole with vanishing contact overlap would be invisible in a contact-only root equation. For each channel, use the partial-wave measure of Ref.~\cite[Eqs.~(104)--(106), App.~F]{Zhang:2026iyr}:
+\begin{align}
+\mathcal P_\alpha&=\int_0^\Lambda\frac{q^2\,dq}{2\pi^2}\,|\Psi_\alpha(q)|^2,
+&
+\mathcal P_L&=\sum_{\alpha:\,L_\alpha=L}\mathcal P_\alpha,\\
+1&=\mathcal P_S+\mathcal P_D+\mathcal P_G+\mathcal P_{\rm der},
+&
+\mathcal P_{\rm der}&=-\langle\Psi|\partial_E\VOME|\Psi\rangle_{\rm pole}.
+\label{eq:mol-norm}
+\end{align}
+This is the bound-state residue normalization, with $\mathcal P_{\bar bb}=0$ and no derivative of the constant $C$. The exchange derivative is a separate norm contribution. Its positive three-body probability interpretation remains conditional on the full spectral identity discussed in the project notebook. Do not absorb it into a partial wave or infer real probabilities off the physical sheet.
+
+Report the six channel values (named by meson pair and spectroscopic wave), their $S/D/G$ sums and $\mathcal P_{\rm der}$ for the physical splitting. Also report $f_L=\mathcal P_L/(\mathcal P_S+\mathcal P_D+\mathcal P_G)$, which sums to one \emph{within the two-meson sector}. Make the same table at degeneracy if the tracked pole arrives as a bound state. Do not identify the $S$-wave fraction with the paper's $X_S$.
+
+\subsection{Result}
+
+Write $A(E)=H_0+\VOME(E)+V_{\rm CT}-E$ in the quadrature-weighted basis and let $v$ be its Euclidean-unit null vector, including the $\sqrt{w_i q_i^2/(2\pi^2)}$ factors. Then $\mathcal N_{\rm res}=-v^T A'(E_{\rm pole})v$, $\mathcal P_\alpha=\sum_i v_{i\alpha}^2/\mathcal N_{\rm res}$, and $\mathcal P_{\rm der}=1-1/\mathcal N_{\rm res}$. The normalization factors are $1.328473114$ at physical splitting and $1.347345784$ at degeneracy. The real-axis solves with $\eta=\pm0.08,\pm0.04~\MeV$ shift only $H_0$. The extrapolated slopes agree with the three integrated weights to $4.3\times10^{-11}$ in absolute fraction at both endpoints (largest change on halving $\eta$: $2.4\times10^{-9}$). The small numerical $S$ weight at degeneracy is zero by the block selection rule, not a small physical admixture.
+
+\begin{table}[htbp]
+\centering
+\caption{Contributions to the full bound-state residue norm, in percent, at $g=0$. The OME derivative is not included in the $S/D/G$ rows.}
+\label{tab:mol-weights}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Channel or contribution & Physical splitting & Degenerate masses\\
+\midrule
+$B\bar B({}^1D_2)$           & 23.682 & 19.198\\
+$B\bar B^*({}^3D_2)$         & 27.407 & 25.597\\
+$B^*\bar B^*({}^5S_2)$       &  0.122 &  0\\
+$B^*\bar B^*({}^1D_2)$       &  3.957 &  6.399\\
+$B^*\bar B^*({}^5D_2)$       &  2.706 &  3.657\\
+$B^*\bar B^*({}^5G_2)$       & 17.399 & 19.369\\
+\midrule
+$\mathcal P_S$               &  0.122 &  0\\
+$\mathcal P_D$               & 57.753 & 54.851\\
+$\mathcal P_G$               & 17.399 & 19.369\\
+$\mathcal P_{\rm der}$       & 24.726 & 25.780\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within the two-meson sector alone, $(f_S,f_D,f_G)=(0.163,76.723,23.114)\%$ at physical splitting and $(0,73.903,26.097)\%$ at degeneracy. Already at the physical masses this level has very little $S$-wave content.
+
+\section{Matched cutoff variation}
+\label{sec:mol-cutoff}
+
+At $\Lambda=3,4,5~\GeV$ and physical $g=g_{\rm lat}=57.15~\MeV$, refit only $C$ and $V_0$ in $1^{++}$. Use the full-precision baseline Cornell mass $m_b=4.534047672900046~\GeV$ at all cutoffs, with $\sigma$, $\gamma$, $N$ and the physical meson inputs (including the fit's $B\bar B^*$ reduced mass) unchanged. This is a fixed-$m_b$ test, not a substitution of the published Table VI rows, which vary $m_b$ too.
+
+Minimise the unweighted mass RMS of Ref.~\cite[Sec.~IV~B, Table~VI]{Zhang:2026iyr}:
+\begin{equation}
+\Delta M=\sqrt{\tfrac13\sum_{i=1}^3 (M_i-M_i^{\rm exp})^2},
+\qquad
+(M_1^{\rm exp},M_2^{\rm exp},M_3^{\rm exp})=(9.893,\,10.255,\,10.513)~\GeV .
+\label{eq:mol-matching}
+\end{equation}
+These are $\chi_{b1}(1P)$, $\chi_{b1}(2P)$ and the level treated as $X_b$. The predicted compact $3P$ pole is not a fit target. Start with the full-precision central fit, reproduce the archived anchor at $\Lambda=4~\GeV$ before refitting, and refit at $4~\GeV$ on the same converged rule as at $3$ and $5~\GeV$. Report the shift from this recalibration separately. Carry the state assignments into the fits on each side of $4~\GeV$; a minimum on a different state assignment is not a match.
+
+Report $C(\Lambda)$, $V_0(\Lambda)$, the three signed residuals, $\Delta M$, and the prediction for the compact $3P$ level. A cutoff is matched only if each absolute mass residual is at most $1~\MeV$, the existing baseline mass comparison tolerance. Transfer worse fits only as labelled diagnostics; exclude them from the matched spread. If fewer than two cutoffs match, there is no matched spread to quote. If any of the three fails, do not claim matched stability over the full $3$--$5~\GeV$ interval.
+
+\subsection{Fixed-\texorpdfstring{$m_b$}{mb} matching results}
+
+Before refitting, the archived $4~\GeV$ inputs give the $1^{++}$ masses
+\[
+(M_{1P},M_{2P},M_{X_b},M_{3P})=(9893.26388,10255.27623,10513.27624,10543.61542)~\MeV ,
+\]
+within $0.385~\MeV$ of the four published anchors. Solve the $X_b$ pole equation for $C$ as a function of $M_{X_b}$ and $V_0$, then minimize Eq.~\eqref{eq:mol-matching} in those two coordinates while keeping the $1P,2P$ and $X_b$ assignments. This is equivalent to fitting $C,V_0$ on that branch and avoids stepping through a divergence of the running contact in the optimizer.
+
+In particular, with $S_g=\operatorname{diag}(g,\ldots,g,1)$ define
+\[
+A_0=S_g\hat J S_g+\operatorname{diag}(E-\varepsilon_1,\ldots,E-\varepsilon_N,0).
+\]
+Adding $1/C$ to the last diagonal entry gives the reduced pole equation. Multiplication by $C$ gives $\det A_{0,N}+C\det A_0=0$, where $A_{0,N}$ is the leading $N$-dimensional block. The interpolation uses both coefficients multiplied by the OME determinant to cancel poles of $\hat J$; evaluating their negative ratio at the trial $X_b$ mass gives the matching contact. Final masses are checked with the full determinant, not this interpolation.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Fixed-$m_b$ $1^{++}$ fits. $\delta_i=M_i-M_i^{\rm exp}$, $\Delta M$, $M_{3P}$ and $V_0$ are in MeV; $C$ is in $\GeV^{-2}$ and $\Lambda$ in GeV.}
+\label{tab:mol-fits}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\Lambda$ & $C$ & $V_0$ & $\delta_{1P}$ & $\delta_{2P}$ & $\delta_{X_b}$ & $\Delta M$ & $M_{3P}$\\
+\midrule
+3 & $+10.51056$ & 371.54710 & $-0.3902$ & $+0.3952$ & $+0.0059$ & 0.3206 & 10543.940\\
+4 & $-16.38437$ & 371.20037 & $-0.0116$ & $+0.0117$ & $+0.0003$ & 0.0095 & 10543.385\\
+5 & $-0.69351$  & 371.04973 & $+0.1487$ & $-0.1505$ & $-0.0041$ & 0.1222 & 10543.206\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three cutoffs pass the $1~\MeV$ gate; the largest absolute residual is $0.3952~\MeV$. At fixed fitted inputs, full momentum determinants on 32 instead of 16 nodes per 250 MeV panel give a maximum mass shift of $2.8\times10^{-9}~\MeV$ for the four $1^{++}$ poles. The $1^{++}$ roots in the published spurious-pole windows remain below the $1P$ levels (probe masses $8955.77$, $9226.56$, $9396.74~\MeV$); no projector is used in the matching.
+
+\subsection{\texorpdfstring{$2^{++}$}{2++} transfer}
+
+Transfer each fitted $C,V_0$ to $2^{++}$ at the same cutoff with the same Cornell inputs, without a $2^{++}$ refit. Compute the target at $g=0$ and the nearby pair at $g_{\rm lat}$, recording the pair's masses and compact weights. At $g=0$ the hadronic pole depends on $\Lambda$ and the matched $C$, but not directly on $V_0$ or the Cornell $m_b$: the bare levels decouple and are not poles of the two-meson amplitude. $V_0$ and $m_b$ still matter in the $1^{++}$ matching and at $g_{\rm lat}$.
+
+Use intermediate cutoffs if a threshold crossing, a near-degeneracy or a change of fit branch obscures the match. Do not interpolate between rounded contact values or label the pair by mass order alone. In this bound-state study a threshold crossing is recorded as a loss of the bound branch, not tracked onto another sheet. Quote the matched spread of the target's offset from $B\bar B$ and compare it with the numerical error and the $11.22~\MeV$ reference binding. Separately report any change of identity or compact weight in the pair. A threshold crossing, sheet change or merger with the compact level reopens the LO counterterm question by the existing decision; three fitted cutoffs alone do not establish a regulator-independent limit.
+
+For the transfer solve the real, symmetric momentum-basis equation with explicit bare amplitudes $c_n$ coupled to the weighted two-meson wave $v$ by $g f_n$. The lower diagonal block is $\operatorname{diag}(\varepsilon_n-E)$. Its elimination gives $g^2 f_n f_n^T/(E-\varepsilon_n)$ with the required sign. Normalize $(v,c)$ with the energy derivative of the full matrix, so that $\mathcal P_{\bar bb}=c^Tc/[c^Tc-v^T\partial_E A(E)v]$, where $A(E)$ is the upper, two-meson block of the matrix. There are no bare components in the $g=0$ solve. The procedure follows ordered zero eigenvalues in each real symmetric pencil and checks their wave-function overlap on the common momentum domain at successive cutoffs. Where the contact runs through a large magnitude, use the auxiliary contact row with diagonal $-1/C$ to retain the finite roots across the divergence. Intermediate cutoffs use new $1^{++}$ matches, not interpolated contacts. Neither pole identity nor its composition is assigned by its proximity to $10548~\MeV$.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Transferred $2^{++}$ branches. A and B are the lower and upper members at $\Lambda=4~\GeV$, continued as zeros, not labels for their compact content. The physical-$g$ cells show mass in MeV and $\mathcal P_{\bar bb}$ in parentheses. A dash means the tracked branch has left the bound spectrum.}
+\label{tab:mol-transfer}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$g=0$ target (MeV)} & \multicolumn{2}{c}{$g=g_{\rm lat}$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$\Lambda$ (GeV) & $M$ & $M-2m_B$ & A & B\\
+\midrule
+3 & --- & --- & 10548.448 (91.03\%) & ---\\
+4 & 10547.815 & $-11.225$ & 10547.679 (21.14\%) & 10548.298 (68.55\%)\\
+5 & 10519.229 & $-39.811$ & 10521.288 (3.31\%) & 10548.040 (89.24\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The recalibration at $4~\GeV$ alone shifts the $g=0$ target by $-0.00085~\MeV$ and branches A and B by $-0.0435$ and $-0.1993~\MeV$, respectively. The $g=0$ target and branch B each cross $B\bar B$ as the cutoff decreases through the interval $[3.886719,3.902344]~\GeV$; the two crossings need not coincide. At physical $g$, A becomes compact-dominated as the cutoff decreases and is the only member of the original pair still bound at $3~\GeV$. At $g=0$ the spread of the surviving branch's $B\bar B$ offsets at the primary matched cutoffs (4 and 5 GeV) is $28.586~\MeV$, against its $11.224~\MeV$ reference binding; the third matched cutoff does not supply a bound endpoint.
+
+The continuous zero and the $D/G$ character also separate when $\Lambda$ increases. To check this, project the physical-splitting wave functions onto the same spin-recoupled basis as at exact HQSS, without assigning a conserved $j_\ell$ at physical splitting. The reference pole at $4~\GeV$ has $98.55\%$ of its two-meson norm in the $(1,3)$ components. At $5~\GeV$, the tracked zero at $10519.229~\MeV$ has only $0.036\%$ in those components and $46.37\%$ in $S$ wave. A separate lower bound root at $10408.492~\MeV$ carries $99.79\%$ of its two-meson norm in $(1,3)$ and binds by $150.548~\MeV$ relative to $B\bar B$. This identifies where the high-$j_\ell$ character lies at $5~\GeV$, not the continuation of the original \emph{zero} onto that lower root by mass order.
+
+There were 40 accepted cutoff steps beyond the central point; the smallest overlap was $0.981137$. Both threshold sign brackets persist on doubled nodes. Full momentum determinants on doubled nodes reproduce all seven bound entries in Table~\ref{tab:mol-transfer} within $3.6\times10^{-8}~\MeV$, and the separate lower root at $5~\GeV$ within $5\times10^{-11}~\MeV$. The known spurious $2^{++}$ roots remain below their $1P$ levels (probe masses $8963.56$, $9238.30$, $9409.71~\MeV$ at 3, 4, 5 GeV); no change of projection prescription was made. The probes are not a new pole census.
+
+Thus the shared $S$-wave contact refitted in $1^{++}$ does not stabilize this $2^{++}$ prediction over $3$--$5~\GeV$. This reopens the counterterm question in the high-$j_\ell$ sector. It does not settle the pole's physical status, a new renormalization prescription, or the continuation through the $B\bar B$ cut.
+
+\section{Acceptance checks and outputs}
+\label{sec:mol-checks}
+
+\begin{enumerate}
+\item \textbf{Hyperfine endpoint.} Reproduce the unprojected $x_{\rm hf}=1$ anchor; where the tracked root reaches degeneracy, compare its position and block with a separate solve of that recoupled block. For $J_\ell=1$ also check the common $S/D$ result against the degenerate $1^{++}$ block. If the trajectory stops before degeneracy, give the results of the separate endpoint search without claiming a match.
+\item \textbf{Channel weights.} For an isolated bound pole, shift the free Hamiltonian by $\eta\,\Pi_L$ (the projector on all two-meson channels with orbital momentum $L$). Keep the OME, contact and energy origin fixed. Differentiating the homogeneous equation and multiplying by the left bound-state vector gives
+\begin{equation}
+\mathcal P_L+
+\langle\Psi|\partial_E\VOME-1|\Psi\rangle\,\frac{\partial E_{\rm pole}}{\partial\eta}=0,
+\qquad \frac{\partial E_{\rm pole}}{\partial\eta}=\mathcal P_L
+\end{equation}
+by Eq.~\eqref{eq:mol-norm}. Compare the direct $S,D,G$ integrals with symmetric pole shifts, halving the step to check the extrapolation. Check at the physical splitting and at the same pole's bound HQSS endpoint, if it has one.
+\item \textbf{Cutoff versus quadrature.} Reproduce the published $1^{++}$ anchors at $4~\GeV$ before refitting and compare every refit with the same three mass targets. At each reported cutoff, evaluate the fit and re-solve the tracked $2^{++}$ bound poles with the full momentum determinant on doubled nodes, holding the fitted parameters fixed. Quote those differences separately from the cutoff spread. Do not use the Table VI outputs at 3 or 5 GeV as exact expectations of a fixed-$m_b$ fit.
+\end{enumerate}
+
+\noindent\textbf{Reproduction.} With the baseline archive and \texttt{libxb.so} available:
+\begin{verbatim}
+uv run --script checks/baseline_2pp_hyperfine.py
+uv run --script checks/baseline_2pp_wave_weights.py
+uv run --script checks/baseline_1pp_cutoff_fit.py
+uv run --script checks/baseline_2pp_cutoff.py
+\end{verbatim}
+The last script uses the $1^{++}$ fit table saved by the preceding one. Results are in \path{code/xb2c/results/}. Intermediate points in \path{baseline-2pp-fixed-mb-cutoff.json} were recovered from the accepted continuation log; its reported bound endpoints were checked anew with the full determinants. The deep and spin-content probes are stored separately. The archived baseline spectra were not changed.
+
+
+\bibliography{../refs}
+\end{document}

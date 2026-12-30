@@ -1,0 +1,162 @@
+{
+  "status": "bound_at_HQSS",
+  "g_MeV": 0.0,
+  "cutoff_GeV": 4.0,
+  "C_GeV^-2": -16.26782020427067,
+  "physical_splitting_MeV": 45.2300000000001,
+  "panel_nodes": 16,
+  "panel_length_GeV": 0.25,
+  "physical_anchor_MeV": 10547.816036770233,
+  "crossing_x_hf": null,
+  "points": [
+    {
+      "x_hf": 1.0,
+      "M_MeV": 10547.816036770215,
+      "E_from_VV_MeV": -101.68396322978543,
+      "E_from_BB_MeV": -11.223963229785221,
+      "thresholds_MeV": [
+        10559.039999999999,
+        10604.27,
+        10649.5
+      ],
+      "radial_overlap_with_previous": null,
+      "scaled_eigenvalue_gap": 0.1034321083171294
+    },
+    {
+      "x_hf": 0.875,
+      "M_MeV": 10550.139933464789,
+      "E_from_VV_MeV": -96.53319153521106,
+      "E_from_BB_MeV": -17.380691535211767,
+      "thresholds_MeV": [
+        10567.520625000001,
+        10607.096875,
+        10646.673125
+      ],
+      "radial_overlap_with_previous": 0.9996862828121085,
+      "scaled_eigenvalue_gap": 0.1125298577638372
+    },
+    {
+      "x_hf": 0.75,
+      "M_MeV": 10552.388592205774,
+      "E_from_VV_MeV": -91.45765779422506,
+      "E_from_BB_MeV": -23.612657794224905,
+      "thresholds_MeV": [
+        10576.00125,
+        10609.92375,
+        10643.846249999999
+      ],
+      "radial_overlap_with_previous": 0.9997779559960072,
+      "scaled_eigenvalue_gap": 0.1221077588784021
+    },
+    {
+      "x_hf": 0.625,
+      "M_MeV": 10554.5601775979,
+      "E_from_VV_MeV": -86.4591974020989,
+      "E_from_BB_MeV": -29.921697402099657,
+      "thresholds_MeV": [
+        10584.481875,
+        10612.750625,
+        10641.019375
+      ],
+      "radial_overlap_with_previous": 0.9998300504231069,
+      "scaled_eigenvalue_gap": 0.13213108802045362
+    },
+    {
+      "x_hf": 0.5,
+      "M_MeV": 10556.654019150641,
+      "E_from_VV_MeV": -81.53848084935828,
+      "E_from_BB_MeV": -36.30848084935817,
+      "thresholds_MeV": [
+        10592.962499999998,
+        10615.5775,
+        10638.1925
+      ],
+      "radial_overlap_with_previous": 0.9998613772290795,
+      "scaled_eigenvalue_gap": 0.14259043695319093
+    },
+    {
+      "x_hf": 0.375,
+      "M_MeV": 10558.670227641185,
+      "E_from_VV_MeV": -76.69539735881511,
+      "E_from_BB_MeV": -42.77289735881415,
+      "thresholds_MeV": [
+        10601.443125,
+        10618.404375,
+        10635.365625
+      ],
+      "radial_overlap_with_previous": 0.9998808227796069,
+      "scaled_eigenvalue_gap": 0.15349394669734157
+    },
+    {
+      "x_hf": 0.25,
+      "M_MeV": 10560.609404045295,
+      "E_from_VV_MeV": -71.92934595470399,
+      "E_from_BB_MeV": -49.31434595470394,
+      "thresholds_MeV": [
+        10609.92375,
+        10621.23125,
+        10632.53875
+      ],
+      "radial_overlap_with_previous": 0.9998931155026032,
+      "scaled_eigenvalue_gap": 0.1648633913286943
+    },
+    {
+      "x_hf": 0.125,
+      "M_MeV": 10562.47243819983,
+      "E_from_VV_MeV": -67.2394368001708,
+      "E_from_BB_MeV": -55.93193680016988,
+      "thresholds_MeV": [
+        10618.404374999998,
+        10624.058125,
+        10629.711874999999
+      ],
+      "radial_overlap_with_previous": 0.999900930133728,
+      "scaled_eigenvalue_gap": 0.1767323594356676
+    },
+    {
+      "x_hf": 0.0,
+      "M_MeV": 10564.26037300344,
+      "E_from_VV_MeV": -62.624626996558476,
+      "E_from_BB_MeV": -62.624626996558476,
+      "thresholds_MeV": [
+        10626.885,
+        10626.885,
+        10626.885
+      ],
+      "radial_overlap_with_previous": 0.9999058357557008,
+      "scaled_eigenvalue_gap": 0.18914578360917128
+    }
+  ],
+  "hqss": {
+    "connected": true,
+    "s_H": 1,
+    "j_l": 3,
+    "E_MeV": -62.624626996558156,
+    "dE_MeV": 3.191891195797325e-13,
+    "relative_off_block_matrix": 1.891550045603416e-16,
+    "off_block_wave_norm": 6.023485930492848e-15
+  },
+  "doubled_determinant_checks": [
+    {
+      "sector": 2,
+      "x_hf": 1.0,
+      "panel_nodes": 32,
+      "E_from_VV_MeV": -101.68396323025331,
+      "dE_MeV": -4.678896159404644e-10
+    },
+    {
+      "sector": 2,
+      "x_hf": 0.5,
+      "panel_nodes": 32,
+      "E_from_VV_MeV": -81.53848084976477,
+      "dE_MeV": -4.0649428267869325e-10
+    },
+    {
+      "sector": 2,
+      "x_hf": 0.0,
+      "panel_nodes": 32,
+      "E_from_VV_MeV": -62.624626996928015,
+      "dE_MeV": -3.6953773374648335e-10
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Template for view.html, the browser view of the canvas. `./build-view.sh` compiles xb2-canvas.typ to SVG and inlines it
+     at the SVG marker below, so the browser draws the board as vector at every zoom (an SVG behind <img> is drawn as one
+     bitmap of capped size). Drag to pan, scroll or pinch to zoom about the pointer, double-click to fit the whole board. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Going to 2⁺⁺: looking for the spin-2 partner of X_b</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  #view { position: fixed; inset: 0; cursor: grab; touch-action: none; user-select: none; }
+  #view.dragging { cursor: grabbing; }
+  #view > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="view"><!--SVG--></div>
+<script>
+const view = document.getElementById("view");
+const board = view.querySelector("svg");
+// Board extent in SVG units, from the viewBox Typst wrote.
+const [bx, by, bw, bh] = board.getAttribute("viewBox").split(/[\s,]+/).map(Number);
+board.removeAttribute("width");
+board.removeAttribute("height");
+board.setAttribute("preserveAspectRatio", "xMinYMin meet");
+// Pan and zoom by rewriting the viewBox: the screen point p (CSS px) shows the board point (vx, vy) + p / s.
+let s = 1, vx = bx, vy = by, frame = 0;
+const draw = () => {
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    board.setAttribute("viewBox", `${vx} ${vy} ${innerWidth / s} ${innerHeight / s}`);
+  });
+};
+const fitScale = () => Math.min(innerWidth / bw, innerHeight / bh);
+const fit = () => {
+  s = fitScale();
+  vx = bx - (innerWidth / s - bw) / 2;
+  vy = by - (innerHeight / s - bh) / 2;
+  draw();
+};
+// Zoom by factor k about the screen point (px, py), between half the fit and 8 CSS px per point.
+const zoomAt = (px, py, k) => {
+  const t = Math.min(Math.max(s * k, fitScale() / 2), 8);
+  vx += px / s - px / t;
+  vy += py / s - py / t;
+  s = t;
+  draw();
+};
+
+view.addEventListener("wheel", e => {
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  // A touchpad pinch arrives as a wheel event with ctrlKey and small deltas.
+  zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0015)));
+}, { passive: false });
+
+let drag = null;
+view.addEventListener("pointerdown", e => {
+  if (e.button !== 0) return;
+  view.setPointerCapture(e.pointerId);
+  drag = { px: e.clientX, py: e.clientY, vx, vy };
+  view.classList.add("dragging");
+});
+view.addEventListener("pointermove", e => {
+  if (!drag) return;
+  vx = drag.vx - (e.clientX - drag.px) / s;
+  vy = drag.vy - (e.clientY - drag.py) / s;
+  draw();
+});
+const release = () => { drag = null; view.classList.remove("dragging"); };
+view.addEventListener("pointerup", release);
+view.addEventListener("pointercancel", release);
+view.addEventListener("dblclick", fit);
+
+// On resize, e.g. entering full screen, keep what is at the window's centre there.
+let w0 = innerWidth, h0 = innerHeight;
+addEventListener("resize", () => {
+  vx -= (innerWidth - w0) / 2 / s;
+  vy -= (innerHeight - h0) / 2 / s;
+  w0 = innerWidth;
+  h0 = innerHeight;
+  draw();
+});
+
+fit();
+</script>
+</body>
+</html>

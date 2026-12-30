@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\input{../../preamble}
+\title{Galilean-invariant XEFT and complex poles}
+\author{}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\section{Galilean-invariant XEFT keeps recoil without iterating pion exchange}
+Where: \cite{Braaten:2015tga} arXiv:1503.04791v1, Secs.~I--II, Eq.~(2), Eq.~(21), Appendix~A.1, Eq.~(A2)\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The arXiv title is \emph{Galilean-Invariant XEFT}; the published metadata
+uses \emph{Galilean-invariant effective field theory for the X(3872)}.
+The neutral mass gap is
+$\delta=M_*-M-m=7.14\pm0.07$ MeV, not an isospin-averaged gap.
+The low momenta include $\sqrt{M\delta_X}$ and $\sqrt{m\delta}$;
+both count as $Q$. The low energies include $\delta_X$, $\delta$, and
+$m\delta/M$. Nonperturbative contact interactions generate the shallow
+state; pion interactions are perturbative. The paper gives the alternative
+strength estimate
+\[
+ \frac{g^2\mu^2\sqrt{2\mu_\pi\delta}}{12\pi m f_\pi^2}\simeq0.15
+\]
+in Eq.~(21), with $\mu$ the heavy-pair reduced kinetic mass and $\mu_\pi$
+the $D\pi$ reduced mass.
+
+Exact kinetic-mass conservation assigns $D^*$ the mass $M+m$ in its
+kinetic term, placing its physical mass excess in a rest energy.
+The derivative pion vertex is replaced by the Galilean-invariant relative
+derivative. Unlike original XEFT, NLO renormalization then works for
+arbitrary $m/M$, with no compulsory recoil expansion. The three-body
+propagator after loop-energy integration is explicitly
+\[
+ \frac{i}{E-(\boldsymbol p+\boldsymbol q)^2/(2m)
+               -(p^2+q^2)/(2M)+i0}.
+\]
+Here $E=0$ is the neutral $D^0\bar D^0\pi^0$ threshold.
+This is not a static complex-mass Yukawa propagator.
+The original expansion in $m/M$ is discussed as effectively an expansion
+in its square root, approximately $0.27$.
+
+\section{Complex on-shell renormalization fixes poles and avoids double counting the constituent width}
+Where: \cite{Braaten:2015tga} v1, Secs.~III.B--III.C, Eqs.~(23)--(31), (39), (42)--(45), (50)--(52)\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The exact $D^*$ propagator can be obtained by summing its single allowed
+$D\pi$ self-energy topology. In $d=3$, for real positive $E$,
+\[
+ \Sigma_*(E)=-i\frac{g^2}{4mf_\pi^2}\frac{\mu_\pi}{6\pi}
+                  (2\mu_\pi E)^{3/2}.
+\]
+For actual loop calculations the authors expand the dressed propagator
+in $g^2$ about the complex pole
+$E_*=\delta-i\Gamma_{*0}/2$. The COS conditions are
+$\delta E_*=-\Sigma_*(E_*)$, $\delta Z=-\Sigma_*'(E_*)$, Eq.~(28).
+Together with the self-energy insertion they fix the pole and residue,
+rather than adding a second copy of the constituent decay width.
+Radiative $D^*\to D\gamma$ and unresolved $X$ decay modes are encoded
+through complex rest energies and contact counterterms.
+
+The contact LSE is summed analytically, with LO amplitude
+\[
+ {\cal A}(E)=\frac1{-\gamma_X+\sqrt{-2\mu(E-E_*)}},\qquad
+ E_X=E_*-\frac{\gamma_X^2}{2\mu}
+     =\delta-\delta_X-i\Gamma_X/2.
+\]
+For $\gamma_X=\gamma_{\rm re}+i\gamma_{\rm im}$, Eq.~(43) gives
+$\delta_X=(\gamma_{\rm re}^2-\gamma_{\rm im}^2)/(2\mu)$ and
+$\Gamma_X=\Gamma_{*0}+2\gamma_{\rm re}\gamma_{\rm im}/\mu$.
+At NLO the functions are subtracted at the prescribed complex $E_X$,
+e.g.\ $F_{\rm sub}(E)=F(E)-F(E_X)-F'(E_X)(E-E_X)$.
+The paper states that the denominator of Eq.~(50) vanishes at $E_X$
+with the chosen LO residue. Thus the pole location, including the total
+width, is an input of the COS scheme, not a numerical prediction of a
+three-body-induced binding shift or width.
+
+The cancellations proved in Sec.~IV.B are ultraviolet ones:
+logarithmic divergences cancel against counterterms, and apparently
+uncancelable linear divergences cancel using the $d=2$ LO amplitude.
+They do not cancel the physical $D\bar D\pi$ discontinuity.
+This is an order-by-order EFT treatment, not an exact solution of full
+three-body unitarity at finite NLO.
+
+\section{The three-body branch is explicit, but this is not a contour-search prescription}
+Where: \cite{Braaten:2015tga} v1, Appendix~A.1--A.2, Eqs.~(A2)--(A6); Secs.~III.C, IV.C--IV.D\\
+Checked: 2026-12-03, from the LaTeX source of v1
+
+The loop integrals with a heavy-pair propagator contain
+$[2\mu(E_*-E)]^{d/2-n}$; the paper says their energy cut is determined
+by the negative imaginary part of $E_*$. The pion integrals instead contain
+\[
+ I_n(E)=r^{d/2-n}
+ \frac{\Lambda^{3-d}\Gamma(n-d/2)}{(4\pi)^{d/2}}
+ [e^{-i\pi}2\mu E]^{d/2-n},
+\]
+whose branch is ``specified by the $i\epsilon$ prescription''.
+The latter is the real neutral three-body threshold branch; the former
+is the effective complex $D^*\bar D$ threshold structure.
+
+\emph{Inference:} continuing the outgoing amplitude below the positive
+real $E$ axis requires retaining the phase $\arg E-\pi$ in the latter
+power. Blindly replacing it by the principal value of $(-E)^{d/2-n}$
+would switch rims. The paper's description of the LO $X$ pole as being
+on the ``physical sheet'' refers to its complex-threshold amplitude;
+it is not a demonstration that a decaying $X$ is a pole on the physical
+sheet of the complete stable-particle $D\bar D\pi$ amplitude.
+No spectator-contour numerical search, explicit three-body sheet index,
+or arbitrary-energy continuation algorithm is supplied.
+
+Sec.~IV.C states that ordinary effective-range expansions break down
+beyond LO because exchanged pions can be on shell, although the scattering
+length remains defined. Sec.~IV.D identifies a possible inadequacy in an
+earlier width resummation and an unresolved disagreement in subleading
+pion terms; it does not offer a new numerical $X$ partial-width curve.
+The neutral theory can be extended to charged particles, but they are not
+part of this calculation.
+
+\emph{Inference for our calculation:} this supplies a cheap analytic
+contact-plus-complex-constituent benchmark and a perturbative, recoil-aware
+way to check pion corrections near a shallow neutral pole. It is not a
+substitute for a full open-three-body-cut continuation at larger energies.
+
+\paragraph{Source cautions.}
+The summary twice associates the approximately $38\%$ branching fraction
+with $D^{*0}\to D^0\pi^0$; Secs.~II.B and III.A consistently associate
+it with $D^0\gamma$, and give approximately $62\%$ for $D^0\pi^0$.
+Also, the sign printed in Eq.~(29a) does not algebraically follow from
+Eqs.~(26) and (28b) on the same continued branch. These are source
+inconsistencies, not resolved here; the COS conditions above quote
+Eq.~(28), not Eq.~(29a).
+
+\bibliography{../../refs}
+\end{document}

@@ -221,3 +221,24 @@ What: `certify_s40` always built the reference polygon with a knot at each manda
 Why: a pole handled by SP subtraction does not require a vertex. With the new builder, 55 of the 58 certified cells in the two baseline strips pass on $[0,\Lambda]$; the other three certify after a bend. The old convergence numbers apply to the reference geometry only.
 Who: the user, “try $[0,\Lambda]$, and deform only where the kernel needs it.”
 Replaced by: real path first, with certified kernel-driven fallback trials in `code/xb2c/src/lse.c`; coverage rather than the old geometry's exact margins, and the six-probe Stage 6 check of the selected paths. The Julia reference retains the original polygon.
+
+## 2026-11-27 — Baseline tensor RMS follows the $X_b$ comparison
+
+What: the assistant reported A, B, E as the primary three-peak comparison (19.31 MeV) based on compact dominance, rather than A, B, C.
+Why: the baseline $X_b$ fit includes the molecule-dominated third physical pole; compact dominance is not a selection criterion for this RMS.
+Who: the user corrected the comparison; the compact-only rule had not been agreed.
+Replaced by: A, B, C, giving 13.27 MeV. No pole was assigned to a measured peak and the fit was not changed.
+
+## 2026-11-27 — Shallow-fit parameter search added to the tensor study
+
+What: the 2026-11-25 decision deferred the shallow-$X_b$ case until after the baseline search.
+Why: the baseline is complete and the user requested the same search range with the shallow parameters.
+Who: the user, “try another search with parameters from shallow Xb case, same search range”.
+Replaced by: the fixed-input shallow parameter transfer on the same domain, without a $2^{++}$ projection or a refit. The baseline result is unchanged.
+
+## 2026-12-16 — Stop reason of the $(-,-,+)$ track at $x_{\rm hf}=0.438$ (wrong diagnosis)
+
+What: NOTEBOOK.md said the shallow-fit $(-,-,+)$ track stopped at $x_{\rm hf}=0.43807$ because “the flipped $B\bar B^*$ momentum needs a path leg steeper than 1” (C4). That C4 was the straight-path record `xb_certify` returns when no bent path certifies. The replay by `code/xb2c/scripts/plot_shallow_mm_stop.py` showed that one step later the tracker's box (half-width 0.434 MeV) failed only (C5), by $-0.0115$ MeV in one of 64 cells on the 20.55 MeV slope-1 path, while a box of half that width certified on a 10.27 MeV path, (C4) $+2.2$ and (C5) $+1.9$ MeV.
+Why: the stop came from the size of the tracker's box, not from the slope limit.
+Who: the user, “half the box” (2026-12-15).
+Replaced by: Established, “Shallow $X_b$ and the $2^{++}$ resonance continued to strict HQSS”: the halving tracker reaches $x_{\rm hf}=0.416166$, where the slope-1 depth limit does stop it. `code/xb2c/results/shallow-mm-stop-contour.{png,pdf}` and its script still show the $x_{\rm hf}=0.438$ stop.

@@ -4,7 +4,6 @@
 
 \usepackage[utf8]{inputenc}
 
-\usepackage[T2A]{fontenc}
 \usepackage{bbm}
 \usepackage{xspace}
 \usepackage{enumitem}
@@ -18,6 +17,7 @@
 \usepackage{float}
 \usepackage{commath}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[normalem]{ulem}
 
 \allowdisplaybreaks
@@ -190,22 +190,7 @@ g[(\bar{b}b)_1\mbox{-}B\bar{B}^*(^3S_1)]=\frac{2}{\sqrt{3}}\sqrt{2}g_l
 since the recoupling coefficient in the $2^{++}$ channel is  $-1/\sqrt{3}$ (see Table~2 of Ref.~\cite{Bruschini:2023zkb}).
 A complete information on the coupled open-bottom channels, partial waves, and projectors can be found in Ref.~\cite{Baru:2019xnh}.
 
-In the $2^{++}$ channel with the threshold at 10.650~GeV, we have three generic bottomonium states with the masses
-\be
-\begin{split}
-	M[\chi_{b2}(1P)] & =9912.21~\mbox{MeV},  \\
-	M[\chi_{b2}(2P)] & =10268.65~\mbox{MeV}, \\
-	M[\chi_{b2}(3P)] & =10524.0~\mbox{MeV}.
-\end{split}
-\ee
-
-It should be checked how well their masses are reproduced with the parameters fixed in the $1^{++}$ sector. After that, a molecular pole representing the $X_{b2}$ can be searched for in the two scenarious discussed in our paper \cite{Zhang:2026iyr}:
-(i) the scenario with $\Delta M=0$ and (ii) the scenario with the $\Xb$ binding energy fixed to 1~MeV below the $B\bar{B}^*$ threshold.
-
-Preliminary work needed:
-\begin{itemize}
-	\item The OME potentials need to be written in the $2^{++}$ channel and their partial wave projection should be done. Since all potentials and projectors are known, this is a purely technical step.
-\end{itemize}
+We first test how well the parameters fixed in the $1^{++}$ sector reproduce the three peaks listed as $\chi_{b2}(1P,2P,3P)$, and search for additional poles. We use the baseline $\Delta M=0$ fit of Ref.~\cite{Zhang:2026iyr} in Sec.~\ref{sec:baseline-2pp}, and in Sec.~\ref{sec:baseline-2pp-mol-projected} we test how this spectrum depends on its molecule-dominated pole just below the $\BB$ threshold. In Sec.~\ref{sec:shallow-2pp}, we repeat the same search with the parameters of the alternative fit in which $\Xb$ is bound by 1~MeV below the $\BBst$ threshold.
 
 \subsection{OME in $2^{++}$}
 \begin{center}
@@ -313,8 +298,6 @@ Projectors from \cite{Baru:2019xnh}
 The different values of $\mathcal{N}_{\alpha'\alpha}^{(m)}$ is collected in Table~\ref{tab:projected-spin-numerator-2pp}
 
 \begin{table*}[t]
-	\caption{Projected spin numerator for the $2^{++}$ channels in their canonical order. Rows are outgoing first; $p$ is incoming and $p^\prime$ outgoing. An empty offset pair denotes an absent OME diagram.}
-	\label{tab:projected-spin-numerator-2pp}
 	\centering
 	\begingroup\footnotesize
 	\setlength{\tabcolsep}{3pt}
@@ -344,6 +327,8 @@ The different values of $\mathcal{N}_{\alpha'\alpha}^{(m)}$ is collected in Tabl
 		$66$                  & $\varnothing$       & $0$                                            & $0$                             & $0$                                            & $0$                             & $0$                              \\
 	\end{tabular}
 	\endgroup
+	\caption{Projected spin numerator for the $2^{++}$ channels in their canonical order. Rows are outgoing first; $p$ is incoming and $p^\prime$ outgoing. An empty offset pair denotes an absent OME diagram.}
+	\label{tab:projected-spin-numerator-2pp}
 \end{table*}
 
 \subsection{Coupled LSE and it's continuation to different sheets}
@@ -444,7 +429,161 @@ and the determinant problem becomes
 \be
 D_\mathcal C (E) = D_{[0,\Lambda]}(E)\det\left[1 + 2i\rho T(k,k;E)\right]
 \ee
-This would be the end of the story if potential is analytic, which is not. So we need to handle the singularities and cuts introduced by the OME. {\B To be done}
+This expression requires the OME kernel to be analytic in the region between the paths. In the baseline search below, we use a fixed contour on each energy rectangle, with on-shell subtraction for the continued propagators; the contour is deformed where necessary to avoid kernel singularities.
+
+\subsection{Baseline \texorpdfstring{$2^{++}$}{2++} spectrum}
+\label{sec:baseline-2pp}
+
+We solve the six-channel Lippmann--Schwinger equation with the projected $\pi$- and $\eta$-exchange potential, the LO contact term and exchange of four bare bottomonium levels ($1P$--$4P$). We carry over the central $1^{++}$ fit of Ref.~\cite{Zhang:2026iyr} without fitting to any $2^{++}$ data. In particular, the sharp momentum cutoff is $\Lambda=4~\GeV$, the contact is $C=-16.267820~\GeV^{-2}$, and the bare--continuum coupling is $g=57.154761~\MeV$. The contact and the bare exchange both act in $\BstBst({}^5S_2)$. We use the same Cornell spectrum and $V_0=371.469436~\MeV$ as in $1^{++}$. The bare $\chi_{b2}$ masses are thus set equal to the bare $\chi_{b1}$ masses; this provisional input omits bare fine splitting and does not equate the dressed spectra.
+
+We locate zeros of the discretised LSE determinant after clearing the bare-state denominators. We count the phase winding on the boundary of each certified energy rectangle, check it on successively finer meshes, and refine the located zeros. Sheet signs are ordered as $(\BB,\BBst,\BstBst)$, with thresholds at $10559.04$, $10604.27$ and $10649.50~\MeV$. We quote the pole energy relative to the highest threshold, $E_{\rm pole}=M-2m_{B^*}-i\Gamma/2$.
+
+\emph{Bound-state search.} On the physical sheet $(+,+,+)$, we search from a mass of $9849.50~\MeV$ up to just below the lowest threshold, $\BB$ at $10559.04~\MeV$. The counting contour extends $5~\MeV$ above and below the real axis. The five bound states in Table~\ref{tab:baseline-2pp-poles} are obtained on the real momentum interval $[0,\Lambda]$, without contour deformation or on-shell subtraction nodes.
+
+\emph{Resonance search.} Above the $\BB$ threshold, we search separately on the adjacent sheets: $(-,+,+)$ between $\BB$ and $\BBst$, and $(-,-,+)$ between $\BBst$ and $\BstBst$. The second strip includes masses immediately below the $\BstBst$ threshold at $10649.50~\MeV$. We find no poles in either strip for $\Gamma\leq20~\MeV$. Larger widths and the $\BstBst$-flipped sheet are not covered by this run.
+
+We use 16 Gauss--Legendre nodes per 250~MeV panel in the search and re-refine all five poles with 32 nodes per panel. As a separate path check, we re-refine on a certified node-free contour of depth 50~MeV at the finer panel order. The maximum pole shifts are $1.11\times10^{-12}~\MeV$ under node doubling and $4.75\times10^{-13}~\MeV$ under the path change. These tests check numerical stability at fixed $N$ and $\Lambda$; they do not estimate the EFT uncertainty or test stability under varying $N$ or $\Lambda$.
+
+We extract the compact weights from the bound-state residue using the normalization in Ref.~\cite{Zhang:2026iyr}. With $\hat\tau^{-1}=\hat v^{-1}+\hat J$ and $\hat v^{-1}=\operatorname{diag}[(E-\varepsilon_n)/g^2,C^{-1}]$, where $\varepsilon_n$ are the bare energies relative to $2m_{B^*}$, let $\bm u$ be a real null vector of $\hat\tau^{-1}(E_{\rm pole})$. Then
+\begin{equation}
+	\mathcal P_n
+	=\frac{u_n^2/g^2}{\bm u^{\mathrm T}
+			[\partial_E\hat\tau^{-1}]_{E_{\rm pole}}\bm u},
+	\qquad
+	\mathcal P_{\bar b b}=\sum_{n=1}^4\mathcal P_n .
+	\label{eq:baseline-2pp-weights}
+\end{equation}
+We differentiate $\hat v^{-1}$ analytically and $\hat J$ with central differences on the 32-node-per-panel real path. The last step halving changes the total weight by less than $0.0006$ percentage points for each pole. The weights are model-dependent; we do not separate the noncompact weight into two- and three-body probabilities.
+
+\begin{table}[htbp]
+	\begin{tabular}{@{}rrrrrrr@{}}
+		\toprule
+		$E_{\rm pole}$ (MeV)   & $M$ (MeV)              & $\mathcal P_{1P}$ (\%)       & $\mathcal P_{2P}$ (\%) &
+		$\mathcal P_{3P}$ (\%) & $\mathcal P_{4P}$ (\%) & $\mathcal P_{\bar b b}$ (\%)                                                             \\
+		\midrule
+		$-756.151527$          & 9893.348473            & 99.656163                    & 0.002323               & 0.000174  & 0.000038 & 99.658698 \\
+		$-393.642287$          & 10255.857713           & 0.006986                     & 98.597810              & 0.002623  & 0.000000 & 98.607419 \\
+		$-128.520206$          & 10520.979794           & 0.110311                     & 0.763112               & 1.999586  & 0.034961 & 2.907970  \\
+		$-101.777758$          & 10547.722242           & 0.000100                     & 0.003568               & 11.959381 & 0.005971 & 11.969020 \\
+		$-101.003129$          & 10548.496871           & 0.000947                     & 0.086305               & 77.560625 & 0.056211 & 77.704089 \\
+		\bottomrule
+	\end{tabular}
+	\caption{Baseline bound states on $(+,+,+)$, ordered by mass. Within the model the poles are real. The energies and masses are given to the displayed numerical precision, not the EFT accuracy. $\mathcal P_{nP}$ denotes the weight of the corresponding bare level and $\mathcal P_{\bar b b}$ is the total, rounded separately.}
+	\label{tab:baseline-2pp-poles}
+\end{table}
+
+Figure~\ref{fig:baseline-2pp-spectrum} compares the predicted spectrum with the three peaks listed by PDG~\cite{ParticleDataGroup:2026mpi}. PDG flags the spin assignments as needing confirmation; for the resolved $3P$ doublet, CMS assigned the heavier peak to $J=2$ assuming that the $J=1$ state is lighter~\cite{CMS:2018vgf}. As in the baseline $X_b$ analysis of Ref.~\cite{Zhang:2026iyr}, we compare the three lowest physical poles with the three measured masses in ascending order, irrespective of the compact weights. The unweighted root-mean-square mass deviation is
+\begin{equation}
+	\Delta M=\sqrt{\frac{1}{3}\sum_{n=1}^3(M_n-M_n^{\rm exp})^2}
+	=13.27~\MeV .
+	\label{eq:baseline-2pp-rms}
+\end{equation}
+Table~\ref{tab:baseline-2pp-rms} gives the signed mass residuals. In particular, the pole at $10520.979794~\MeV$ is $3.04~\MeV$ below the measured $3P$ peak and has only $2.91\%$ compact weight. The pole with the largest bare $3P$ weight is at $10548.496871~\MeV$, $24.48~\MeV$ above that peak. The mass comparison does not establish a $\chi_{b2}(3P)$ or $X_{b2}$ assignment.
+
+\begin{table}[htbp]
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+		PDG entry       & $M^{\rm exp}$ (MeV)      & $M$ (MeV)    & $M-M^{\rm exp}$ (MeV) \\
+		\midrule
+		$\chi_{b2}(1P)$ & $9912.21\pm0.26\pm0.31$  & 9893.348473  & $-18.861527$          \\
+		$\chi_{b2}(2P)$ & $10268.65\pm0.22\pm0.50$ & 10255.857713 & $-12.792287$          \\
+		$\chi_{b2}(3P)$ & $10524.02\pm0.57\pm0.53$ & 10520.979794 & $-3.040206$           \\
+		\bottomrule
+	\end{tabular}
+	\caption{Masses used in Eq.~\eqref{eq:baseline-2pp-rms}. The experimental errors are as reported by PDG~\cite{ParticleDataGroup:2026mpi}; the second error on the $3P$ peak includes the $\Upsilon(3S)$ mass uncertainty. The rows pair masses by order, not by a state assignment.}
+	\label{tab:baseline-2pp-rms}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{code/xb2c/results/baseline-2pp-spectrum.pdf}
+	\caption{Baseline $2^{++}$ poles and the peaks listed as $\chi_{b2}(nP)$ by PDG~\cite{ParticleDataGroup:2026mpi}; the right panel resolves the two closest calculated levels. Dotted lines mark the open-bottom thresholds.}
+	\label{fig:baseline-2pp-spectrum}
+\end{figure}
+\FloatBarrier
+
+\subsection{Baseline with the \texorpdfstring{$10547.72~\MeV$}{10547.72 MeV} pole projected out}
+\label{sec:baseline-2pp-mol-projected}
+
+To test how much the baseline spectrum depends on the molecule-dominated pole at $10547.722242~\MeV$ ($E_B=101.78~\MeV$, $\mathcal P_{\bar b b}=11.97\%$ in Table~\ref{tab:baseline-2pp-poles}), we remove it with the projection method used for the spurious pole in Ref.~\cite{Zhang:2026iyr},
+\be
+V_{\alpha'\alpha}(p',p)\to V_{\alpha'\alpha}(p',p)+\varepsilon\,\Psi_{\alpha'}(p')\,\Psi_\alpha(p),
+\qquad
+\sum_{\alpha=1}^{6}\int_0^\Lambda\frac{q^2\,dq}{2\pi^2}\,\Psi_\alpha(q)^2=1 ,
+\label{eq:baseline-2pp-mol-projector}
+\ee
+where $\Psi_\alpha$ is the two-meson component of the wave function of that pole and $\varepsilon=10~\GeV$. All other parameters keep their baseline values, without a refit. This is a sensitivity test, not a proposed prescription: the projected state is not spurious.
+
+Table~\ref{tab:baseline-2pp-mol-projected} compares the bound states before and after the projection. After the projection there is no bound state between $10542.7~\MeV$ and the $\BB$ threshold; we have not followed the removed state onto the unphysical sheets. The other four poles stay within $0.1~\MeV$ of their baseline masses. The main change is in the $3P$-dominated state, which moves down by $0.08~\MeV$ while its compact weight grows from $77.70\%$ to $89.43\%$. The compact weights are $\mathcal P_n=\partial E/\partial\varepsilon_n$ at fixed projector, i.e.\ Eq.~\eqref{eq:baseline-2pp-weights} with the projector row added to $\hat\tau^{-1}$. For the three lowest physical poles, the root-mean-square deviation of Eq.~\eqref{eq:baseline-2pp-rms} becomes $\Delta M=13.26~\MeV$. With $\varepsilon=5$ and $50~\GeV$ the remaining masses change by at most $0.0007~\MeV$. With doubled quadrature nodes, the full momentum-space determinant changes sign within $10^{-4}~\MeV$ of each projected pole. Figure~\ref{fig:baseline-2pp-mol-projected-spectrum} shows the resulting spectrum.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{@{}rrrrr@{}}
+		\toprule
+		\multicolumn{2}{c}{$M$ (MeV)} &                & \multicolumn{2}{c}{$\mathcal P_{\bar b b}$ (\%)}                     \\
+		\cmidrule(lr){1-2}\cmidrule(l){4-5}
+		baseline                      & projected      & $\delta M$ (MeV)                                  & baseline & projected \\
+		\midrule
+		9893.3485                     & 9893.3487      & $+0.0002$                                         & 99.66    & 99.66     \\
+		10255.8577                    & 10255.8683     & $+0.0106$                                         & 98.61    & 98.61     \\
+		10520.9798                    & 10521.0766     & $+0.0968$                                         & 2.91     & 2.99      \\
+		10547.7222                    & ---            & removed                                           & 11.97    & ---       \\
+		10548.4969                    & 10548.4192     & $-0.0777$                                         & 77.70    & 89.43     \\
+		\bottomrule
+	\end{tabular}
+	\caption{Baseline bound states above $9849.50~\MeV$ before and after projecting out the $10547.722242~\MeV$ pole with $\varepsilon=10~\GeV$. Masses are rounded to $10^{-4}~\MeV$; $\delta M$ is the shift caused by the projection.}
+	\label{tab:baseline-2pp-mol-projected}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{code/xb2c/results/baseline-2pp-mol-projected-spectrum.pdf}
+	\caption{Baseline $2^{++}$ poles after projecting out the $10547.72~\MeV$ pole, and the peaks listed as $\chi_{b2}(nP)$ by PDG~\cite{ParticleDataGroup:2026mpi}. The grey dotted bar marks the removed pole; dotted horizontal lines mark the open-bottom thresholds.}
+	\label{fig:baseline-2pp-mol-projected-spectrum}
+\end{figure}
+\FloatBarrier
+
+\subsection{Solution with shallow-\texorpdfstring{$X_b$}{Xb} parameters}
+\label{sec:shallow-2pp}
+
+I use the $1^{++}$ fit parameters that give $E_B[X_b]=1~\MeV$ relative to the $\BBst$ threshold:
+\be
+\{\Lambda=4~\GeV,\quad C=2.66~\GeV^{-2},\quad V_0=361.60~\MeV\}.
+\ee
+These parameters come from the fit with the spurious pole projected out in $1^{++}$~\cite{Zhang:2026iyr}.
+
+In the original search windows we find five bound states on $(+,+,+)$, no poles on $(-,+,+)$ between the $\BB$ and $\BBst$ thresholds, and one resonance on $(-,-,+)$:
+\be
+M-i\Gamma/2=(10611.68-5.62\,i)~\MeV,\qquad \Gamma=11.24~\MeV.
+\label{eq:shallow-2pp-resonance}
+\ee
+The resonance is $37.82~\MeV$ below the $\BstBst$ threshold in real energy. Its position is stable under doubling the quadrature nodes and changing to a second certified contour. Table~\ref{tab:shallow-2pp-poles} gives the bound-state results, and Fig.~\ref{fig:shallow-2pp-spectrum} compares the spectrum with the RPP peaks. We do not assign the resonance to $X_{b2}$ or quote a bound-state compact probability for it.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{@{}rrr@{}}
+		\toprule
+		$E_B$ (MeV) & $M$ (MeV) & $\mathcal P_{\bar b b}$ (\%) \\
+		\midrule
+		769.56      & 9879.94   & 98.62                        \\
+		502.01      & 10147.49  & 1.53                         \\
+		403.37      & 10246.13  & 98.60                        \\
+		110.23      & 10539.27  & 92.46                        \\
+		101.79      & 10547.71  & 0.04                         \\
+		\bottomrule
+	\end{tabular}
+	\caption{$2^{++}$ bound-state poles with the shallow-$X_b$ parameters. The binding energy $E_B=2m_{B^*}-M$ is measured from the $\BstBst$ threshold.}
+	\label{tab:shallow-2pp-poles}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{code/xb2c/results/shallow-2pp-spectrum.pdf}
+	\caption{$2^{++}$ poles with the shallow-$X_b$ parameters and the peaks listed as $\chi_{b2}(nP)$ by RPP~\cite{ParticleDataGroup:2026mpi}. The dashed level marks the resonance mass on $(-,-,+)$; dotted lines mark the open-bottom thresholds.}
+	\label{fig:shallow-2pp-spectrum}
+\end{figure}
+\FloatBarrier
+
 \section{$\X$ and its spin-2 partner}
 
 We have three known $J^{PC}=1^{++}$ states in the spectrum of charmonium:
@@ -520,9 +659,9 @@ We have three known $J^{PC}=1^{++}$ states in the spectrum of charmonium:
 
 	      \begin{figure}[t!]
 		      \centering
-		      \includegraphics[width=0.45\textwidth]{psi2_band.pdf}
-		      \includegraphics[width=0.45\textwidth]{width_vs_mass.pdf}\\
-		      \includegraphics[width=0.9\textwidth]{width_vs_momentum.pdf}
+		      \includegraphics[width=0.45\textwidth]{toy/chi_c1_4010_width/psi2_band.pdf}
+		      \includegraphics[width=0.45\textwidth]{toy/chi_c1_4010_width/width_vs_mass.pdf}\\
+		      \includegraphics[width=0.9\textwidth]{toy/chi_c1_4010_width/width_vs_momentum.pdf}
 		      \caption{Dependence of the width $\Gamma_{\rm max}[\chi_{c1}(4010)\to D\bar{D}^*]$ on the momentum in the final state and the $\chi_{c1}(4010)$ mass.
 		      }
 		      \label{fig:width}
@@ -538,17 +677,17 @@ We have three known $J^{PC}=1^{++}$ states in the spectrum of charmonium:
 \end{itemize}
 
 \begin{table*}[t!]
-	\caption{Parameters of the potential in Eq.~\eqref{Cornell} as provided in Ref.~\cite{Bulava:2024jpj}, given in lattice units (upper row) and physical units (lower row). The conversion from lattice to physical units is performed using the scale $\sqrt{t_0}=0.1443(7)(13)$~fm.}
-	\label{tab:parametersalt}
 	\begin{ruledtabular}
 		\begin{tabular}{cccccccc}
 			Quantity          & $\hat{E}_1$            & $\hat{E}_2$            & $g_l$                  & $g_s$                  & $\sigma$        & $\hat{V}_0$            & $\gamma$     \\
 			\hline
 			In units of $t_0$ & $0.0034(3)/\sqrt{t_0}$ & $0.1005(7)/\sqrt{t_0}$ & $0.0256(3)/\sqrt{t_0}$ & $0.0134(4)/\sqrt{t_0}$ & $0.1061(7)/t_0$ & $-0.835(7)/\sqrt{t_0}$ & $-0.434(11)$ \\
 			Physical units    & 5 MeV                  & 137 MeV                & 35 MeV                 & 18 MeV                 & 0.198 GeV$^2$   & $-1.14$ GeV            & $-0.434$
-			\label{tab:parameters}
 		\end{tabular}
 	\end{ruledtabular}
+	\caption{Parameters of the potential in Eq.~\eqref{Cornell} as provided in Ref.~\cite{Bulava:2024jpj}, given in lattice units (upper row) and physical units (lower row). The conversion from lattice to physical units is performed using the scale $\sqrt{t_0}=0.1443(7)(13)$~fm.}
+	\label{tab:parametersalt}
+	\label{tab:parameters}
 \end{table*}
 
 \begin{table}[ht]
@@ -624,6 +763,174 @@ The LSE for the coupled $D\bar{D}$, $D\bar{D}^*$, and $D^*\bar{D}^*$ channels wi
 	\item The pole search procedure needs to be generalised to above-threshold poles since $\chi_{c1}(4010)$ lies above the $D\bar{D}^*$ threshold. The poles lies in the complex plane away from the real axis and has a sizable imeginary part around 60~MeV.
 \end{itemize}
 
+\section{Update, 18 December 2026}
+
+Unless stated otherwise: cutoff $\Lambda=4$~GeV, $g=g_{\rm lat}$, four bare $\bar bb$ states, no projector.
+``Baseline'' and ``shallow'' denote the two $1^{++}$ fits,
+$(C,V_0)=(-16.268~\text{GeV}^{-2},\,371.47~\text{MeV})$ and $(2.665~\text{GeV}^{-2},\,361.60~\text{MeV})$.
+
+\subsection{$X_b$ and its $2^{++}$ partner in the heavy-quark limit}
+
+We switch off the hyperfine splitting continuously, $m_{B^*}-m_B=x_{\rm hf}\,\Delta m_{\rm phys}$ at fixed
+spin-averaged mass $\bar m_B$, in every threshold, reduced mass and propagator, with the bare $\chi_{b2}$ masses set
+equal to the bare $\chi_{b1}$ masses. At $x_{\rm hf}=0$ heavy-quark spin symmetry requires the $X_b$ to be
+degenerate with a $2^{++}$ state in the $(s_H,j_\ell)=(1,1)$ block.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{code/xb2c/results/baseline-hqss-partner-limit.pdf}
+  \includegraphics[width=\linewidth]{code/xb2c/results/shallow-hqss-partner-limit.pdf}
+  \caption{$X_b$ ($1^{++}$) and $2^{++}$ poles as the hyperfine splitting is switched off,
+    $x_{\rm hf}=1\to0$. Top: baseline; bottom: shallow.}
+  \label{fig:hqss-limit}
+\end{figure}
+
+\paragraph{Baseline.} Both states remain bound along the whole path. The $X_b$ starts at 10513.28~MeV and the $2^{++}$
+$(1,1)$ level at 10520.98~MeV. At $x_{\rm hf}=0$ both are at 10518.874~MeV, 108.0~MeV below $2\bar m_B$.
+Their composition is identical to $10^{-11}$: $(1,1)S$ 37.2\%, $(1,1)D$ 38.7\%,
+$\mathcal P_{\bar bb}=2.5\%$. No other $2^{++}$ level becomes degenerate with the $X_b$.
+
+\paragraph{Shallow.} The $X_b$ is bound throughout, moving from 10603.27~MeV (1.0~MeV below $B\bar B^*$) to
+10613.59~MeV at $x_{\rm hf}=0$. The $2^{++}$ partner at physical splitting is a resonance at
+$10611.68-5.62i$~MeV. Its copy on the neighbouring sheet loses its width and becomes a $B\bar B$ bound state at
+$x_{\rm hf}=0.187$. At $x_{\rm hf}=0$ this copy coincides with the $X_b$ in mass and composition to $10^{-12}$:
+$\mathcal P_{\bar bb}=6.4\%$, $(1,1)S$ 41.7\%, $(1,1)D$ 40.0\%. We could not follow the resonance pole on the
+physical-adjacent sheet all the way to $x_{\rm hf}=0$. The tracking stops at $x_{\rm hf}\simeq0.42$ because of the
+three-body cut of the OME.
+
+In both fits the $2^{++}$ spin partner of the $X_b$ is therefore the state that is degenerate with it in the heavy-quark
+limit, as the symmetry requires.
+
+\subsection{The cutoff-dependent $2^{++}$ pole is generated by the $G$ wave}
+
+Earlier we found an additional $2^{++}$ level, dominated by the $(s_H,j_\ell)=(1,3)$ block ($D$ and $G$ waves). It is
+bound only for $\Lambda\gtrsim4$~GeV, and once bound it drops steeply with $\Lambda$, from 10547.7~MeV at 4~GeV to
+10408.5~MeV at 5~GeV. This happens even though $C(\Lambda)$ and $V_0(\Lambda)$ are refitted to the $1^{++}$ spectrum
+at each cutoff. We have now removed the $B^*\bar B^*(^5G_2)$ channel entirely, leaving a five-channel problem, and
+repeated the bound-state census below $B\bar B$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{code/xb2c/results/no-g-wave-2pp.pdf}
+  \caption{$2^{++}$ bound states versus cutoff with $C(\Lambda),V_0(\Lambda)$ refitted to $1^{++}$.
+    Circles: six channels; crosses: without $B^*\bar B^*(^5G_2)$. Colour: $\mathcal P_{\bar bb}$.}
+  \label{fig:no-g}
+\end{figure}
+
+\begin{itemize}
+  \item At $\Lambda=4$~GeV the $(1,3)$ level is absent for both parameter sets: 10547.72~MeV in the baseline and
+    10547.71~MeV in the shallow fit. No other level is lost or gained. The baseline $3P$-dominated level moves from
+    10548.50 to 10548.40~MeV, and its $\mathcal P_{\bar bb}$ rises from 78\% to 90\%: the $(1,3)$ state was mixing
+    with it. In the shallow fit the remaining levels move by less than 0.002~MeV.
+  \item For $\Lambda=3$--5~GeV the five-channel spectrum is cutoff-independent (Fig.~\ref{fig:no-g}). The
+    $3P$-dominated level stays within 10548.0--10548.5~MeV, and the $(1,1)$ molecular level within 10520.2--10521.3~MeV.
+    The only state missing relative to the six-channel census is the $(1,3)$ level.
+\end{itemize}
+
+The cutoff-dependent pole therefore needs the $G$-wave channel. This test cannot tell whether the $G$-wave OME itself
+or the $G$-wave intermediate states of the $(1,3)$ block are responsible.
+
+\subsection{Varying the contact term to fit the $2^{++}$ spectrum}
+
+With $V_0$ fixed at each fit's value, we vary only $C$, over the whole real line including $C=\pm\infty$, and minimise
+\begin{equation}
+  \Delta M=\Big[\tfrac13\sum_{n=1}^{3}\big(M_n-M_{\chi_{b2}(nP)}^{\rm PDG}\big)^2\Big]^{1/2},
+\end{equation}
+where $M_n$ is the bound pole nearest to $M_{\chi_{b2}(nP)}^{\rm PDG}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{code/xb2c/results/c-fit-2pp.pdf}
+  \caption{$\Delta M$ versus $C$ (horizontal axis $\arctan C$); left baseline, right shallow $V_0$.
+    Squares: the $1^{++}$-fitted $C$; stars: global minima.}
+  \label{fig:c-fit}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lrcccr}
+    \toprule
+    & $C$ (GeV$^{-2}$) & $\chi_{b2}(1P)$ & $\chi_{b2}(2P)$ & $\chi_{b2}(3P)$ & $\Delta M$ \\
+    \midrule
+    baseline, $1^{++}$ fit & $-16.27$ & $-18.9$ & $-12.8$ & $-3.0$ & 13.3 \\
+    baseline, best         & $-14.82$ & $-18.8$ & $-12.8$ & $+0.6$ & 13.1 \\
+    shallow, $1^{++}$ fit  & $2.66$   & $-32.3$ & $-22.5$ & $+15.3$ & 24.4 \\
+    shallow, best          & $-2.05$  & $0.0$   & $-22.5$ & $+15.2$ & 15.7 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Residuals $M_n-M^{\rm PDG}$ and $\Delta M$, all in MeV.}
+  \label{tab:c-fit}
+\end{table}
+
+\begin{itemize}
+  \item The compact-dominated $2P$ and $3P$ levels are almost insensitive to $C$, and so is $1P$ away from level
+    crossings. Any improvement must therefore come from moving a mostly-molecular level onto a PDG mass.
+  \item Baseline: the minimum is near the $1^{++}$ value. The gain of 0.16~MeV comes from moving the $(1,1)$ molecular
+    level ($\mathcal P_{\bar bb}=3\%$) onto $\chi_{b2}(3P)$. The floor of 13.1~MeV is set by the $1P$ and $2P$
+    residuals.
+  \item Shallow: the minimum at $C=-2.05~\text{GeV}^{-2}$ is not a physical improvement. At the $1^{++}$-fitted $C$
+    a deep, almost purely molecular level ($\mathcal P_{\bar bb}=1.5\%$) lies at 10147.5~MeV. The new $C$ pulls it
+    down onto the compact $1P$ level, and the avoided crossing pushes the upper branch to 9912.20~MeV, on the PDG mass.
+    That state is about 49\% $\bar bb$ and 51\% molecular, and its partner at 9855.6~MeV is an extra, unobserved
+    level. The $2P$ and $3P$ residuals are unchanged.
+  \item None of these values of $C$ have been checked against the $1^{++}$ spectrum, which any change of $C$ alters.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Predicted $2^{++}$ pole positions before and after projection}
+
+Tables~\ref{tab:2pp-deep} and~\ref{tab:2pp-shallow} show how projection changes the
+six-channel spectrum for a deeply bound and a shallow $X_b$, respectively.
+Within each table we keep $\Lambda=4$~GeV and the original $1^{++}$ values of $C$ and $V_0$ fixed.
+For the last column we add two terms of the form in Eq.~\eqref{eq:baseline-2pp-mol-projector},
+each with $\varepsilon=10$~GeV. One uses the two-meson wave function of the deep spurious
+state of the corresponding fit. The other uses the OME-only wave function at
+$10547.69$~MeV to remove the cutoff-dependent $(1,3)$ level. We retain the $G$ wave.
+The projected resonance poles come from local trajectories, not a complete pole search.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular*}{0.88\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    Level & Sheet & No projection & After projections \\
+    \midrule
+    Resonance & $(-,-,+)$ & $10604.21-30.66i$ & $10604.33-30.76i$ \\
+    \midrule
+    $\chi_{b2}(3P)$ & $(+,+,+)$ & 10548.50 & 10548.33 \\
+    Cutoff-dependent $(1,3)$ level & $(+,+,+)$ & 10547.72 & --- \\
+    $(1,1)$ molecular bound state & $(+,+,+)$ & 10520.98 & 10521.09 \\
+    $\chi_{b2}(2P)$ & $(+,+,+)$ & 10255.86 & 10255.61 \\
+    $\chi_{b2}(1P)$ & $(+,+,+)$ & 9893.35 & 9892.57 \\
+    Deep spurious state & $(+,+,+)$ & 9241.29 & --- \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Deeply bound $X_b$ : $2^{++}$ pole positions in MeV.
+    Dashes in the last column mark the two levels projected out.}
+  \label{tab:2pp-deep}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular*}{0.88\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    Level & Sheet & No projection & After projections \\
+    \midrule
+    Resonance, neighbouring sheet & $(-,+,+)$ & $10614.69-5.25i$ & $10614.14-5.41i$ \\
+    Resonance & $(-,-,+)$ & $10611.68-5.62i$ & $10611.34-5.56i$ \\
+    \midrule
+    Cutoff-dependent $(1,3)$ level & $(+,+,+)$ & 10547.71 & --- \\
+    $\chi_{b2}(3P)$ & $(+,+,+)$ & 10539.27 & 10539.28 \\
+    $\chi_{b2}(2P)$ & $(+,+,+)$ & 10246.13 & 10245.83 \\
+    Deep spurious state & $(+,+,+)$ & 10147.49 & --- \\
+    $\chi_{b2}(1P)$ & $(+,+,+)$ & 9879.94 & 9883.44 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Shallow $X_b$ ($E_B[X_b]=1$~MeV): $2^{++}$ pole positions in MeV.
+	Dashes mark levels projected out.}
+  \label{tab:2pp-shallow}
+\end{table}
+\FloatBarrier
+
 \section{CMS line shape analysis}
 
 \begin{thebibliography}{99}
@@ -659,6 +966,15 @@ The LSE for the coupled $D\bar{D}$, $D\bar{D}^*$, and $D^*\bar{D}^*$ channels wi
 	doi:10.1103/PhysRevD.99.094013
 		[arXiv:1901.10319 [hep-ph]].
 	%55 citations counted in INSPIRE as of 19 Oct 2026
+
+	\bibitem{ParticleDataGroup:2026mpi}
+	F.~Takahashi \textit{et al.} [Particle Data Group],
+	Int. J. Mod. Phys. A \textbf{41}, 2630011 (2026).
+
+	\bibitem{CMS:2018vgf}
+	A.~M.~Sirunyan \textit{et al.} [CMS],
+	Phys. Rev. Lett. \textbf{121}, 092002 (2018)
+	[arXiv:1805.11192 [hep-ex]].
 
 	%\cite{LHCb:2024vfz}
 	\bibitem{LHCb:2024vfz}
