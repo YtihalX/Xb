@@ -10,6 +10,18 @@ With the interaction fixed in $1^{++}$ LO BOχEFT, is there a molecule-dominated
 
 ## Established
 
+### Sensitivity of the $1^{++}$ bottom spectrum
+
+These calculations revisit [@Zhang:2026iyr] v1, Tables V, VI and VIII. The coupling and cutoff scans ask which changes can be absorbed by refitting the interaction. The projector comparison asks a different question: does removing a spurious level move the physical levels at fixed parameters? The fits use binding energies relative to the paper's rounded threshold (10604 MeV); the scripts quote masses using 10604.27 MeV.
+
+- **Transition coupling.** `checks/referee_b3_g_scan.py` refits $C,V_0$ at fixed $m_b=4.534$ GeV. For $g=(28,57.15,85)$ MeV, the RMS mass mismatch is $(1.4,0.0,2.0)$ MeV in the deeply bound fit and $(19.4,15.0,9.4)$ MeV with $E_B[X_b]=1$ MeV. The two fits assign the third mass target to different states: $X_b$ and $3P$, respectively.
+- **Cutoff.** `checks/referee_b4_cutoff_refits.py` compares three refit prescriptions. With only $C$ adjusted to keep $E_B[X_b]=91$ MeV, the $1P,2P,3P$ binding energies span $1.04,0.06,0.31$ MeV, respectively, over $\Lambda=3,4,5$ GeV.
+- **Spurious state.** Equation (G1) projects the normalized two-meson component. A projector on the full state instead preserves orthogonality to the other eigenstates: `checks/referee_b6_full_projector.py` finds shifts below $2\times10^{-11}$ MeV for those levels at fixed parameters. `notes/09-full-projector.tex` derives the equivalent energy-dependent interaction after eliminating the other sectors. `checks/full_projector_two_meson.py` tests this reduction against the calculation with explicit quarkonium amplitudes.
+
+Run each with `uv run --script <path>` and the built `libxb.so`, starting with `checks/referee_b6_full_projector.py` before the reduction check. Archived results: `code/xb2c/results/{referee-b3-g-scan,referee-b4-cutoff-refits,referee-b6-full-projector,full-projector-two-meson}.json`.
+
+### Spectrum and continuation results
+
 - **Broad baseline $(-,-,+)$ pole** (2026-12-24). At the original fit, reducing both strengths from 10 to 0 GeV in 11 samples connects $10604.332-30.762i$ to $10604.211-30.662i$ MeV, 0.059 MeV left of the original strip. With no projectors and nine matched $1^{++}$ refits from 3 to 5 GeV, the mass rises from 10590.77 to 10610.44 MeV and widths span 59.56–79.70 MeV. Cutoff sensitive; not established as spurious. `uv run --script checks/baseline_broad_cutoff.py` → `code/xb2c/results/baseline-broad-cutoff.json`: direct strength residuals below $10^{-4}$ MeV, neighbour seeds agree within $3\times10^{-7}$ MeV, 8→16 nodes shift poles by at most 0.00045 MeV.
 
 - **Baseline $1^{++}$ spectrum.** The $(1P,2P,X_b,3P)$ masses are $(9.893264,10.255276,10.513270,10.543615)$ GeV, reproducing [@Zhang:2026iyr] v1, Table V within 1 MeV and component probabilities within one percentage point.

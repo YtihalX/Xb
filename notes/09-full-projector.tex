@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[1]{\langle #1\rangle}
+\newcommand{\tilH}{\tilde{\mathcal H}}
+\newcommand{\spur}{V^{\rm (spur)}}
+\newcommand{\cD}{\mathcal D}
+\title{The full spurious-state projector in the two-meson equation}
+\author{}
+\date{2026-12-26}
+\begin{document}
+\maketitle
+
+\noindent
+Eq.~(G1) of Ref.~\cite{Zhang:2026iyr} removes the spurious state with a projector built from its two-meson component. Here the projector is built from the complete state, with its quarkonium, two-meson, and three-body components. Eliminating the quarkonium and three-body components turns it into an energy-dependent, separable potential $\spur_{\alpha'\alpha}(p',p;E)$, which is added to $V_{\alpha'\alpha}(p',p;E)$ in the Lippmann--Schwinger equation (LSE). Equation numbers without a link, such as (G1), are those of Ref.~\cite{Zhang:2026iyr}, v1. Energies are measured from the $B\bar B^*$ threshold.
+
+\section{Setup}\label{sec:setup}
+
+The Schr\"odinger equation (100), $\tilH\ket{\Psi}=E\ket{\Psi}$, acts in the space of quarkonium, two-meson, and three-body states. Following Eq.~(101), write the spurious state $\ket s$, with energy $E_s$, and a general state $\ket\Psi$ as
+\begin{equation}\label{eq:states}
+\ket s=\begin{pmatrix}\ket{\lambda^s}\\ \ket{\Psi^s}\\ \ket{\varphi^s}\end{pmatrix},\qquad
+\ket\Psi=\begin{pmatrix}\ket{\lambda}\\ \ket{\Psi_2}\\ \ket{\varphi}\end{pmatrix},\qquad
+\begin{aligned}
+\lambda_n&=\braket{\bbnP|\lambda},\\
+\Psi_\alpha(p)&=\braket{p,\alpha|\Psi_2},\\
+\varphi_\beta(b)&=\braket{\beta;b|\varphi},
+\end{aligned}
+\end{equation}
+and likewise for the components of $\ket s$. The complete state is normalised to one,
+\begin{equation}\label{eq:norm}
+\braket{s|s}=\braket{\lambda^s|\lambda^s}+\braket{\Psi^s|\Psi^s}+\braket{\varphi^s|\varphi^s}=1 ,
+\end{equation}
+so $\Psi^s_\alpha$ is not the $\Psi^{\rm(spur)}_\alpha$ of Eq.~(G1), which has $\braket{\Psi^{\rm(spur)}|\Psi^{\rm(spur)}}=1$. In this basis
+\begin{equation}\label{eq:H}
+\tilH=\begin{pmatrix}H_Q&\hat g^\dagger&0\\ \hat g&H_2&W^\dagger\\ 0&W&H_3\end{pmatrix},\qquad
+\begin{aligned}
+H_Q\ket{\bbnP}&=E_n\ket{\bbnP},\qquad E_n=E_n^{(0)}+V_0,\\
+H_3\ket{\beta;b}&=E_\beta(b)\ket{\beta;b}.
+\end{aligned}
+\end{equation}
+$H_2$ contains the kinetic energies, the channel thresholds, and the contact term $C$. The vertices are
+\begin{equation}\label{eq:vertices}
+\braket{p,\alpha|\hat g|\bbnP}=\delta_{\alpha1}\,g\,f_n(p),\qquad
+\braket{\beta;b|W|q,\alpha}=W_{\beta\alpha}(q;b),
+\end{equation}
+Eqs.~(52), (61), and (F19). Two-meson loops carry $\int_0^\Lambda q^2dq/(2\pi^2)$. The resolvents of the eliminated sectors are
+\begin{equation}\label{eq:resolvents}
+R_Q(E)=\frac1{E-H_Q},\qquad R_3(E)=\frac1{E-H_3}.
+\end{equation}
+They have the opposite sign to the propagator $G_\alpha(k,q)$ of Eq.~(87).
+
+The full projector changes the Hamiltonian to
+\begin{equation}\label{eq:Heps}
+\tilH_\varepsilon=\tilH+\varepsilon\ket s\bra s .
+\end{equation}
+
+\section{Elimination of the quarkonium and three-body components}\label{sec:elimination}
+
+Define the overlap
+\begin{equation}\label{eq:c}
+c\equiv\braket{s|\Psi}=\braket{\lambda^s|\lambda}+\braket{\Psi^s|\Psi_2}+\braket{\varphi^s|\varphi}.
+\end{equation}
+Then $\tilH_\varepsilon\ket\Psi=\tilH\ket\Psi+\varepsilon c\ket s=E\ket\Psi$. Its three components are
+\begin{align}
+(E-H_Q)\ket\lambda&=\hat g^\dagger\ket{\Psi_2}+\varepsilon c\ket{\lambda^s},\label{eq:PQ}\\
+(E-H_2)\ket{\Psi_2}&=\hat g\ket\lambda+W^\dagger\ket\varphi+\varepsilon c\ket{\Psi^s},\label{eq:P2}\\
+(E-H_3)\ket\varphi&=W\ket{\Psi_2}+\varepsilon c\ket{\varphi^s}.\label{eq:P3}
+\end{align}
+Eqs.~\eqref{eq:PQ} and~\eqref{eq:P3} give
+\begin{equation}\label{eq:solved}
+\ket\lambda=R_Q\hat g^\dagger\ket{\Psi_2}+\varepsilon c\,R_Q\ket{\lambda^s},\qquad
+\ket\varphi=R_3W\ket{\Psi_2}+\varepsilon c\,R_3\ket{\varphi^s}.
+\end{equation}
+Inserting them into Eq.~\eqref{eq:P2},
+\begin{equation}
+(E-H_2)\ket{\Psi_2}=\bigl(\hat gR_Q\hat g^\dagger+W^\dagger R_3W\bigr)\ket{\Psi_2}
++\varepsilon c\bigl(\ket{\Psi^s}+\hat gR_Q\ket{\lambda^s}+W^\dagger R_3\ket{\varphi^s}\bigr).
+\end{equation}
+The first bracket is the energy-dependent part of the usual potential,
+\begin{equation}\label{eq:Vdyn}
+V_{\rm dyn}(E)=\hat gR_Q(E)\hat g^\dagger+W^\dagger R_3(E)W=\VQQ+\VOME ,
+\end{equation}
+Eqs.~(58) and (F21). With
+\begin{equation}\label{eq:F}
+H(E)=H_2+V_{\rm dyn}(E),\qquad
+\ket{F(E)}=\ket{\Psi^s}+\hat gR_Q(E)\ket{\lambda^s}+W^\dagger R_3(E)\ket{\varphi^s},
+\end{equation}
+the two-meson equation becomes
+\begin{equation}\label{eq:two}
+\bigl[E-H(E)\bigr]\ket{\Psi_2}=\varepsilon c\ket{F(E)}.
+\end{equation}
+
+\paragraph{The overlap $c$.} It still contains $\ket\lambda$ and $\ket\varphi$. From Eq.~\eqref{eq:solved},
+\begin{align}
+\braket{\lambda^s|\lambda}&=\bra{\lambda^s}R_Q\hat g^\dagger\ket{\Psi_2}+\varepsilon c\bra{\lambda^s}R_Q\ket{\lambda^s},\\
+\braket{\varphi^s|\varphi}&=\bra{\varphi^s}R_3W\ket{\Psi_2}+\varepsilon c\bra{\varphi^s}R_3\ket{\varphi^s}.
+\end{align}
+Adding $\braket{\Psi^s|\Psi_2}$ gives
+\begin{equation}
+c=\braket{\tilde F(E)|\Psi_2}+\varepsilon c\,\cD(E)
+\quad\Longrightarrow\quad
+c=\frac{\braket{\tilde F(E)|\Psi_2}}{1-\varepsilon\cD(E)},
+\end{equation}
+with
+\begin{align}
+\bra{\tilde F(E)}&=\bra{\Psi^s}+\bra{\lambda^s}R_Q(E)\hat g^\dagger+\bra{\varphi^s}R_3(E)W,\label{eq:Ftilde}\\
+\cD(E)&=\bra{\lambda^s}R_Q(E)\ket{\lambda^s}+\bra{\varphi^s}R_3(E)\ket{\varphi^s}.\label{eq:D}
+\end{align}
+For real $E$ below all thresholds $\bra{\tilde F}$ is the adjoint of $\ket F$. For complex $E$ it is $\bra{F(E^*)}$, because $E$ is not conjugated in Eq.~\eqref{eq:Ftilde}.
+
+\section{The potential}\label{sec:potential}
+
+Inserting $c$ into Eq.~\eqref{eq:two},
+\begin{equation}\label{eq:result}
+\bigl[H(E)+\spur(E)\bigr]\ket{\Psi_2}=E\ket{\Psi_2},\qquad
+\boxed{\;\spur(E)=\frac{\varepsilon}{1-\varepsilon\cD(E)}\,\ket{F(E)}\bra{\tilde F(E)}\;}
+\end{equation}
+so the LSE (86) is solved with $V\to V+\spur$. For $\varepsilon\to\infty$,
+\begin{equation}\label{eq:limit}
+\spur(E)\to-\cD^{-1}(E)\,\ket{F(E)}\bra{\tilde F(E)} .
+\end{equation}
+
+\paragraph{Momentum space.} Inserting complete sets of quarkonium and three-body states,
+\begin{align}
+F_{\alpha}(p;E)=\braket{p,\alpha|F(E)}&=\Psi^s_\alpha(p)+\delta_{\alpha1}\sum_{n=1}^N g f_n(p)\frac{\lambda^s_n}{E-E_n}
++\sum_\beta\sum_b W^*_{\beta\alpha}(p;b)\frac{\varphi^s_\beta(b)}{E-E_\beta(b)},\label{eq:Fp}\\
+\cD(E)&=\sum_{n=1}^N\frac{|\lambda^s_n|^2}{E-E_n}+\sum_\beta\sum_b\frac{|\varphi^s_\beta(b)|^2}{E-E_\beta(b)},\label{eq:Dp}
+\end{align}
+and
+\begin{equation}\label{eq:Vp}
+\spur_{\alpha'\alpha}(p',p;E)=\frac{\varepsilon}{1-\varepsilon\cD(E)}\,F_{\alpha'}(p';E)\,\tilde F_\alpha(p;E)
+\;\xrightarrow{\;\varepsilon\to\infty\;}\;-\cD^{-1}(E)\,F_{\alpha'}(p';E)\,\tilde F_\alpha(p;E).
+\end{equation}
+
+\section{Everything in terms of \texorpdfstring{$\Psi^s$ and $V$}{Psi and V}}\label{sec:difference}
+
+The spurious state solves Eqs.~\eqref{eq:PQ} and~\eqref{eq:P3} with $\varepsilon=0$ and $E=E_s$:
+\begin{equation}\label{eq:scomponents}
+\ket{\lambda^s}=R_Q(E_s)\hat g^\dagger\ket{\Psi^s},\qquad \ket{\varphi^s}=R_3(E_s)W\ket{\Psi^s},
+\end{equation}
+which are Eqs.~(F12) and (F14) with (F17). For either resolvent $R^{-1}(E)-R^{-1}(E_s)=E-E_s$, so
+\begin{equation}\label{eq:identity}
+R(E)R(E_s)=\frac{R(E_s)-R(E)}{E-E_s}.
+\end{equation}
+Therefore
+\begin{align}
+\ket{F(E)}&=\bigl[1+\hat gR_Q(E)R_Q(E_s)\hat g^\dagger+W^\dagger R_3(E)R_3(E_s)W\bigr]\ket{\Psi^s}\nonumber\\
+&=\Bigl[1+\hat g\,\frac{R_Q(E_s)-R_Q(E)}{E-E_s}\,\hat g^\dagger+W^\dagger\,\frac{R_3(E_s)-R_3(E)}{E-E_s}\,W\Bigr]\ket{\Psi^s},
+\end{align}
+that is,
+\begin{equation}\label{eq:FV}
+\boxed{\;\ket{F(E)}=\bigl[1-\Delta(E)\bigr]\ket{\Psi^s},\qquad \Delta(E)=\frac{V_{\rm dyn}(E)-V_{\rm dyn}(E_s)}{E-E_s}\;}
+\end{equation}
+The contact term cancels in $\Delta$, so the complete potential $V$ may be used in place of $V_{\rm dyn}$.
+
+\paragraph{The same for $\cD$.} Eqs.~\eqref{eq:D} and~\eqref{eq:scomponents} contain $R(E_s)R(E)R(E_s)$. Multiplying Eq.~\eqref{eq:identity} by $R(E_s)$ and using $R^2(E_s)=-\partial_ER(E_s)$,
+\begin{equation}
+R(E_s)R(E)R(E_s)=\frac{1}{E-E_s}\Bigl[\frac{R(E)-R(E_s)}{E-E_s}-\partial_ER(E_s)\Bigr],
+\end{equation}
+so
+\begin{equation}\label{eq:DV}
+\boxed{\;\cD(E)=\frac{\bra{\Psi^s}\bigl[\Delta(E)-\partial_EV_{\rm dyn}(E_s)\bigr]\ket{\Psi^s}}{E-E_s}\;}
+\end{equation}
+The norm~\eqref{eq:norm} becomes, as in Eqs.~(F13) and (F20),
+\begin{equation}\label{eq:normV}
+\braket{\Psi^s|\Psi^s}-\bra{\Psi^s}\partial_EV_{\rm dyn}(E_s)\ket{\Psi^s}=1 .
+\end{equation}
+
+\paragraph{$\Delta(E)$ is not $\partial_EV_{\rm dyn}(E_s)$.} The two agree only for $E\to E_s$. The LSE is solved at the energies of the physical states, several hundred MeV away, so $\Delta(E)$ has to be kept; Table~\ref{tab:frozen} shows the effect of replacing it.
+
+\paragraph{Three-body part in practice.} As a sum over three-body states with the vertices $W$, Eq.~(F21) also contains terms in which a meson reabsorbs the $\phi$ it emitted. The potential (82) keeps only the exchange between the two mesons. Eqs.~\eqref{eq:FV}, \eqref{eq:DV}, and~\eqref{eq:normV} with the potential (83) are consistent with that potential, and the results of Sec.~\ref{sec:effect} follow from them alone. If Eqs.~\eqref{eq:Fp} and~\eqref{eq:Dp} are used instead, only the exchange terms may be kept.
+
+\section{Effect on the states}\label{sec:effect}
+
+\paragraph{Physical states do not move.} Let $\ket{\Psi_a}$ be the two-meson component of a physical state at $E_a\ne E_s$ without projection: $[E_a-H(E_a)]\ket{\Psi_a}=0$. Likewise $\bra{\Psi^s}[E_s-H(E_s)]=0$. Multiplying the first equation by $\bra{\Psi^s}$, the second by $\ket{\Psi_a}$, and subtracting,
+\begin{equation}
+(E_a-E_s)\braket{\Psi^s|\Psi_a}-\bra{\Psi^s}\bigl[V_{\rm dyn}(E_a)-V_{\rm dyn}(E_s)\bigr]\ket{\Psi_a}=0 .
+\end{equation}
+Division by $E_a-E_s$ gives
+\begin{equation}\label{eq:orthogonal}
+\bra{\Psi^s}\bigl[1-\Delta(E_a)\bigr]\ket{\Psi_a}=\braket{\tilde F(E_a)|\Psi_a}=0 .
+\end{equation}
+Hence $\spur(E_a)\ket{\Psi_a}=0$, and $\ket{\Psi_a}$ remains a solution at the same energy for every $\varepsilon$. Eq.~\eqref{eq:orthogonal} is the orthogonality $\braket{s|a}=0$ of the complete states. The two-meson overlap $\braket{\Psi^s|\Psi_a}$ alone does not vanish.
+
+\paragraph{The spurious state moves by $\varepsilon$.} Take $\ket{\Psi_2}=\ket{\Psi^s}$. Since $H(E)=H(E_s)+(E-E_s)\Delta(E)$,
+\begin{equation}
+[E-H(E)]\ket{\Psi^s}=(E-E_s)\bigl[1-\Delta(E)\bigr]\ket{\Psi^s}=(E-E_s)\ket{F(E)} .
+\end{equation}
+From Eqs.~\eqref{eq:FV}, \eqref{eq:DV}, and~\eqref{eq:normV},
+\begin{equation}
+\braket{\tilde F(E)|\Psi^s}=1-(E-E_s)\cD(E).
+\end{equation}
+Eq.~\eqref{eq:result} then requires
+\begin{equation}
+E-E_s=\varepsilon\,\frac{1-(E-E_s)\cD(E)}{1-\varepsilon\cD(E)}
+\quad\Longrightarrow\quad E=E_s+\varepsilon .
+\end{equation}
+
+\paragraph{Relation to Eq.~(G1).} Dropping $\ket{\lambda^s}$ and $\ket{\varphi^s}$ gives $\ket F=\ket{\Psi^s}$ and $\cD=0$, so
+\begin{equation}
+\spur\to\varepsilon\ket{\Psi^s}\bra{\Psi^s}
+=\varepsilon\,\braket{\Psi^s|\Psi^s}\,\ket{\Psi^{\rm(spur)}}\bra{\Psi^{\rm(spur)}} .
+\end{equation}
+This is Eq.~(G1) with strength $\varepsilon\braket{\Psi^s|\Psi^s}$. Because $\braket{\Psi^s|\Psi_a}\ne0$, it does move the physical states.
+
+\paragraph{Numerical check.} \file{checks/full_projector_two_meson.py} evaluates $\spur$ from Eqs.~\eqref{eq:FV} and~\eqref{eq:DV} in the $1^{++}$ LSE at $\Lambda=4~\GeV$ and $N=4$, for the deeply bound and the shallow parameters. For the $\chi_{b1}(1P)$, $\chi_{b1}(2P)$, $\chi_{b1}(3P)$, and $\Xb$, $|\braket{\tilde F(E_a)|\Psi_a}|<3\times10^{-13}$. The spurious level sits at $E_s+\varepsilon$ for $\varepsilon=300~\MeV$ (deeply bound) and $50~\MeV$ (shallow), chosen to keep it below threshold. In \file{checks/referee_b6_full_projector.py}, which keeps the quarkonium amplitudes explicit, no other bound level moves by more than $2\times10^{-11}~\MeV$ at $\varepsilon=10~\GeV$.
+
+\begin{table}[h]
+\centering
+\caption{Effect of replacing $\Delta(E)$ by $\partial_EV_{\rm dyn}(E_s)$ in $\ket F$, for $\varepsilon\to\infty$ and with $\cD(E)$ unchanged: overlap $\bra{\Psi^s}[1-\partial_EV_{\rm dyn}(E_s)]\ket{\Psi_a}$, with both complete states normalised to one and an arbitrary overall sign, and the resulting mass shift. With $\Delta(E)$ both vanish.}
+\label{tab:frozen}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Deeply bound} & \multicolumn{2}{c}{Shallow}\\
+State & overlap & shift (MeV) & overlap & shift (MeV)\\
+\midrule
+$\chi_{b1}(1P)$ & $0.033$ & $+0.93$ & $0.126$ & $+1.87$\\
+$\chi_{b1}(2P)$ & $-0.013$ & $-0.21$ & $-0.043$ & $-0.21$\\
+$\chi_{b1}(3P)$ & $-0.005$ & $-0.05$ & $0.005$ & $-0.01$\\
+$\Xb$ & $-0.010$ & $-0.19$ & $-0.012$ & $-0.08$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliography{../refs}
+\end{document}

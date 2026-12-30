@@ -1,0 +1,50 @@
+{
+  "deep": {
+    "levels": {
+      "1P": {
+        "overlap_F": -2.084949509047196e-13,
+        "overlap_frozen_F": 0.03299928388364758,
+        "shift_frozen_F_MeV": 0.9326256863054772
+      },
+      "2P": {
+        "overlap_F": -3.257485427232698e-15,
+        "overlap_frozen_F": -0.012601985046395188,
+        "shift_frozen_F_MeV": -0.21451524760779384
+      },
+      "X_b": {
+        "overlap_F": 1.336821278674627e-16,
+        "overlap_frozen_F": -0.01028295058779659,
+        "shift_frozen_F_MeV": -0.18905391025716978
+      },
+      "3P": {
+        "overlap_F": 2.5992662883167483e-15,
+        "overlap_frozen_F": -0.005243535847429162,
+        "shift_frozen_F_MeV": -0.05079895646138005
+      }
+    }
+  },
+  "shallow": {
+    "levels": {
+      "1P": {
+        "overlap_F": 4.039238561681646e-14,
+        "overlap_frozen_F": 0.12594834486423334,
+        "shift_frozen_F_MeV": 1.8709494752011668
+      },
+      "2P": {
+        "overlap_F": 6.576553537862573e-15,
+        "overlap_frozen_F": -0.042878338867428006,
+        "shift_frozen_F_MeV": -0.21274699075712888
+      },
+      "3P": {
+        "overlap_F": -1.9721366466968204e-15,
+        "overlap_frozen_F": 0.005005584663438145,
+        "shift_frozen_F_MeV": -0.011122234734428638
+      },
+      "X_b": {
+        "overlap_F": 5.613998849129942e-16,
+        "overlap_frozen_F": -0.012036091226600439,
+        "shift_frozen_F_MeV": -0.07863975050789393
+      }
+    }
+  }
+}
